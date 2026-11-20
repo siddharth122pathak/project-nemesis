@@ -202,6 +202,8 @@ function onDamage(room, attackerId, victimId, dmg, killed) {
     if (!a.bot) { const m = modelOf(room, attackerId); m.damageToBots += dmg; }
   }
   if (!killed) return;
+  studyLog(room, { type: 'kill', killer: attackerId, killerBot: !!a.bot, victim: victimId, weapon: a.w,
+    dist: +Math.hypot(a.pos[0] - v.pos[0], a.pos[2] - v.pos[2]).toFixed(1) });
   if (a.bot && !v.bot) {
     // bot killed a human
     const mt = metricsOf(room, attackerId);
@@ -533,10 +535,20 @@ function tickV2(room, dt, api, bid, bot, alive) {
 }
 
 // ---------------------------------------------------------------- main entry
+// Study mode (NEMESIS_STUDY_LOG=file.jsonl): every 5 s, the score and the bot's read of each player.
+const STUDY = process.env.NEMESIS_STUDY_LOG ? require('fs').createWriteStream(process.env.NEMESIS_STUDY_LOG, { flags: 'a' }) : null;
+function studyLog(room, rec) {
+  if (STUDY) STUDY.write(JSON.stringify({ t: Date.now(), room: room.code, map: room.map, version: brainOf(room).version, learn: brainOf(room).learn, ...rec }) + '\n');
+}
+
 function tickBots(room, dt, api) {
   const b = brainOf(room);
   b.tick++;
   learnerTick(room, dt, b);
+  if (STUDY && b.tick % 100 === 0) {
+    const score = [...room.players.entries()].filter(([, q]) => q.inGame && !q.spectator).map(([id, q]) => ({ id, bot: !!q.bot, kills: q.kills, deaths: q.deaths }));
+    studyLog(room, { type: 'tick', score, models: [...b.models.entries()].map(([id, m]) => ({ id, ...m.summary() })) });
+  }
   const alive = [...room.players.entries()].filter(([, q]) => q.inGame && !q.dead && !q.spectator);
   for (const [bid, bot] of room.players) {
     if (!bot.bot || !bot.inGame || bot.dead) continue;

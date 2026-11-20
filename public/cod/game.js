@@ -3331,7 +3331,7 @@ function aiPovHud(d, bot) {
 }
 
 // Nemesis panel: how well each aim model predicts where you will be (server-side, per player)
-let nemesisHudHidden = false;
+let nemesisHudHidden = new URLSearchParams(location.search).get('study') === '1';   // study sessions: participants never see the AI panel
 function renderNemesisHud(m) {
   const el = document.getElementById('nemesisHud');
   if (!el) return;
