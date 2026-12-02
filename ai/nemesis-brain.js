@@ -376,7 +376,7 @@ function patrolGoal(room, bot, tid) {
   if (on(room, 'intercept') && s && s.seen && Date.now() - s.seen.at < 20000) {
     const m = b.models.get(s.seen.tid);
     const p = m ? m.predictPath(room.map, s.seen.pos, (Date.now() - s.seen.at) / 1000 + 4) : null;
-    if (p) { const n = nav.nearest(p[0], p[1], p[2], 4); if (n >= 0) return nav.pos(n); }
+    if (p && Math.hypot(p[0] - bot.pos[0], p[2] - bot.pos[2]) > 6) { const n = nav.nearest(p[0], p[1], p[2], 4); if (n >= 0) return nav.pos(n); }
   }
   if (on(room, 'patrol')) {
     // go where the opponent usually travels
@@ -387,12 +387,18 @@ function patrolGoal(room, bot, tid) {
       const heat = m.heatFor(room.map);
       if (heat.total() > 6 && Math.random() < 0.7) {
         const c = heat.sample(rand);
-        if (c) { const n = nav.nearest(c[0] + between(-2, 2), c[1], c[2] + between(-2, 2), 4); if (n >= 0) return nav.pos(n); }
+        if (c && Math.hypot(c[0] - bot.pos[0], c[2] - bot.pos[2]) > 6) {   // a goal right here would leave the bot standing still
+          const n = nav.nearest(c[0] + between(-2, 2), c[1], c[2] + between(-2, 2), 4);
+          if (n >= 0) return nav.pos(n);
+        }
       }
     }
   }
-  const n = nav.randomNode(rand);
-  return n >= 0 ? nav.pos(n) : null;
+  for (let i = 0; i < 6; i++) {
+    const n = nav.randomNode(rand);
+    if (n >= 0 && (i === 5 || Math.hypot(nav.pos(n)[0] - bot.pos[0], nav.pos(n)[2] - bot.pos[2]) > 6)) return nav.pos(n);
+  }
+  return null;
 }
 
 // Where to look while moving, so first contact tends to happen in front of the bot:
@@ -569,7 +575,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
       s.sprint = s.sprintLeg;
       wantMove = true;
       const r = MOVE.follow(nav, bot, speed, dt);
-      if (r === 'arrived') bot.route = null;
+      if (r === 'arrived' || r === 'blocked') bot.route = null;
       // check the spots this player killed it from (pre-aim), otherwise look where it walks
       let looked = false;
       if (on(room, 'threats') && prof.preaim) {
@@ -602,6 +608,8 @@ function tickV2(room, dt, api, bid, bot, alive) {
       if (s.stuckN >= 2) { MOVE.snap(nav, bot); bot.route = null; s.until = 0; if (s.state !== 'patrol') enter(s, 'patrol', 0); s.stuckN = 0; }
       else if (bot.route && bot.route.goal) go(room, bot, bot.route.goal, tid);
     } else s.stuckN = 0;
+    s.lastCheck = now;
+    s.lastPos = bot.pos.slice();
   }
   return { state: s.state, moving: wantMove };
 }

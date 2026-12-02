@@ -70,6 +70,20 @@ function follow(nav, e, speed, dt) {
   if (!r || r.i >= r.pts.length) return 'arrived';
   const w = r.pts[r.i];
   const dx = w[0] - e.pos[0], dz = w[2] - e.pos[2], d = Math.hypot(dx, dz);
+  // a jump that keeps falling short (geometry the grid did not capture): give up on that ledge
+  if ((w[3] === 1 || w[3] === 3) && e._wasAir && !e.air && w[1] - e.pos[1] > 0.3 && d < 1.6) {
+    const node = nav.nearest(w[0], w[1], w[2], 1);
+    e.jumpFails = e.jumpFails || new Map();
+    e.jumpFails.set(node, (e.jumpFails.get(node) || 0) + 1);
+    if (e.jumpFails.get(node) >= 2) {
+      e.badNodes = e.badNodes || new Set();
+      e.badNodes.add(node);
+      e._wasAir = false;
+      e.route = null;
+      return 'blocked';
+    }
+  }
+  e._wasAir = e.air;
   // reached: within a step of the waypoint's floor (stair cells hold two floors), exact after a jump
   if (d < 0.35 && Math.abs(w[1] - e.pos[1]) < (w[3] === 1 || w[3] === 3 ? 0.3 : 0.6)) { r.i++; return r.i >= r.pts.length ? 'arrived' : 'moving'; }
   // ledge ahead: jump onto it (a normal jump reaches 1.45 m, like the client)
@@ -88,6 +102,10 @@ function follow(nav, e, speed, dt) {
 
 // Plan a route for e to goal [x, y, z]. extraCost(node) lets the learner steer around danger.
 function routeTo(nav, e, goal, extraCost = null) {
+  if (e.badNodes && e.badNodes.size) {   // ledges this walker failed to climb: route around them
+    const base = extraCost, bad = e.badNodes;
+    extraCost = (n) => (bad.has(n) ? 1000 : 0) + (base ? base(n) : 0);
+  }
   const a = nav.nearest(e.pos[0], e.pos[1], e.pos[2], 6);
   let b = nav.nearest(goal[0], goal[1], goal[2], 8);
   let nodes = nav.path(a, b, extraCost, 45000);

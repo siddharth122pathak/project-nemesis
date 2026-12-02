@@ -203,9 +203,15 @@ class NavGrid {
         if (!fwd[m]) { fwd[m] = 1; q.push(m); }
       }
     }
-    // keep only floors you can also walk back out of (drops are one-way: a pit you can't leave is a trap)
+    // keep only floors that can also get back to the main area (the lowest spawn): drops are one-way,
+    // so a pit or a roof you can drop off but never climb back onto is left out (it would split the map)
     const back = new Uint8Array(this.h.length);
-    for (const n of seeds) { back[n] = 1; q.push(n); }
+    const main = seeds.reduce((a, n) => (a < 0 || this.h[n] < this.h[a] ? n : a), -1);
+    const fromMain = new Uint8Array(this.h.length);
+    if (main >= 0) { fromMain[main] = 1; q.push(main); }
+    while (q.length) { const n = q.pop(); for (const [m] of this.edges(n)) if (!fromMain[m]) { fromMain[m] = 1; q.push(m); } }
+    for (let n = 0; n < fwd.length; n++) fwd[n] = fromMain[n];
+    if (main >= 0) { back[main] = 1; q.push(main); }
     while (q.length) {
       const n = q.pop();
       for (const m of rev[n] || []) if (fwd[m] && !back[m]) { back[m] = 1; q.push(m); }
