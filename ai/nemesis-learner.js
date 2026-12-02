@@ -12,6 +12,7 @@
 
 const HEAT_CELL = 4;   // meters per heat/danger cell
 const HEAT_HALF_LIFE_S = 150;
+const HORIZONS = [2, 4, 8];   // seconds ahead for the learned routes
 const DANGER_HALF_LIFE_S = 300;
 
 // Fight plans the bot chooses between: preferred range x approach.
@@ -23,9 +24,9 @@ const SHORT_WEAPONS = new Set([2, 4]);                     // shotgun, deagle
 
 // Bot behavior per expertise level: how a beginner, average, or expert human plays.
 const PROFILES = {
-  beginner: { reaction: 0.45, aimNoise: 1.6, cooldownMul: 1.3, approaches: ['push', 'hold'], slide: 0, jump: 0, preaim: false, switchWeapons: false },
-  average:  { reaction: 0.32, aimNoise: 1.0, cooldownMul: 1.0, approaches: ['push', 'hold', 'flank'], slide: 0.35, jump: 0.08, preaim: true, switchWeapons: true },
-  expert:   { reaction: 0.24, aimNoise: 0.8, cooldownMul: 0.9, approaches: ['push', 'hold', 'flank'], slide: 0.7, jump: 0.2, preaim: true, switchWeapons: true },
+  beginner: { reaction: 0.45, aimNoise: 1.6, cooldownMul: 1.3, approaches: ['push', 'hold'], slide: 0, jump: 0, preaim: false, switchWeapons: false, turn: 450 },
+  average:  { reaction: 0.32, aimNoise: 1.0, cooldownMul: 1.0, approaches: ['push', 'hold', 'flank'], slide: 0.35, jump: 0.08, preaim: true, switchWeapons: true, turn: 800 },
+  expert:   { reaction: 0.24, aimNoise: 0.8, cooldownMul: 0.9, approaches: ['push', 'hold', 'flank'], slide: 0.7, jump: 0.2, preaim: true, switchWeapons: true, turn: 1400 },
 };
 const LEVELS = ['beginner', 'average', 'expert'];
 
@@ -115,12 +116,20 @@ class OpponentModel {
     this.skillScore = null; this.level = 'average'; this.confidence = 0; this._skillAt = 0;
     this.fightLog = [];   // [winner 'bot'|'player', bot difficulty used] for each finished fight
     this.shots = 0; this.hits = 0; this.reactions = []; this.fightStart = 0; this.fightShot = false;   // aim skill
+    // how good the path prediction is: every second it predicts where the player would be now from 4 s ago
+    this.predTests = 0; this.predHit = null; this.predErr = null; this._trail = [];
+    this.ambushWins = 0; this.ambushLosses = 0;
   }
+
+  // trust the path prediction enough to wait for the player at the predicted spot
+  predConfident() { return this.predTests >= 8 && this.predHit >= 0.35; }
+  // keep ambushing this player only while ambushes win (the first few are tries)
+  ambushWorks() { const n = this.ambushWins + this.ambushLosses; return n < 3 || (this.ambushWins + 1) / (n + 2) >= 0.45; }
 
   // a new match against a player we have met before: keep habits, maps, plans and skill; reset per-match state
   resume(id, now) {
     this.id = id;
-    this._last = null; this._lastFlags = {}; this._lastW = null; this._latSign = 0;
+    this._last = null; this._lastFlags = {}; this._lastW = null; this._latSign = 0; this._trail = []; this._prevSec = null;
     this._acc = { t: 0, dist: 0, sprint: 0, slides: 0, jumps: 0, switches: 0, reversals: 0, ticks: 0, fightT: 0 };
     this.start = now - 60000;   // treat as already observed for a minute (confidence carries over)
   }
@@ -136,12 +145,49 @@ class OpponentModel {
     return l > 1e-3 ? [f[0] / l, f[1] / l] : null;
   }
 
-  // Where this player probably is `seconds` after being seen at `from`: follow the directions they
-  // usually move through each spot, at their usual speed. Returns null if there is no learned path.
+  // Where this player went N seconds after being in each spot: key -> Map(destination key -> weight), per horizon.
+  // People run the same routes, so "from here they usually end up there" predicts better than straight lines.
+  transFor(map, h) {
+    this.trans = this.trans || new Map();
+    const k = map + ':' + h;
+    if (!this.trans.has(k)) this.trans.set(k, new Map());
+    return this.trans.get(k);
+  }
+  learnRoutes(map) {
+    const tr = this._trail, now = tr[tr.length - 1];
+    for (const h of HORIZONS) {
+      const old = tr[tr.length - 1 - h];
+      if (!old) continue;
+      const t = this.transFor(map, h), k = key(old[0], old[1], old[2]);
+      const row = t.get(k) || new Map();
+      for (const [d, w] of row) row.set(d, w * 0.92);   // newer routes count more
+      const dk = key(now[0], now[1], now[2]);
+      row.set(dk, (row.get(dk) || 0) + 1);
+      t.set(k, row);
+    }
+  }
+  // most likely spot `h` seconds after `from`, or null when this spot has not been seen often enough
+  routeStep(map, from, h) {
+    const row = this.transFor(map, h).get(key(from[0], from[1], from[2]));
+    if (!row) return null;
+    let best = null, bw = 0, tot = 0;
+    for (const [d, w] of row) { tot += w; if (w > bw) { bw = w; best = d; } }
+    return tot >= 1.5 ? cellCenter(best) : null;
+  }
+
+  // Where this player probably is `seconds` after being seen at `from`: first their usual routes
+  // (where they ended up after being here before), then the direction they usually move through
+  // each spot at their usual speed. Returns null if nothing has been learned yet.
   predictPath(map, from, seconds) {
+    let p = from.slice(), left = seconds, steps = 0;
+    while (left >= 1.5) {
+      const h = HORIZONS.filter((x) => x <= left + 0.5).pop() || HORIZONS[0];
+      const q = this.routeStep(map, p, h);
+      if (!q) break;
+      p = [q[0], p[1], q[2]]; left -= h; steps += 2;
+    }
     const speed = Math.min(12, Math.max(3, this.speed || 7));
-    let p = from.slice(), steps = 0;
-    for (let t = 0; t < seconds; t += 0.5) {
+    for (let t = 0; t < left; t += 0.5) {
       const f = this.flowAt(map, p[0], p[1], p[2]);
       if (!f) break;
       p = [p[0] + f[0] * speed * 0.5, p[1], p[2] + f[1] * speed * 0.5];
@@ -203,8 +249,33 @@ class OpponentModel {
         }
       }
       this._prevSec = pos.slice();
+      this.testPrediction(map, pos);
     }
     this._acc = { t: 0, dist: 0, sprint: 0, slides: 0, jumps: 0, switches: 0, reversals: 0, ticks: 0, fightT: 0 };
+  }
+
+  // Score the path prediction against where the player really went. A wrong guess also weakens the
+  // learned direction at its starting spot, so bad predictions are dropped faster.
+  testPrediction(map, pos) {
+    const tr = this._trail;
+    if (tr.length && Math.hypot(pos[0] - tr[tr.length - 1][0], pos[2] - tr[tr.length - 1][2]) > 15) tr.length = 0;   // respawned
+    tr.push(pos.slice());
+    if (tr.length > 9) tr.shift();
+    // test before learning this second, so the guess never sees the answer
+    if (tr.length >= 5) {
+      const from = tr[tr.length - 5], p = this.predictPath(map, from, 4);
+      if (p) {
+        const err = Math.hypot(p[0] - pos[0], p[2] - pos[2]);
+        this.predTests++;
+        this.predErr = ema(this.predErr, err, 0.2);
+        this.predHit = ema(this.predHit, err < 6 ? 1 : 0, 0.15);
+        if (err >= 10) {
+          const f = this.flowFor(map), k = key(from[0], from[1], from[2]), o = f.get(k);
+          if (o) f.set(k, [o[0] * 0.6, o[1] * 0.6]);
+        }
+      }
+    }
+    this.learnRoutes(map);
   }
 
   context(playerWeapon) { return SHORT_WEAPONS.has(playerWeapon) ? 'short' : 'long'; }
@@ -264,6 +335,7 @@ class OpponentModel {
       switchesPerMin: r(this.switchesPerMin, 1), reversalsPerSec: r(this.reversalsPerSec),
       botKills: this.botKills, playerKills: this.playerKills,
       accuracy: this.shots >= 8 ? r(this.hits / this.shots) : null,
+      predHit: this.predTests >= 8 ? r(this.predHit) : null,
       reaction: this.reactions.length >= 3 ? r([...this.reactions].sort((a, b) => a - b)[this.reactions.length >> 1]) : null,
     };
   }

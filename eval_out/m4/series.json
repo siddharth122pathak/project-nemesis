@@ -5,24 +5,8 @@
   "seed": 1,
   "memory": false,
   "match": 1,
-  "kills": 1,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
   "kills": 3,
-  "deaths": 4,
+  "deaths": 8,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
@@ -36,126 +20,142 @@
   "skill": "beginner",
   "seed": 1,
   "memory": false,
+  "match": 2,
+  "kills": 0,
+  "deaths": 2,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
   "match": 3,
+  "kills": 3,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 3,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
   "kills": 1,
+  "deaths": 2,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 0,
+  "deaths": 12,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 2,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 1,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 2,
   "deaths": 10,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
    "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 2,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
    "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 1,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 6,
-  "deaths": 7,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 3,
-  "deaths": 9,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 2,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 2,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 3,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 2,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
   },
   "skillAt60": "beginner"
  },
@@ -166,12 +166,12 @@
   "memory": true,
   "match": 2,
   "kills": 0,
-  "deaths": 3,
+  "deaths": 4,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
    "kills": 0,
-   "deaths": 1
+   "deaths": 0
   },
   "skillAt60": "beginner"
  },
@@ -181,7 +181,23 @@
   "seed": 2,
   "memory": true,
   "match": 3,
-  "kills": 1,
+  "kills": 4,
+  "deaths": 2,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 0,
   "deaths": 5,
   "expertise": "beginner",
   "firstMinute": {
@@ -196,25 +212,9 @@
   "skill": "beginner",
   "seed": 3,
   "memory": false,
-  "match": 1,
-  "kills": 2,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
   "match": 2,
   "kills": 3,
-  "deaths": 6,
+  "deaths": 8,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
@@ -230,60 +230,60 @@
   "memory": false,
   "match": 3,
   "kills": 2,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 2,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 0,
-  "deaths": 7,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "shipment",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 1,
   "deaths": 3,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
    "kills": 0,
    "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 0,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 1,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 3
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "shipment",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 2,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
   },
   "skillAt60": "beginner"
  },
@@ -293,15 +293,15 @@
   "seed": 1,
   "memory": false,
   "match": 1,
-  "kills": 4,
-  "deaths": 14,
+  "kills": 12,
+  "deaths": 8,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 1,
+   "kills": 2,
    "deaths": 2
   },
-  "skillAt60": "average"
+  "skillAt60": "expert"
  },
  {
   "map": "shipment",
@@ -310,39 +310,7 @@
   "memory": false,
   "match": 2,
   "kills": 10,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 9,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 4,
-  "deaths": 14,
+  "deaths": 9,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
@@ -355,954 +323,58 @@
   "map": "shipment",
   "skill": "average",
   "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 7,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "shipment",
+  "skill": "average",
+  "seed": 1,
   "memory": true,
-  "match": 2,
+  "match": 1,
   "kills": 12,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 7,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 4
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 5,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 4,
-  "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 11,
-  "deaths": 12,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 5,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 4,
-  "deaths": 9,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 7,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 9,
-  "deaths": 12,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 13,
-  "deaths": 15,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 6,
-  "deaths": 11,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 9,
-  "deaths": 12,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 7,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 5,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 8,
-  "deaths": 19,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 9,
-  "deaths": 21,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 5
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 6,
-  "deaths": 23,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 5
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 8,
-  "deaths": 19,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 12,
-  "deaths": 14,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 4,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 13,
-  "deaths": 20,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 11,
-  "deaths": 18,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 3,
-  "deaths": 25,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 5
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 9,
-  "deaths": 20,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 11,
-  "deaths": 18,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 6,
-  "deaths": 21,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 6
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 1,
-  "deaths": 19,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 5,
-  "deaths": 21,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 9,
-  "deaths": 17,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 11,
-  "deaths": 20,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 5,
-  "deaths": 21,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 9,
-  "deaths": 23,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "shipment",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 9,
-  "deaths": 22,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 2,
-  "deaths": 1,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 6,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 5,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 2,
-  "deaths": 1,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 3,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 5,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 2,
-  "deaths": 1,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 8,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 1,
-  "deaths": 9,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 2,
-  "deaths": 1,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 0,
-  "deaths": 9,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 2,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 2,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 3,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 3,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 2,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 4,
-  "deaths": 9,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 5,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 4,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 9,
-  "deaths": 11,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 4,
-   "deaths": 3
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 11,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 4,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 5,
   "deaths": 8,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 8,
-  "deaths": 12,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 7,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 12,
-  "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 13,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
    "kills": 2,
    "deaths": 2
   },
   "skillAt60": "expert"
  },
  {
-  "map": "killhouse",
+  "map": "shipment",
   "skill": "average",
-  "seed": 2,
+  "seed": 1,
   "memory": true,
-  "match": 1,
+  "match": 2,
   "kills": 7,
-  "deaths": 7,
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "shipment",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 8,
+  "deaths": 13,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
@@ -1312,301 +384,205 @@
   "skillAt60": "average"
  },
  {
-  "map": "killhouse",
+  "map": "shipment",
   "skill": "average",
   "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 7,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
+  "memory": false,
+  "match": 1,
   "kills": 9,
   "deaths": 13,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 3,
+   "kills": 1,
    "deaths": 3
   },
-  "skillAt60": "average"
+  "skillAt60": "expert"
  },
  {
-  "map": "killhouse",
+  "map": "shipment",
   "skill": "average",
-  "seed": 3,
+  "seed": 2,
   "memory": false,
-  "match": 1,
-  "kills": 11,
-  "deaths": 7,
+  "match": 2,
+  "kills": 8,
+  "deaths": 12,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 2,
+   "kills": 1,
    "deaths": 2
   },
-  "skillAt60": "average"
+  "skillAt60": "expert"
  },
  {
-  "map": "killhouse",
+  "map": "shipment",
   "skill": "average",
-  "seed": 3,
+  "seed": 2,
   "memory": false,
-  "match": 2,
+  "match": 3,
   "kills": 12,
-  "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 11,
-  "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 11,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 5,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 9,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 8,
-  "deaths": 15,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 13,
-  "deaths": 17,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 10,
-  "deaths": 25,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 5
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 8,
-  "deaths": 15,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 13,
   "deaths": 12,
   "expertise": "expert",
   "firstMinute": {
    "minute": 1,
    "kills": 1,
-   "deaths": 2
+   "deaths": 3
   },
   "skillAt60": "expert"
  },
  {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 12,
-  "deaths": 17,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "killhouse",
-  "skill": "expert",
+  "map": "shipment",
+  "skill": "average",
   "seed": 2,
-  "memory": false,
+  "memory": true,
   "match": 1,
   "kills": 9,
-  "deaths": 17,
-  "expertise": "expert",
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 4,
+  "deaths": 8,
+  "expertise": "average",
   "firstMinute": {
    "minute": 1,
    "kills": 0,
    "deaths": 2
   },
-  "skillAt60": "expert"
+  "skillAt60": "average"
  },
  {
-  "map": "killhouse",
-  "skill": "expert",
+  "map": "shipment",
+  "skill": "average",
   "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 10,
-  "deaths": 18,
-  "expertise": "expert",
+  "memory": true,
+  "match": 3,
+  "kills": 2,
+  "deaths": 7,
+  "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 2,
+   "kills": 1,
    "deaths": 1
   },
-  "skillAt60": "expert"
+  "skillAt60": "average"
  },
  {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 2,
+  "map": "shipment",
+  "skill": "average",
+  "seed": 3,
   "memory": false,
-  "match": 3,
-  "kills": 15,
-  "deaths": 25,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
   "match": 1,
-  "kills": 9,
-  "deaths": 17,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
   "kills": 19,
-  "deaths": 14,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 4,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 11,
+  "deaths": 12,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 10,
+  "deaths": 11,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 19,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 4,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 8,
+  "deaths": 15,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "shipment",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 7,
+  "deaths": 6,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 12,
+  "deaths": 20,
   "expertise": "expert",
   "firstMinute": {
    "minute": 1,
@@ -1616,29 +592,173 @@
   "skillAt60": "expert"
  },
  {
-  "map": "killhouse",
+  "map": "shipment",
   "skill": "expert",
-  "seed": 2,
-  "memory": true,
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 7,
+  "deaths": 23,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
   "match": 3,
-  "kills": 10,
+  "kills": 7,
   "deaths": 21,
   "expertise": "expert",
   "firstMinute": {
    "minute": 1,
    "kills": 0,
-   "deaths": 3
+   "deaths": 4
   },
-  "skillAt60": "average"
+  "skillAt60": "expert"
  },
  {
-  "map": "killhouse",
+  "map": "shipment",
   "skill": "expert",
-  "seed": 3,
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 12,
+  "deaths": 20,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 9,
+  "deaths": 20,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 4,
+  "deaths": 9,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 2,
   "memory": false,
   "match": 1,
-  "kills": 10,
-  "deaths": 22,
+  "kills": 8,
+  "deaths": 19,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 6,
+  "deaths": 17,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 7,
+  "deaths": 17,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 8,
+  "deaths": 19,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 7,
+  "deaths": 19,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 8,
+  "deaths": 13,
   "expertise": "expert",
   "firstMinute": {
    "minute": 1,
@@ -1648,16 +768,720 @@
   "skillAt60": "expert"
  },
  {
-  "map": "killhouse",
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 13,
+  "deaths": 16,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
   "skill": "expert",
   "seed": 3,
   "memory": false,
   "match": 2,
+  "kills": 8,
+  "deaths": 21,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 5
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 7,
+  "deaths": 21,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 5
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 13,
+  "deaths": 16,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 9,
+  "deaths": 20,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "shipment",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 13,
+  "deaths": 19,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 4,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 4,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 7,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 4,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 2,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 4,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 2,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 4,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 1,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 2,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 1,
+  "deaths": 9,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 3
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 1,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 4,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 5,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 6,
+  "deaths": 2,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 4,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 5,
+  "deaths": 9,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 4,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 17,
+  "deaths": 11,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 4,
+   "deaths": 3
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 7,
+  "deaths": 7,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 12,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 17,
+  "deaths": 11,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 4,
+   "deaths": 3
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 9,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 11,
+  "deaths": 5,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 8,
+  "deaths": 16,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 9,
+  "deaths": 12,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 13,
+  "deaths": 15,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 3
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 8,
+  "deaths": 16,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 7,
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 9,
+  "deaths": 15,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 9,
+  "deaths": 7,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 12,
+  "deaths": 11,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 8,
+  "deaths": 6,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 9,
+  "deaths": 7,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 7,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 6,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
   "kills": 14,
   "deaths": 12,
   "expertise": "expert",
   "firstMinute": {
    "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 13,
+  "deaths": 18,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 10,
+  "deaths": 17,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
    "kills": 2,
    "deaths": 1
   },
@@ -1666,30 +1490,126 @@
  {
   "map": "killhouse",
   "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 8,
-  "deaths": 16,
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 14,
+  "deaths": 12,
   "expertise": "expert",
   "firstMinute": {
    "minute": 1,
-   "kills": 3,
-   "deaths": 1
+   "kills": 1,
+   "deaths": 3
   },
   "skillAt60": "expert"
  },
  {
   "map": "killhouse",
   "skill": "expert",
-  "seed": 3,
+  "seed": 1,
   "memory": true,
+  "match": 2,
+  "kills": 8,
+  "deaths": 23,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 5
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 14,
+  "deaths": 20,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
   "match": 1,
-  "kills": 10,
+  "kills": 15,
+  "deaths": 11,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 8,
+  "deaths": 24,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 8,
   "deaths": 22,
   "expertise": "expert",
   "firstMinute": {
    "minute": 1,
+   "kills": 0,
+   "deaths": 5
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 15,
+  "deaths": 11,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 8,
+  "deaths": 19,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
    "kills": 2,
    "deaths": 3
   },
@@ -1698,1751 +1618,7 @@
  {
   "map": "killhouse",
   "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 13,
-  "deaths": 12,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 4,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "killhouse",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 7,
-  "deaths": 20,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 5
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 4,
-  "deaths": 10,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 3,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 1,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 4,
-  "deaths": 10,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 3,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 0,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
   "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 2,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 2,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 1,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 2,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 1,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 1,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 1,
-  "deaths": 1,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 0,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 5,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 1,
-  "deaths": 1,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 2,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 1,
-  "deaths": 2,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 1,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 8,
-  "deaths": 11,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 3,
-  "deaths": 0,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 1,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 1,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 6,
-  "deaths": 13,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 4,
-  "deaths": 7,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 7,
-  "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 5,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 4,
-  "deaths": 7,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 3,
-  "deaths": 8,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 5,
-  "deaths": 5,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 4,
-  "deaths": 8,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 8,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 4,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 4,
-  "deaths": 8,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 5,
-  "deaths": 16,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 4,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 3,
-  "deaths": 20,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 5
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 9,
-  "deaths": 12,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 4,
-  "deaths": 18,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 3,
-  "deaths": 20,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 5
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 5,
-  "deaths": 15,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 7,
-  "deaths": 14,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 5,
-  "deaths": 16,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 10,
-  "deaths": 17,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 5,
-  "deaths": 14,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 5,
-  "deaths": 16,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 11,
-  "deaths": 14,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 7,
-  "deaths": 7,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 8,
-  "deaths": 15,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 4,
-  "deaths": 18,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 6,
-  "deaths": 10,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 8,
-  "deaths": 15,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 3,
-  "deaths": 17,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "range",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 5,
-  "deaths": 12,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 0,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 0,
-  "deaths": 2,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 1,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 0,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 1,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 1,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 1,
-  "deaths": 10,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 3,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 3,
-  "deaths": 2,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 1,
-  "deaths": 10,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 0,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 1,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 4,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 4,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 3,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 4,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 1,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 1,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 10,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 7,
-  "deaths": 9,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 5,
-  "deaths": 11,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 10,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 7,
-  "deaths": 8,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 6,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 4,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 9,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 4,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 3,
-  "deaths": 8,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 4,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 8,
-  "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 4,
-  "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 10,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 4,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 10,
-  "deaths": 11,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 8,
-  "deaths": 14,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 10,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 4,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 8,
-  "deaths": 12,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 15,
-  "deaths": 4,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 10,
-  "deaths": 20,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 5,
-  "deaths": 15,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 8,
-  "deaths": 17,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 10,
-  "deaths": 20,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 9,
-  "deaths": 11,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 9,
-  "deaths": 20,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 11,
-  "deaths": 12,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 7,
-  "deaths": 15,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 6,
-  "deaths": 18,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 4
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 11,
-  "deaths": 12,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 8,
-  "deaths": 14,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 7,
-  "deaths": 14,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 5,
-  "deaths": 14,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 15,
-  "deaths": 19,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 7,
-  "deaths": 19,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 5,
-  "deaths": 14,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 12,
-  "deaths": 14,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "blackout",
-  "skill": "expert",
-  "seed": 3,
   "memory": true,
   "match": 3,
   "kills": 9,
@@ -3456,29 +1632,125 @@
   "skillAt60": "expert"
  },
  {
-  "map": "districts",
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 6,
+  "deaths": 21,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 9,
+  "deaths": 20,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 11,
+  "deaths": 20,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 6,
+  "deaths": 21,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 11,
+  "deaths": 16,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "killhouse",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 7,
+  "deaths": 17,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
   "skill": "beginner",
   "seed": 1,
   "memory": false,
   "match": 1,
-  "kills": 8,
-  "deaths": 4,
+  "kills": 2,
+  "deaths": 7,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
-   "kills": 1,
-   "deaths": 0
+   "kills": 0,
+   "deaths": 2
   },
   "skillAt60": "beginner"
  },
  {
-  "map": "districts",
+  "map": "range",
   "skill": "beginner",
   "seed": 1,
   "memory": false,
   "match": 2,
-  "kills": 4,
-  "deaths": 0,
+  "kills": 3,
+  "deaths": 7,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
@@ -3488,12 +1760,156 @@
   "skillAt60": "beginner"
  },
  {
-  "map": "districts",
+  "map": "range",
   "skill": "beginner",
   "seed": 1,
   "memory": false,
   "match": 3,
   "kills": 2,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 2,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 1,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 1,
+  "deaths": 9,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 4,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 2,
+  "deaths": 9,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 1,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 4,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 5,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 0,
   "deaths": 4,
   "expertise": "beginner",
   "firstMinute": {
@@ -3504,12 +1920,44 @@
   "skillAt60": "beginner"
  },
  {
-  "map": "districts",
+  "map": "range",
   "skill": "beginner",
-  "seed": 1,
-  "memory": true,
+  "seed": 3,
+  "memory": false,
   "match": 1,
-  "kills": 8,
+  "kills": 1,
+  "deaths": 2,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 0,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 3,
   "deaths": 4,
   "expertise": "beginner",
   "firstMinute": {
@@ -3520,10 +1968,1514 @@
   "skillAt60": "beginner"
  },
  {
-  "map": "districts",
+  "map": "range",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 1,
+  "deaths": 2,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 1,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 2,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 5,
+  "deaths": 13,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 4,
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 6,
+  "deaths": 16,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 5,
+  "deaths": 13,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 7,
+  "deaths": 12,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 8,
+  "deaths": 6,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 0
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 4,
+  "deaths": 11,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 4,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 3,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 4,
+  "deaths": 11,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 4,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 2,
+  "deaths": 11,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 4,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 3,
+  "deaths": 7,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 10,
+  "deaths": 7,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 4,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 3,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 3
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 8,
+  "deaths": 5,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 4,
+  "deaths": 14,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 7,
+  "deaths": 13,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 10,
+  "deaths": 18,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 4,
+  "deaths": 14,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 5,
+  "deaths": 17,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 3,
+  "deaths": 18,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 2,
+  "deaths": 16,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 7,
+  "deaths": 16,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 4,
+  "deaths": 10,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 2,
+  "deaths": 16,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 3,
+  "deaths": 9,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 3,
+  "deaths": 15,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 7,
+  "deaths": 15,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 7,
+  "deaths": 8,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 5,
+  "deaths": 14,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 7,
+  "deaths": 15,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 5,
+  "deaths": 14,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "range",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 11,
+  "deaths": 12,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 3,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 1,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 3,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
   "skill": "beginner",
   "seed": 1,
   "memory": true,
+  "match": 1,
+  "kills": 3,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 3,
+  "deaths": 9,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 2,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 2,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 2,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 0,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 2,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 1,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 0,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 2,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 1,
+  "deaths": 1,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 1,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 2,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 1,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 6,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 7,
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 10,
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 9,
+  "deaths": 10,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 7,
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 6,
+  "deaths": 6,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 2,
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 7,
+  "deaths": 15,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 9,
+  "deaths": 12,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 12,
+  "deaths": 12,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 7,
+  "deaths": 15,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 6,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 7,
+  "deaths": 10,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 5,
+  "deaths": 11,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 8,
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 9,
+  "deaths": 11,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 5,
+  "deaths": 11,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 9,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 9,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 15,
+  "deaths": 17,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 13,
+  "deaths": 16,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 10,
+  "deaths": 17,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 15,
+  "deaths": 17,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 6,
+  "deaths": 20,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 11,
+  "deaths": 16,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 5,
+  "deaths": 25,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 7,
+  "deaths": 21,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 4,
+  "deaths": 20,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 5
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 5,
+  "deaths": 25,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 11,
+  "deaths": 13,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 7,
+  "deaths": 18,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 5,
+  "deaths": 10,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 8,
+  "deaths": 17,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 7,
+  "deaths": 22,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 5,
+  "deaths": 10,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 12,
+  "deaths": 13,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 4
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "blackout",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 11,
+  "deaths": 16,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 3,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
   "match": 2,
   "kills": 4,
   "deaths": 2,
@@ -3539,88 +3491,8 @@
   "map": "districts",
   "skill": "beginner",
   "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 8,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "districts",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 3,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "districts",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 7,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "districts",
-  "skill": "beginner",
-  "seed": 2,
   "memory": false,
   "match": 3,
-  "kills": 7,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "districts",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 3,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "districts",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
   "kills": 1,
   "deaths": 4,
   "expertise": "beginner",
@@ -3634,11 +3506,123 @@
  {
   "map": "districts",
   "skill": "beginner",
-  "seed": 2,
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 3,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 1,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 1,
   "memory": true,
   "match": 3,
+  "kills": 3,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 2,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 8,
+  "deaths": 2,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
   "kills": 4,
-  "deaths": 0,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 2,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 3,
+  "deaths": 1,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
@@ -3650,11 +3634,11 @@
  {
   "map": "districts",
   "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 5,
-  "deaths": 6,
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 6,
+  "deaths": 3,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
@@ -3668,13 +3652,29 @@
   "skill": "beginner",
   "seed": 3,
   "memory": false,
-  "match": 2,
+  "match": 1,
   "kills": 5,
-  "deaths": 8,
+  "deaths": 7,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
-   "kills": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 1,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
    "deaths": 1
   },
   "skillAt60": "beginner"
@@ -3685,12 +3685,12 @@
   "seed": 3,
   "memory": false,
   "match": 3,
-  "kills": 2,
+  "kills": 0,
   "deaths": 8,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
-   "kills": 1,
+   "kills": 0,
    "deaths": 1
   },
   "skillAt60": "beginner"
@@ -3702,11 +3702,11 @@
   "memory": true,
   "match": 1,
   "kills": 5,
-  "deaths": 6,
+  "deaths": 7,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
-   "kills": 1,
+   "kills": 0,
    "deaths": 1
   },
   "skillAt60": "beginner"
@@ -3718,11 +3718,11 @@
   "memory": true,
   "match": 2,
   "kills": 5,
-  "deaths": 6,
+  "deaths": 7,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
-   "kills": 0,
+   "kills": 1,
    "deaths": 2
   },
   "skillAt60": "beginner"
@@ -3734,12 +3734,12 @@
   "memory": true,
   "match": 3,
   "kills": 6,
-  "deaths": 4,
+  "deaths": 7,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
    "kills": 1,
-   "deaths": 0
+   "deaths": 1
   },
   "skillAt60": "beginner"
  },
@@ -3749,15 +3749,15 @@
   "seed": 1,
   "memory": false,
   "match": 1,
-  "kills": 5,
-  "deaths": 6,
+  "kills": 4,
+  "deaths": 8,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
    "kills": 1,
-   "deaths": 0
+   "deaths": 1
   },
-  "skillAt60": "average"
+  "skillAt60": "expert"
  },
  {
   "map": "districts",
@@ -3766,28 +3766,12 @@
   "memory": false,
   "match": 2,
   "kills": 8,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "districts",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 12,
   "deaths": 7,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 3,
-   "deaths": 0
+   "kills": 2,
+   "deaths": 1
   },
   "skillAt60": "average"
  },
@@ -3795,58 +3779,10 @@
   "map": "districts",
   "skill": "average",
   "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 5,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "districts",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 7,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 3,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "districts",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 11,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 5,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "districts",
-  "skill": "average",
-  "seed": 2,
   "memory": false,
-  "match": 1,
-  "kills": 6,
-  "deaths": 8,
+  "match": 3,
+  "kills": 2,
+  "deaths": 5,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
@@ -3858,27 +3794,123 @@
  {
   "map": "districts",
   "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 9,
-  "deaths": 7,
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 4,
+  "deaths": 8,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 2,
-   "deaths": 0
+   "kills": 1,
+   "deaths": 1
   },
   "skillAt60": "expert"
  },
  {
   "map": "districts",
   "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 6,
+  "deaths": 7,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 8,
+  "deaths": 4,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 7,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 6,
+  "deaths": 7,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
   "seed": 2,
   "memory": false,
   "match": 3,
-  "kills": 5,
-  "deaths": 4,
+  "kills": 8,
+  "deaths": 7,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 7,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 7,
+  "deaths": 7,
   "expertise": "beginner",
   "firstMinute": {
    "minute": 1,
@@ -3892,13 +3924,13 @@
   "skill": "average",
   "seed": 2,
   "memory": true,
-  "match": 1,
-  "kills": 6,
+  "match": 3,
+  "kills": 5,
   "deaths": 8,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 1,
+   "kills": 2,
    "deaths": 1
   },
   "skillAt60": "average"
@@ -3906,27 +3938,171 @@
  {
   "map": "districts",
   "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 12,
-  "deaths": 4,
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 10,
+  "deaths": 8,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
    "kills": 1,
-   "deaths": 0
+   "deaths": 2
   },
   "skillAt60": "average"
  },
  {
   "map": "districts",
   "skill": "average",
-  "seed": 2,
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 12,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 7,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 10,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 4,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "average",
+  "seed": 3,
   "memory": true,
   "match": 3,
+  "kills": 3,
+  "deaths": 12,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 5,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
   "kills": 9,
-  "deaths": 5,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 8,
+  "deaths": 10,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 5,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 2,
+  "deaths": 8,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
@@ -3937,28 +4113,92 @@
  },
  {
   "map": "districts",
-  "skill": "average",
-  "seed": 3,
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 5,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 2,
   "memory": false,
   "match": 1,
-  "kills": 15,
-  "deaths": 5,
+  "kills": 5,
+  "deaths": 10,
   "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 8,
+  "deaths": 13,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 16,
+  "deaths": 9,
+  "expertise": "expert",
   "firstMinute": {
    "minute": 1,
    "kills": 2,
    "deaths": 2
   },
-  "skillAt60": "expert"
+  "skillAt60": "average"
  },
  {
   "map": "districts",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 5,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
   "match": 2,
-  "kills": 9,
-  "deaths": 8,
+  "kills": 10,
+  "deaths": 10,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
@@ -3969,28 +4209,28 @@
  },
  {
   "map": "districts",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
   "match": 3,
-  "kills": 11,
-  "deaths": 6,
+  "kills": 4,
+  "deaths": 8,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 3,
+   "kills": 1,
    "deaths": 0
   },
   "skillAt60": "average"
  },
  {
   "map": "districts",
-  "skill": "average",
+  "skill": "expert",
   "seed": 3,
-  "memory": true,
+  "memory": false,
   "match": 1,
-  "kills": 15,
-  "deaths": 5,
+  "kills": 11,
+  "deaths": 8,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
@@ -4001,12 +4241,444 @@
  },
  {
   "map": "districts",
-  "skill": "average",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 11,
+  "deaths": 12,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 10,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 11,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
   "seed": 3,
   "memory": true,
   "match": 2,
-  "kills": 12,
+  "kills": 5,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "districts",
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 11,
+  "deaths": 7,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 2,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 3,
   "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 0,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 2,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 1,
+  "deaths": 10,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 1,
+  "deaths": 6,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 6,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 1,
+  "deaths": 8,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 3,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 6,
+  "deaths": 4,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 3,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 2,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 4,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 3,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 0,
+  "deaths": 0,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 4,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 2,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "beginner",
+  "seed": 3,
+  "memory": true,
+  "match": 3,
+  "kills": 3,
+  "deaths": 6,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "beginner"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 3,
+  "deaths": 6,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 3,
+  "deaths": 5,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 4,
+  "deaths": 6,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 3,
+  "deaths": 6,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 6,
+  "deaths": 9,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
@@ -4016,1170 +4688,498 @@
   "skillAt60": "average"
  },
  {
-  "map": "districts",
+  "map": "monastery",
+  "skill": "average",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 2,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 5,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 9,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 3,
+  "deaths": 8,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 5,
+  "deaths": 9,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 10,
+  "deaths": 5,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 5,
+  "deaths": 6,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 1
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
+  "kills": 5,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 2,
+  "kills": 1,
+  "deaths": 3,
+  "expertise": "beginner",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 3,
+  "memory": false,
+  "match": 3,
+  "kills": 5,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 5,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 2
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "average",
+  "seed": 3,
+  "memory": true,
+  "match": 2,
+  "kills": 6,
+  "deaths": 6,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
   "skill": "average",
   "seed": 3,
   "memory": true,
   "match": 3,
+  "kills": 6,
+  "deaths": 5,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 1,
+  "kills": 4,
+  "deaths": 11,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 2,
+  "kills": 5,
+  "deaths": 8,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 0
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 1,
+  "memory": false,
+  "match": 3,
+  "kills": 2,
+  "deaths": 10,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 1,
+  "kills": 4,
+  "deaths": 11,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 2,
+  "kills": 3,
+  "deaths": 8,
+  "expertise": "average",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 1,
+  "memory": true,
+  "match": 3,
+  "kills": 7,
+  "deaths": 9,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 3
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 1,
+  "kills": 8,
+  "deaths": 10,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 2,
+  "kills": 9,
+  "deaths": 11,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 1,
+   "deaths": 2
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 2,
+  "memory": false,
+  "match": 3,
+  "kills": 5,
+  "deaths": 9,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 0,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 1,
+  "kills": 8,
+  "deaths": 10,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 2,
+  "kills": 10,
+  "deaths": 10,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 3,
+   "deaths": 0
+  },
+  "skillAt60": "average"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 2,
+  "memory": true,
+  "match": 3,
+  "kills": 7,
+  "deaths": 8,
+  "expertise": "expert",
+  "firstMinute": {
+   "minute": 1,
+   "kills": 2,
+   "deaths": 1
+  },
+  "skillAt60": "expert"
+ },
+ {
+  "map": "monastery",
+  "skill": "expert",
+  "seed": 3,
+  "memory": false,
+  "match": 1,
   "kills": 13,
   "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 3,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 10,
-  "deaths": 5,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 5,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 3,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 5,
-  "deaths": 4,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 3,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 7,
-  "deaths": 9,
   "expertise": "expert",
   "firstMinute": {
    "minute": 1,
    "kills": 1,
-   "deaths": 2
+   "deaths": 3
   },
   "skillAt60": "expert"
  },
  {
-  "map": "districts",
+  "map": "monastery",
   "skill": "expert",
-  "seed": 2,
+  "seed": 3,
   "memory": false,
-  "match": 2,
-  "kills": 14,
-  "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 9,
-  "deaths": 6,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 7,
-  "deaths": 9,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
   "match": 2,
   "kills": 7,
   "deaths": 8,
   "expertise": "expert",
   "firstMinute": {
    "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 7,
-  "deaths": 7,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
    "kills": 1,
-   "deaths": 2
+   "deaths": 1
   },
   "skillAt60": "expert"
  },
  {
-  "map": "districts",
+  "map": "monastery",
   "skill": "expert",
   "seed": 3,
   "memory": false,
-  "match": 1,
-  "kills": 11,
-  "deaths": 13,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 15,
-  "deaths": 11,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 10,
-  "deaths": 11,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 11,
-  "deaths": 13,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 11,
-  "deaths": 7,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "districts",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 11,
-  "deaths": 8,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 2,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 4,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 3,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 2,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 3,
-  "deaths": 7,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 0,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 2,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 4,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 0,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 2,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 3,
-  "deaths": 6,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 3,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 3,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 1,
-  "deaths": 3,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 6,
-  "deaths": 2,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 3,
-  "deaths": 5,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 1,
-  "deaths": 4,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "beginner",
-  "seed": 3,
-  "memory": true,
   "match": 3,
   "kills": 2,
-  "deaths": 2,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 5,
-  "deaths": 5,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 3,
-  "deaths": 4,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 4,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 5,
-  "deaths": 5,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 7,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 3,
-  "deaths": 8,
-  "expertise": "average",
+  "deaths": 12,
+  "expertise": "expert",
   "firstMinute": {
    "minute": 1,
    "kills": 0,
    "deaths": 2
   },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 11,
-  "deaths": 2,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
   "skillAt60": "expert"
  },
  {
   "map": "monastery",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 6,
+  "skill": "expert",
+  "seed": 3,
+  "memory": true,
+  "match": 1,
+  "kills": 13,
   "deaths": 9,
-  "expertise": "average",
+  "expertise": "expert",
   "firstMinute": {
    "minute": 1,
    "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 2,
-  "deaths": 8,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 11,
-  "deaths": 2,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
+   "deaths": 3
   },
   "skillAt60": "expert"
  },
  {
   "map": "monastery",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 4,
-  "deaths": 10,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 0,
-  "deaths": 2,
-  "expertise": "beginner",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "average",
+  "skill": "expert",
   "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 3,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
+  "memory": true,
   "match": 2,
   "kills": 8,
-  "deaths": 5,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "beginner"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 5,
-  "deaths": 7,
-  "expertise": "average",
+  "deaths": 8,
+  "expertise": "expert",
   "firstMinute": {
    "minute": 1,
    "kills": 0,
    "deaths": 2
   },
-  "skillAt60": "average"
+  "skillAt60": "expert"
  },
  {
   "map": "monastery",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 3,
-  "deaths": 7,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 6,
-  "deaths": 5,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 2
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "average",
+  "skill": "expert",
   "seed": 3,
   "memory": true,
   "match": 3,
   "kills": 8,
-  "deaths": 5,
+  "deaths": 9,
   "expertise": "average",
   "firstMinute": {
    "minute": 1,
-   "kills": 0,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 1,
-  "kills": 4,
-  "deaths": 8,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
    "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 2,
-  "kills": 8,
-  "deaths": 9,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 1,
-  "memory": false,
-  "match": 3,
-  "kills": 7,
-  "deaths": 11,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
    "deaths": 2
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 1,
-  "kills": 4,
-  "deaths": 8,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 2,
-  "kills": 11,
-  "deaths": 5,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 0
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 1,
-  "memory": true,
-  "match": 3,
-  "kills": 6,
-  "deaths": 9,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 1,
-  "kills": 7,
-  "deaths": 9,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 2,
-  "kills": 6,
-  "deaths": 9,
-  "expertise": "average",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 2,
-  "memory": false,
-  "match": 3,
-  "kills": 5,
-  "deaths": 9,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 1,
-  "kills": 7,
-  "deaths": 9,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 2,
-  "kills": 10,
-  "deaths": 8,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 0
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 2,
-  "memory": true,
-  "match": 3,
-  "kills": 10,
-  "deaths": 7,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 1,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 1,
-  "kills": 5,
-  "deaths": 11,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 2,
-  "kills": 6,
-  "deaths": 11,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "average"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 3,
-  "memory": false,
-  "match": 3,
-  "kills": 9,
-  "deaths": 7,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 1,
-  "kills": 5,
-  "deaths": 11,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 0,
-   "deaths": 3
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 2,
-  "kills": 9,
-  "deaths": 8,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
-  },
-  "skillAt60": "expert"
- },
- {
-  "map": "monastery",
-  "skill": "expert",
-  "seed": 3,
-  "memory": true,
-  "match": 3,
-  "kills": 5,
-  "deaths": 7,
-  "expertise": "expert",
-  "firstMinute": {
-   "minute": 1,
-   "kills": 2,
-   "deaths": 1
   },
   "skillAt60": "expert"
  }

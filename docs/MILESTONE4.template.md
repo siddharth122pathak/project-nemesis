@@ -15,7 +15,12 @@ runs. Re-run it and the tables update.
 | Skill rating | Movement + fight results | Adds the player's accuracy and reaction time, and weighs each fight by how hard the bot was playing, so experts stay rated expert |
 | Memory | Forgets the player when the match ends | Remembers returning players by name across matches (`NEMESIS_MEMORY`) |
 | Navigation | Shipment container tops unreachable; 3 of 596 test routes failed | Wall jumps reach container tops; failed ledge jumps are routed around; the walkable grid keeps only areas connected both ways |
-| Tests | 1 flaky server test (timer-based) | 22 tests, server tests wait for data instead of a timer |
+| Turning | Snaps to any direction instantly | Turns no faster than a person flicks a mouse: 450°/s (beginner profile), 800°/s (average), 1400°/s (expert) |
+| Waiting for the player | Never; always on the move | Once its path prediction has proven itself, it waits (ambushes) where the player is predicted to pass, preferably off to the side so the player walks past and is caught from behind. It stops ambushing a player when ambushes keep losing |
+| Checking its own predictions | None | Every second it checks where it would have predicted the player to be 4 s ago against where they really are, and weakens the learned direction when it was wrong |
+| Learning routes | Direction of travel per spot | Also "from here this player ends up there 2, 4 or 8 s later", so it predicts turns at corners, not only straight lines |
+| Hearing | None | Hears gunshots within 40 m (goes to check) and running footsteps within 14 m (looks that way), a few meters off like real sound |
+| Tests | 1 flaky server test (timer-based) | 24 tests, server tests wait for data instead of a timer |
 
 ## How it was measured
 
@@ -54,10 +59,10 @@ smaller share of its fights.
 
 **Honest reading:**
 
-- **Switching difficulty is the biggest gain.** Against experts it adds about +0.36 K/D and is ahead in
-  28 of 30 matched runs (behind in 1).
-- **Learning alone helps a little, but not clearly yet.** It is ahead in 52 of 90 matched runs
-  (behind in 38), and the average gain is +0.06 K/D, but {{LEARN_SIG}}. The Milestone 4 target
+- **Switching difficulty is the biggest gain.** Against experts it adds about +0.25 K/D and is ahead in
+  25 of 30 matched runs (behind in 4).
+- **Learning alone helps a little, but not clearly yet.** It is ahead in 50 of 90 matched runs
+  (behind in 38), and the average gain is +0.05 K/D, but {{LEARN_SIG}}. The Milestone 4 target
   was a clear gain from learning alone, and that target is **not met yet**.
 
 ## Milestone 2 code vs. Milestone 4 code
@@ -68,11 +73,30 @@ Same seeds, same maps, same simulated players.
 
 ![skill](images/m4/charts/skill_end_m2_vs_m4.png)
 
-- The full bot is stronger against experts (0.50 → 0.62) and average players (0.66 → 0.88).
-- Hit rate is back up from 16.8% to 21.6% while still sprinting, sliding and jumping. It is still
+- The full bot is stronger against experts (0.50 → 0.54) and average players (0.66 → 0.79), even
+  though it now turns at a human speed (next section).
+- Hit rate is back up from 16.8% to 22.5% while still sprinting, sliding and jumping. It is still
   below v0.1's 24.8%, which stood still and shot.
-- Experts are now rated expert at the end of 24 of 30 matches, up from 18 of 30. Beginners are
+- Experts are now rated expert at the end of 26 of 30 matches, up from 18 of 30. Beginners are
   30 of 30.
+
+## How human-like it plays
+
+The goal for this milestone was a bot that plays the way a person does, not one that wins by
+doing things a person cannot. Same {{RUNS}} runs as above:
+
+{{HUMAN}}
+
+- **No inhuman turns.** v0.1 snapped straight to any direction, hundreds of thousands of times.
+  v0.4 never turns faster than a person flicking a mouse, so a player who gets behind it really
+  does have a moment before it can turn and shoot back.
+- **Ambushes win more often than other fights.** For the full bot, fights that start from an
+  ambush are won {{AMB_RATE}} of the time ({{AMB_N}} fights), against {{OTH_RATE}} for all other
+  fights. That is still a small number of fights, so it moves the overall K/D very little.
+- **The cost of playing fair.** The first Milestone 4 run (commit `162a6ff`, before human-speed
+  turning, hearing and ambushes) reached 0.62 K/D against experts. Now the bot is at 0.54. Short
+  checks point at the turning limit as the main cause: it is the price of not snapping round. The
+  limit is a setting (`turn` in each skill profile in `ai/nemesis-learner.js`).
 
 ## Over the match, against experts
 
@@ -83,8 +107,8 @@ Share of fights the bot wins, in 2-minute windows:
 ![curve](images/m4/charts/learning_curve_expert.png)
 
 The full bot is ahead from the first two minutes because it rates the player early and switches
-profile. The two learning-only lines stay close together through the match, which matches the
-small gain in the table above.
+profile. All three lines rise a little toward the end of the match. The two lines without the
+difficulty change stay close together, which matches the small gain from learning alone above.
 
 ## Remembering the player across matches
 
@@ -94,22 +118,23 @@ same bot, once with memory and once without ({{SERIES_MATCHES}} matches in total
 {{MEMORY}}
 
 With memory the bot rates the returning player correctly after 60 s more often in matches 2 and 3
-(52 and 49 of 54, against 47 and 47 without). K/D does not improve consistently: memory is behind
-in match 2 and slightly ahead in match 3. Memory makes the first minute faster, but it does not
+(48 and 49 of 54, against 45 and 44 without). K/D does not improve consistently: memory is behind
+in match 2 and slightly ahead in match 3. Memory gets the rating right sooner, but it does not
 make the bot win more yet.
 
 ## Per map (K/D / time stuck)
 
 {{PER_MAP}}
 
-Time stuck while moving is effectively zero on every map for all v0.4 versions (the worst full-bot
-run is under 1%). v0.1 spent 18.6% of its time stuck on average.
+Time stuck while moving is effectively zero on every map for all v0.4 versions (the worst run is
+1%). v0.1 spent 18.6% of its time stuck on average.
 
 ## What's next
 
-1. **Make learning alone clearly pay off.** The predictions are made but the bot does not act on
-   them strongly enough. Next step: commit to the predicted intercept spot (wait there instead of
-   only looking), and score the prediction itself so wrong guesses get dropped faster.
+1. **Make learning alone clearly pay off.** The bot now predicts, checks its predictions and waits
+   for the player, but the prediction is right only about a third of the time (within 6 m, 4 s
+   ahead), so it sets about one ambush per match. Next step: predict from the player's last few
+   spots instead of one, so it is right more often and can ambush more.
 2. **Turn memory into wins.** Start a returning player's match with the fight plan that worked
    last time, not only the skill rating.
 3. **Test with real players.** The IRB study will check whether these simulated results hold up

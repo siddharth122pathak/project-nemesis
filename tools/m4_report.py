@@ -224,6 +224,26 @@ memory_tbl = flush()
 SER_MIN = 6
 SER_N = len({(x["map"], x["skill"], x["seed"]) for x in SERIES})
 
+# ---------------- 4b. how human-like (current code)
+def fights(rs, kinds):
+    w = l = 0
+    for r in rs:
+        for k, v in r.get("fights", {}).items():
+            if k in kinds: w += v[0]; l += v[1]
+    return w, l
+row("Measurement", *[LABEL[c] for c in CFG])
+row(*["---"] * 5)
+row("Turns faster than a person can flick (over 2000°/s), all runs", *[sum(r.get("snapTurns", 0) for r in tot[c]) for c in CFG])
+row("Shots fired while facing away", *[sum(r["firedFacingAway"] for r in tot[c]) for c in CFG])
+row("Path prediction: right within 6 m, 4 s ahead (avg)", *["-" if c == "v0.1" else f"{100 * mean([r for r in tot[c] if r.get('predHit') is not None], 'predHit'):.0f}%" for c in CFG])
+row("Ambushes set (waiting where the player is predicted to pass)", *[sum(r.get("ambushes", 0) for r in tot[c]) for c in CFG])
+row("Fights started from an ambush: won / lost", *[("-" if c in ("v0.1", "nolearn") else "{} / {}".format(*fights(tot[c], ("ambush", "backstab")))) for c in CFG])
+row("... of those, caught the player from behind: won / lost", *[("-" if c in ("v0.1", "nolearn") else "{} / {}".format(*fights(tot[c], ("backstab",)))) for c in CFG])
+row("Other fights: won / lost", *["{} / {}".format(*fights(tot[c], ("other",))) if c != "v0.1" else "-" for c in CFG])
+human_tbl = flush()
+AMB_W, AMB_L = fights(tot["full"], ("ambush", "backstab"))
+OTH_W, OTH_L = fights(tot["full"], ("other",))
+
 # ---------------- 5. per map (full bot)
 row("Map", *[f"{LABEL[c]}: K/D / stuck" for c in CFG])
 row(*["---"] * 5)
@@ -234,7 +254,8 @@ per_map = flush()
 tpl = open(os.path.join(ROOT, "docs/MILESTONE4.template.md")).read()
 rep = {"RUNS": len(RUNS), "OLDRUNS": len(OLD), "MIN": MIN, "SEEDS": SEEDS, "HEADLINE": headline, "CONTRIB": contrib,
        "BEFORE_AFTER": before_after, "CURVE": curve_tbl, "MEMORY": memory_tbl, "PER_MAP": per_map, "LEARN_SIG": LEARN_SIG,
-       "SERIES_N": SER_N, "SERIES_MATCHES": len(SERIES), "SER_MIN": SER_MIN}
+       "SERIES_N": SER_N, "HUMAN": human_tbl, "AMB_RATE": f"{100 * AMB_W / max(1, AMB_W + AMB_L):.0f}%", "OTH_RATE": f"{100 * OTH_W / max(1, OTH_W + OTH_L):.0f}%",
+       "AMB_N": AMB_W + AMB_L, "SERIES_MATCHES": len(SERIES), "SER_MIN": SER_MIN}
 for k, v in rep.items():
     tpl = tpl.replace("{{" + k + "}}", str(v))
 assert "{{" not in tpl, tpl[tpl.index("{{"):tpl.index("{{") + 40]

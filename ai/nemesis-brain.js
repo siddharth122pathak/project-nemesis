@@ -66,7 +66,7 @@ function metricsOf(room, bid) {
     b.metrics.set(bid, {
       kills: 0, deaths: 0, events: [], ttk: [], ttd: [], shots: 0, hits: 0, facingErr: 0, firedAway: 0, cancelled: 0,
       stuck: 0, moveSecs: 0, cells: new Set(), sprintSecs: 0, slides: 0, jumps: 0, switches: 0, aliveSecs: 0,
-      fastOpeners: 0, engagements: 0,
+      fastOpeners: 0, engagements: 0, ambushes: 0, ambushContacts: 0,
     });
   }
   return b.metrics.get(bid);
@@ -77,7 +77,19 @@ function face(bot, x, z) {
   const s = bot.ai;
   if (s && s.aimLock && Date.now() < s.aimLock.until) { x = s.aimLock.x; z = s.aimLock.z; }
   const dx = x - bot.pos[0], dz = z - bot.pos[2];
-  if (Math.abs(dx) + Math.abs(dz) > 1e-3) bot.ry = Math.atan2(-dx, -dz);
+  if (Math.abs(dx) + Math.abs(dz) < 1e-3) return;
+  if (s && s.v === 2) s.wantRy = Math.atan2(-dx, -dz);   // turned at a human speed in turnToward()
+  else bot.ry = Math.atan2(-dx, -dz);
+}
+
+// Turn toward where the bot wants to look, no faster than a person moves a mouse (deg/s per skill profile).
+function turnToward(bot, degPerSec, dt) {
+  const s = bot.ai;
+  if (s.wantRy === undefined) return;
+  let d = s.wantRy - (bot.ry || 0);
+  d = Math.atan2(Math.sin(d), Math.cos(d));
+  const max = (degPerSec * Math.PI / 180) * dt;
+  bot.ry = (bot.ry || 0) + Math.max(-max, Math.min(max, d));
 }
 
 function pitchTo(bot, t) {
@@ -183,17 +195,18 @@ function startEngagement(room, bot, target, prof) {
     const opts = L.PLANS.filter((p) => prof.approaches.includes(p.approach));
     plan = opts[Math.floor(Math.random() * opts.length)];
   }
-  s.eng = { tid: target.id, start: now, lastSeen: now, plan, ctx, dealt: 0, taken: 0, pDealt: 0, pTaken: 0, lastPartial: now };
+  s.eng = { tid: target.id, start: now, lastSeen: now, plan, ctx, origin: s.state === 'ambush' ? (s.ambush && s.ambush.backstab ? 'backstab' : 'ambush') : 'other', dealt: 0, taken: 0, pDealt: 0, pTaken: 0, lastPartial: now };
   if (m && (!m.fightStart || now - m.fightStart > 4000)) { m.fightStart = now; m.fightShot = false; }
   // holding an angle: if the bot was already looking where the player appeared and standing still,
   // it reacts faster, like a person holding an angle. Learning is what puts it in those spots.
   const dx = target.p.pos[0] - bot.pos[0], dz = target.p.pos[2] - bot.pos[2], dl = Math.hypot(dx, dz) || 1;
   const facing = (-Math.sin(bot.ry || 0) * dx - Math.cos(bot.ry || 0) * dz) / dl;
   const aimedHere = facing > Math.cos((35 * Math.PI) / 180);
-  const held = s.state === 'hold' && aimedHere;   // standing still, holding the angle
+  const held = ['hold', 'ambush'].includes(s.state) && aimedHere;   // standing still, holding the angle
   const checking = !held && aimedHere && ['patrol', 'hunt', 'search'].includes(s.state);   // moving, but looking the right way
   const mt = metricsOf(room, s.bid);
   mt.engagements++;
+  if (s.state === 'ambush') { mt.ambushContacts++; if (s.ambush && s.ambush.backstab) mt.backstabs = (mt.backstabs || 0) + 1; }
   if (held) mt.fastOpeners++;
   if (checking) mt.checkOpeners = (mt.checkOpeners || 0) + 1;
   s.canShootAt = Math.max(s.canShootAt || 0, now + prof.reaction * 1000 * (held ? 0.55 : checking ? 0.75 : 1) + between(80, 200));
@@ -221,6 +234,9 @@ function endEngagement(room, bot, outcome) {
   s.eng = null;
 }
 
+// kills and deaths by how the fight started (from an ambush, caught from behind, or anything else)
+function fightTally(mt, origin, lost) { mt.fights = mt.fights || {}; (mt.fights[origin] = mt.fights[origin] || [0, 0])[lost]++; }
+
 // Called by the server whenever anyone damages anyone (after health is reduced).
 function onDamage(room, attackerId, victimId, dmg, killed) {
   const b = brainOf(room);
@@ -247,11 +263,13 @@ function onDamage(room, attackerId, victimId, dmg, killed) {
     const ttk = e ? (now - e.start) / 1000 : null;
     mt.kills++;
     mt.events.push({ t: now, type: 'kill' });
+    fightTally(mt, e ? e.origin : 'other', 0);
     if (ttk !== null) mt.ttk.push(ttk);
     const m = modelOf(room, victimId);
     m.botKills++;
     m.recordFight('bot', adaptedLevel(room, victimId));
     if (ttk !== null) m.botTtk.push(ttk);
+    if (e && e.origin !== 'other') m.ambushWins++;
     if (b.learn && e) {
       m.bandit.update(e.ctx, e.plan.id, L.fightReward('kill', ttk));
       m.note(now, `killed ${v.name} in ${ttk.toFixed(1)} s with plan ${e.plan.id} \u2192 plan scored up`);
@@ -265,11 +283,13 @@ function onDamage(room, attackerId, victimId, dmg, killed) {
     const ttd = e ? (now - e.start) / 1000 : (now - (v.ai.lifeStart || now)) / 1000;
     mt.deaths++;
     mt.events.push({ t: now, type: 'death' });
+    fightTally(mt, e ? e.origin : 'unaware', 1);
     mt.ttd.push(ttd);
     if (!a.bot) {
       const m = modelOf(room, attackerId);
       const dist = Math.hypot(a.pos[0] - v.pos[0], a.pos[2] - v.pos[2]);
       m.playerKills++;
+      if (e && e.origin !== 'other') { m.ambushLosses++; if (b.learn && !m.ambushWorks()) m.note(now, 'ambushes are not working on this player; back to hunting'); }
       m.recordFight('player', adaptedLevel(room, attackerId));
       m.playerTtk.push(ttd);
       m.playerKillRanges.push(dist);
@@ -357,6 +377,31 @@ function viewSpot(room, api, bot, spot, band, maxR = 8) {
   return best;
 }
 
+// Where to wait for a player predicted to come through `watch` heading along `dir`. Like a person
+// holding an off-angle, it prefers a spot the player cannot see on the way in but that sees the
+// path just after `watch`, so the player walks past and is caught from behind. Falls back to any
+// spot 6-16 m away with a clear view of `watch`.
+function ambushSpot(room, api, watch, dir) {
+  const nav = navFor(room.map), eye = 1.6, chest = 1.4;
+  const blocked = (a, b) => api.segmentBlocked(room.map, a[0], a[1] + eye, a[2], b[0], b[1] + chest, b[2]);
+  let fallback = null;
+  const up = dir ? [watch[0] - dir[0] * 8, watch[1], watch[2] - dir[1] * 8] : null;
+  const down = dir ? [watch[0] + dir[0] * 6, watch[1], watch[2] + dir[1] * 6] : null;
+  for (let i = 0; i < 36; i++) {
+    const a = Math.random() * Math.PI * 2, r = between(6, 16);
+    const n = nav.nearest(watch[0] + Math.cos(a) * r, watch[1], watch[2] + Math.sin(a) * r, 2);
+    if (n < 0) continue;
+    const p = nav.pos(n);
+    if (Math.abs(p[1] - watch[1]) > 4) continue;
+    if (dir) {
+      const behind = ((p[0] - down[0]) * dir[0] + (p[2] - down[2]) * dir[1]) / (Math.hypot(p[0] - down[0], p[2] - down[2]) || 1);
+      if (behind < -0.3 && !blocked(p, down) && blocked(up, p)) return { spot: p, aim: down, backstab: true };
+    }
+    if (!fallback && !blocked(p, watch)) fallback = { spot: p, aim: watch, backstab: false };
+  }
+  return fallback;
+}
+
 // a reachable spot to the side of the target (flank), at the plan's range
 function flankSpot(room, bot, t, band) {
   const nav = navFor(room.map);
@@ -370,13 +415,32 @@ function flankSpot(room, bot, t, band) {
   return null;
 }
 
-function patrolGoal(room, bot, tid) {
+function patrolGoal(room, api, bot, tid) {
   const b = brainOf(room), nav = navFor(room.map), s = bot.ai;
+  s.ambush = null;
   // intercept: head for where the player will probably be a few seconds from now
   if (on(room, 'intercept') && s && s.seen && Date.now() - s.seen.at < 20000) {
     const m = b.models.get(s.seen.tid);
     const p = m ? m.predictPath(room.map, s.seen.pos, (Date.now() - s.seen.at) / 1000 + 4) : null;
-    if (p && Math.hypot(p[0] - bot.pos[0], p[2] - bot.pos[2]) > 6) { const n = nav.nearest(p[0], p[1], p[2], 4); if (n >= 0) return nav.pos(n); }
+    if (p && Math.hypot(p[0] - bot.pos[0], p[2] - bot.pos[2]) > 6) {
+      const n = nav.nearest(p[0], p[1], p[2], 4);
+      // once the prediction has proven itself, wait for the player there instead of walking into them
+      const a = n >= 0 && m.predConfident() && m.ambushWorks() ? ambushSpot(room, api, nav.pos(n), m.flowAt(room.map, p[0], p[1], p[2])) : null;
+      if (a) { s.ambush = { ...a, hold: 2500 + 5000 * m.predHit }; return a.spot; }
+      if (n >= 0) return nav.pos(n);
+    }
+  }
+  // camp the player's usual route: a busy spot they always pass in the same direction
+  if (on(room, 'intercept') && Math.random() < 0.5) {
+    for (const m of b.models.values()) {
+      if (!m.predConfident() || !m.ambushWorks()) continue;
+      const cells = m.heatFor(room.map).top(12).filter((c) => Math.hypot(c[0] - bot.pos[0], c[2] - bot.pos[2]) < 45);
+      const c = cells[Math.floor(Math.random() * Math.min(4, cells.length))];
+      const dir = c ? m.flowAt(room.map, c[0], c[1], c[2]) : null;
+      const n = c && dir ? nav.nearest(c[0], c[1], c[2], 3) : -1;
+      const a = n >= 0 ? ambushSpot(room, api, nav.pos(n), dir) : null;
+      if (a && Math.hypot(a.spot[0] - bot.pos[0], a.spot[2] - bot.pos[2]) > 4) { s.ambush = { ...a, hold: 5000 + 6000 * m.predHit }; return a.spot; }
+    }
   }
   if (on(room, 'patrol')) {
     // go where the opponent usually travels
@@ -428,6 +492,29 @@ function likelyContact(room, api, bot, s) {
   return best;
 }
 
+function m0Note(room, s, text) {
+  const m = s.seen ? brainOf(room).models.get(s.seen.tid) : null;
+  if (m && (!m._ambushNoteAt || Date.now() - m._ambushNoteAt > 15000)) { m._ambushNoteAt = Date.now(); m.note(Date.now(), text); }
+}
+
+// What a person would hear: gunshots within 40 m and running footsteps within 14 m. Sound gives a
+// rough direction (a few meters off), not an exact position.
+function hear(room, bot, s, alive, now) {
+  if (s.heard && now - s.heard.at < 600) return s.heard;
+  const b = brainOf(room);
+  let best = null, bestD = Infinity;
+  for (const [oid, o] of alive) {
+    if (o.bot) continue;
+    const d = Math.hypot(o.pos[0] - bot.pos[0], o.pos[2] - bot.pos[2]);
+    const m = b.models.get(oid);
+    const shot = m && m.lastShot && now - m.lastShot.at < 800 && d < 40;
+    const steps = o.spr && !o.sl && d < 14;
+    if ((shot || steps) && d < bestD) { bestD = d; best = { tid: oid, shot, pos: [o.pos[0] + between(-3, 3), o.pos[1], o.pos[2] + between(-3, 3)], at: now }; }
+  }
+  if (best) s.heard = best;
+  return best;
+}
+
 function enter(s, state, ms) { s.state = state; s.until = Date.now() + ms; }
 
 function tickV2(room, dt, api, bid, bot, alive) {
@@ -464,6 +551,14 @@ function tickV2(room, dt, api, bid, bot, alive) {
   if (s.eng && b.models.has(s.eng.tid)) b.models.get(s.eng.tid).engagedSeconds += dt;
   const plan = s.eng ? s.eng.plan : null;
   const band = plan ? L.RANGES[plan.range] : [9, 20];
+
+  // --- heard someone: gunfire draws it in, footsteps make it look ---
+  const heard = !target ? hear(room, bot, s, alive, now) : null;
+  if (heard && heard.shot && ['patrol', 'search', 'ambush'].includes(s.state) && !(s.seen && now - s.seen.at < 3000)) {
+    s.seen = { tid: heard.tid, pos: heard.pos, at: now };
+    enter(s, 'hunt', 8000); s.searches = 0; s.ambush = null;
+    go(room, bot, heard.pos, heard.tid);
+  }
 
   // --- lost sight: hunt where the model predicts the target went ---
   if (!target && s.seen && ['engage', 'peek'].includes(s.state) && now - s.seen.at > 700) {
@@ -542,11 +637,18 @@ function tickV2(room, dt, api, bid, bot, alive) {
       if (r !== 'moving' || now > s.until) enter(s, 'hunt', 0);
       break;
     }
+    case 'ambush': {   // stand still, aimed at the spot the player is predicted to come through
+      if (heard) face(bot, heard.pos[0], heard.pos[2]);
+      else if (s.ambush) face(bot, s.ambush.aim[0], s.ambush.aim[2]);
+      if (now > s.until || !s.ambush) { s.ambush = null; enter(s, 'patrol', 0); bot.route = null; }
+      break;
+    }
     case 'hunt':
     case 'search': {
       speed = SPEED.sprint; s.sprint = true; wantMove = true;
       const r = bot.route ? MOVE.follow(nav, bot, speed, dt) : 'arrived';
-      if (bot.moveDir) face(bot, bot.pos[0] + bot.moveDir[0], bot.pos[2] + bot.moveDir[1]);
+      if (heard) face(bot, heard.pos[0], heard.pos[2]);
+      else if (bot.moveDir) face(bot, bot.pos[0] + bot.moveDir[0], bot.pos[2] + bot.moveDir[1]);
       if (r !== 'moving' || now > s.until) {
         if (s.searches >= 3 || !s.seen) { enter(s, 'patrol', 0); bot.route = null; break; }
         s.searches++;
@@ -566,7 +668,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
     default: {   // patrol
       s.flanked = false;
       if (!bot.route || now > s.until || bot.route.i >= bot.route.pts.length) {
-        const g = patrolGoal(room, bot, null);
+        const g = patrolGoal(room, api, bot, null);
         s.until = now + 20000;
         if (g) go(room, bot, g, null);
         s.sprintLeg = prof === L.PROFILES.beginner ? Math.random() < 0.3 : Math.random() < 0.8;
@@ -575,10 +677,18 @@ function tickV2(room, dt, api, bid, bot, alive) {
       s.sprint = s.sprintLeg;
       wantMove = true;
       const r = MOVE.follow(nav, bot, speed, dt);
+      if (r === 'arrived' && s.ambush) {
+        bot.route = null;
+        enter(s, 'ambush', s.ambush.hold);
+        metricsOf(room, bid).ambushes++;
+        m0Note(room, s, 'waiting where the player usually comes through');
+        break;
+      }
       if (r === 'arrived' || r === 'blocked') bot.route = null;
       // check the spots this player killed it from (pre-aim), otherwise look where it walks
       let looked = false;
-      if (on(room, 'threats') && prof.preaim) {
+      if (heard) { face(bot, heard.pos[0], heard.pos[2]); looked = true; }
+      if (!looked && on(room, 'threats') && prof.preaim) {
         for (const [id, m] of b.models) {
           for (const th of m.threatsFor(room.map)) {
             const d = Math.hypot(th[0] - bot.pos[0], th[2] - bot.pos[2]);
@@ -594,6 +704,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
     }
   }
 
+  turnToward(bot, prof.turn || 600, dt);
   MOVE.settle(nav, bot, dt);
   if (shoot && target) maybeShoot(room, api, bid, bot, target, prof);
   bot.spr = s.sprint && wantMove;
@@ -633,7 +744,7 @@ function tickBots(room, dt, api) {
   for (const [bid, bot] of room.players) {
     if (!bot.bot || !bot.inGame || bot.dead) continue;
     const mt = metricsOf(room, bid);
-    const before = bot.pos.slice();
+    const before = bot.pos.slice(), ry0 = bot.ry || 0;
     const r = b.version === 1 ? tickV1(room, dt, api, bid, bot, alive) : tickV2(room, dt, api, bid, bot, alive);
     // metrics (same rules for v1 and v2)
     mt.aliveSecs += dt;
@@ -647,6 +758,9 @@ function tickBots(room, dt, api) {
       }
     }
     if (bot.spr) mt.sprintSecs += dt;
+    // turns faster than even a pro player flicks (over 2000 deg/s), e.g. snapping straight round
+    const turn = Math.abs(Math.atan2(Math.sin((bot.ry || 0) - ry0), Math.cos((bot.ry || 0) - ry0))) * 180 / Math.PI;
+    if (dt > 0 && turn / dt > 2000) mt.snapTurns = (mt.snapTurns || 0) + 1;
     mt.cells.add(`${Math.floor(bot.pos[0] / 2)},${Math.floor(bot.pos[2] / 2)},${Math.round(bot.pos[1] / 2.5)}`);
   }
 }
@@ -674,6 +788,8 @@ function onPlayerShot(room, id) {
   if (!b.models.has(id) && !room.players.has(id)) return;
   const m = modelOf(room, id), now = Date.now();
   m.shots++;
+  const q = room.players.get(id);
+  if (q) m.lastShot = { pos: q.pos.slice(), at: now };
   if (m.fightStart && !m.fightShot) { m.fightShot = true; m.reactions.push((now - m.fightStart) / 1000); if (m.reactions.length > 30) m.reactions.shift(); }
 }
 

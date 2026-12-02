@@ -114,6 +114,8 @@ function runOne(map, skill, cfg, seed, minutes, opts = {}) {
     shots: mt.shots, hits: mt.hits, hitRate: +(100 * mt.hits / Math.max(1, mt.shots)).toFixed(1),
     firedFacingAway: mt.firedAway, facingErrAtFire: mt.facingErr, cancelledTurnedAway: mt.cancelled,
     fastOpeners: mt.fastOpeners, checkOpeners: mt.checkOpeners || 0, engagements: mt.engagements,
+    ambushes: mt.ambushes || 0, ambushContacts: mt.ambushContacts || 0, backstabs: mt.backstabs || 0, fights: mt.fights || {}, snapTurns: mt.snapTurns || 0,
+    predTests: model ? model.predTests : 0, predHit: model && model.predTests ? +model.predHit.toFixed(3) : null,
     coveragePct: +(100 * mt.cells.size / Math.max(1, walk2m)).toFixed(1),
     sprintPct: +(100 * mt.sprintSecs / Math.max(1, mt.aliveSecs)).toFixed(1),
     slidesPerMin: +(mt.slides / minutes).toFixed(2), jumpsPerMin: +(mt.jumps / minutes).toFixed(2), switchesPerMin: +(mt.switches / minutes).toFixed(2),
