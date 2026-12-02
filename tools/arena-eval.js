@@ -1,5 +1,5 @@
 'use strict';
-// Bot measurement harness: what already existed (v0.1) vs. the current bot (v0.3).
+// Bot measurement harness: what already existed (v0.1) vs. the current bot (v0.4, Milestone 4).
 //
 // Runs the real bot code (ai/*.js) in simulated LAB ARENA rooms, much faster than real time:
 // one Nemesis bot vs. one scripted human player, on every map, against beginner / average / expert
@@ -11,8 +11,8 @@
 // A second experiment, "series", plays 3 matches in a row against the same player with and without
 // memory between matches.
 //
-// Usage: node tools/arena-eval.js [minutes=10] [seeds=5] [outDir=eval_out/m3]
-//        node tools/arena-eval.js series [minutes=6] [seeds=3] [outDir=eval_out/m3]
+// Usage: node tools/arena-eval.js [minutes=10] [seeds=5] [outDir=eval_out/m4]
+//        node tools/arena-eval.js series [minutes=6] [seeds=3] [outDir=eval_out/m4]
 const fs = require('fs');
 const path = require('path');
 
@@ -144,13 +144,13 @@ function runSeries(minutes, seeds, outDir) {
 
 function main() {
   if (process.argv[2] === 'series') {
-    const outDir = path.resolve(process.argv[5] || 'eval_out/m3');
+    const outDir = path.resolve(process.argv[5] || 'eval_out/m4');
     fs.mkdirSync(outDir, { recursive: true });
     return runSeries(Number(process.argv[3]) || 6, Number(process.argv[4]) || 3, outDir);
   }
   const minutes = Number(process.argv[2]) || 10;
   const seeds = Number(process.argv[3]) || 5;
-  const outDir = path.resolve(process.argv[4] || 'eval_out/m3');
+  const outDir = path.resolve(process.argv[4] || 'eval_out/m4');
   fs.mkdirSync(outDir, { recursive: true });
   const runs = [];
   const started = process.hrtime.bigint();
