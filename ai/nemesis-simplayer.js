@@ -115,6 +115,7 @@ function tickSims(room, dt, api) {
         const far = Math.max(0.35, 1 - d / 70);   // people miss more at long range
         const chance = sk.accuracy * inBand * lateral * moving * far * (lowHp ? 0.8 : 1);
         api.broadcastRoom(room, { t: 'shot', from: id, origin: [p.pos[0], p.pos[1] + 1.6, p.pos[2]], dir: [rx, Math.sin(p.pitch), rz], w: p.w });
+        if (api.onPlayerShot) api.onPlayerShot(room, id);
         if (Math.random() < chance) {
           const head = Math.random() < 0.15 * sk.accuracy * 3;
           const fall = p.w === 2 ? Math.max(0.2, 1 - Math.max(0, d - 6) * 0.08) : 1;

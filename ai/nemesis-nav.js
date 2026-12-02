@@ -11,6 +11,7 @@ const CELL = 0.5;
 const RADIUS = 0.42;    // player radius (client uses 0.45; slightly smaller avoids blocking doorways)
 const HEAD = 1.75;      // standing height
 const STEP = 0.55, JUMP = 1.4, DROP = 4.5;   // step: client lifts players onto ledges <= 0.52 m
+const WALLJUMP = 2.65;   // jump + one wall jump off the ledge's side (client: 1.45 m + 1.3 m)
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 
 class MinHeap {
@@ -152,7 +153,14 @@ class NavGrid {
     return true;
   }
 
-  // outgoing edges of node n: [neighbor, cost, kind] with kind 0 walk, 1 jump, 2 drop
+  // true if node n's own cell has another floor (a plate or overhang) between it and height top
+  _overhead(n, top) {
+    const c = this.nodeCell[n], h = this.h[n];
+    for (let m = this.start[c]; m < this.start[c + 1]; m++) if (this.h[m] > h + 0.3 && this.h[m] < top + 0.3) return true;
+    return false;
+  }
+
+  // outgoing edges of node n: [neighbor, cost, kind] with kind 0 walk, 1 jump, 2 drop, 3 wall jump
   edges(n) {
     const out = [];
     for (let d = 0; d < 8; d++) {
@@ -161,6 +169,11 @@ class NavGrid {
       let m = this._neighborNode(n, di, dj, STEP, STEP), kind = 0;
       if (m < 0 && !diag) { m = this._neighborNode(n, di, dj, JUMP, STEP); if (m >= 0) kind = 1; }
       if (m < 0 && !diag) { m = this._neighborNode(n, di, dj, STEP, DROP); if (m >= 0) kind = 2; }
+      if (m < 0 && !diag) {
+        m = this._neighborNode(n, di, dj, WALLJUMP, STEP);
+        if (m >= 0 && this._overhead(n, this.h[m])) m = -1;   // something above blocks the jump
+        if (m >= 0) kind = 3;
+      }
       if (m < 0 && !diag && this._gap(n, di, dj)) {
         // walk off a ledge: the strip next to a wall is too narrow to stand in, so land one cell further out
         m = this._neighborNode(n, 2 * di, 2 * dj, -STEP, DROP);
@@ -169,7 +182,7 @@ class NavGrid {
       if (m < 0) continue;
       if (diag && (this._neighborNode(n, di, 0, STEP) < 0 || this._neighborNode(n, 0, dj, STEP) < 0)) continue;   // no corner cutting
       const base = diag ? 1.4142 * CELL : CELL;
-      out.push([m, base * (1 + this.tight[m] * 0.12) + (kind === 1 ? 1.2 : kind === 2 ? 0.4 : 0), kind]);
+      out.push([m, base * (1 + this.tight[m] * 0.12) + (kind === 1 ? 1.2 : kind === 2 ? 0.4 : kind === 3 ? 2.5 : 0), kind]);
     }
     return out;
   }
@@ -353,4 +366,4 @@ function navFor(map) {
   return cache.get(map);
 }
 
-module.exports = { NavGrid, navFor, CELL, STEP, JUMP, DROP };
+module.exports = { NavGrid, navFor, CELL, STEP, JUMP, DROP, WALLJUMP };

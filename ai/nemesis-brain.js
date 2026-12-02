@@ -24,6 +24,9 @@ const between = (a, b) => a + Math.random() * (b - a);
 
 const DEFAULT_VERSION = Number(process.env.NEMESIS_VERSION) === 1 ? 1 : 2;
 const DEFAULT_LEARN = process.env.NEMESIS_LEARN !== '0';
+const DEFAULT_MEMORY = process.env.NEMESIS_MEMORY !== '0';
+// Players the bots have met before, by name: a new match starts from what was learned last time.
+const MEMORY = new Map();
 
 // ---------------------------------------------------------------- room state
 function brainOf(room) {
@@ -31,6 +34,7 @@ function brainOf(room) {
     room.brain = {
       version: room.nemesisVersion || DEFAULT_VERSION,
       learn: room.nemesisLearn !== undefined ? room.nemesisLearn : DEFAULT_LEARN,
+      memory: room.nemesisMemory !== undefined ? room.nemesisMemory : DEFAULT_MEMORY,
       models: new Map(),   // human id -> OpponentModel
       metrics: new Map(),  // bot id -> metrics
       tick: 0,
@@ -39,10 +43,20 @@ function brainOf(room) {
   return room.brain;
 }
 const legacy = (room) => brainOf(room).version === 1;
+// switch off single learned behaviors (for measuring what each one is worth)
+const on = (room, feature) => brainOf(room).learn && !(room.nemesisOff && room.nemesisOff.includes(feature));
 
 function modelOf(room, id) {
   const b = brainOf(room);
-  if (!b.models.has(id)) b.models.set(id, new L.OpponentModel(id, Date.now()));
+  if (!b.models.has(id)) {
+    const p = room.players.get(id);
+    const name = p && !p.bot && p.name ? p.name : null;
+    let m = b.learn && b.memory && name ? MEMORY.get(name) : null;
+    if (m) { m.resume(id, Date.now()); m.note(Date.now(), `remembered ${name} from an earlier match (${m.botKills + m.playerKills} fights so far)`); }
+    else m = new L.OpponentModel(id, Date.now());
+    if (b.learn && b.memory && name) MEMORY.set(name, m);
+    b.models.set(id, m);
+  }
   return b.models.get(id);
 }
 
@@ -52,6 +66,7 @@ function metricsOf(room, bid) {
     b.metrics.set(bid, {
       kills: 0, deaths: 0, events: [], ttk: [], ttd: [], shots: 0, hits: 0, facingErr: 0, firedAway: 0, cancelled: 0,
       stuck: 0, moveSecs: 0, cells: new Set(), sprintSecs: 0, slides: 0, jumps: 0, switches: 0, aliveSecs: 0,
+      fastOpeners: 0, engagements: 0,
     });
   }
   return b.metrics.get(bid);
@@ -104,8 +119,10 @@ function maybeShoot(room, api, bid, bot, target, prof) {
   const t = target.p;
   bot.aiNextShot = now + (api.cooldowns[bot.w] || 500) * (prof ? prof.cooldownMul : 1) * (0.9 + Math.random() * 0.4);
   if (!t.bot) {
+    // learning off means no learning at all, including the aim model (it falls back to straight-line lead)
+    const mode = brainOf(room).version === 2 && !on(room, 'aim') ? 'lead' : undefined;
     NEMESIS.planShot(room, bid, bot, target.id, t, prof
-      ? { reaction: prof.reaction, aimNoise: prof.aimNoise, onPlanned: (aim, r) => lockAim(bot, aim, r * 1000 + 60) } : {});
+      ? { reaction: prof.reaction, aimNoise: prof.aimNoise, mode, onPlanned: (aim, r) => lockAim(bot, aim, r * 1000 + 60) } : {});
     return;
   }
   // bot vs. bot: the original LAB ARENA dice roll (unchanged)
@@ -142,6 +159,13 @@ function learnerTick(room, dt, b) {
   }
 }
 
+// the difficulty profile the bots are currently using against this player
+function adaptedLevel(room, tid) {
+  const b = brainOf(room);
+  if (!b.learn || room.nemesisAdapt === false || !b.models.has(tid)) return 'average';
+  return b.models.get(tid).level;
+}
+
 function profileFor(room, tid) {
   const b = brainOf(room);
   if (!b.learn || room.nemesisAdapt === false || !tid || !b.models.has(tid)) return L.PROFILES.average;   // nemesisAdapt=false: learn, but never ease off
@@ -153,14 +177,26 @@ function startEngagement(room, bot, target, prof) {
   const m = target.p.bot ? null : modelOf(room, target.id);
   const ctx = m ? m.context(target.p.w) : 'long';
   let plan;
-  if (b.learn && m) {
+  if (on(room, 'plans') && m) {
     plan = m.bandit.choose(ctx, prof.approaches, rand);
   } else {
     const opts = L.PLANS.filter((p) => prof.approaches.includes(p.approach));
     plan = opts[Math.floor(Math.random() * opts.length)];
   }
   s.eng = { tid: target.id, start: now, lastSeen: now, plan, ctx, dealt: 0, taken: 0, pDealt: 0, pTaken: 0, lastPartial: now };
-  s.canShootAt = Math.max(s.canShootAt || 0, now + prof.reaction * 1000 + between(80, 200));
+  if (m && (!m.fightStart || now - m.fightStart > 4000)) { m.fightStart = now; m.fightShot = false; }
+  // holding an angle: if the bot was already looking where the player appeared and standing still,
+  // it reacts faster, like a person holding an angle. Learning is what puts it in those spots.
+  const dx = target.p.pos[0] - bot.pos[0], dz = target.p.pos[2] - bot.pos[2], dl = Math.hypot(dx, dz) || 1;
+  const facing = (-Math.sin(bot.ry || 0) * dx - Math.cos(bot.ry || 0) * dz) / dl;
+  const aimedHere = facing > Math.cos((35 * Math.PI) / 180);
+  const held = s.state === 'hold' && aimedHere;   // standing still, holding the angle
+  const checking = !held && aimedHere && ['patrol', 'hunt', 'search'].includes(s.state);   // moving, but looking the right way
+  const mt = metricsOf(room, s.bid);
+  mt.engagements++;
+  if (held) mt.fastOpeners++;
+  if (checking) mt.checkOpeners = (mt.checkOpeners || 0) + 1;
+  s.canShootAt = Math.max(s.canShootAt || 0, now + prof.reaction * 1000 * (held ? 0.55 : checking ? 0.75 : 1) + between(80, 200));
   s.state = 'engage';
   s.until = now + between(2500, 5000);
   // weapon for the plan's range (deathmatch only; gun game locks weapons)
@@ -199,7 +235,7 @@ function onDamage(room, attackerId, victimId, dmg, killed) {
     v.ai.hurtAt = now;
     v.ai.lastAttacker = attackerId;
     if (v.ai.eng && v.ai.eng.tid === attackerId) { v.ai.eng.taken += dmg; v.ai.eng.pTaken += dmg; }
-    if (!a.bot) { const m = modelOf(room, attackerId); m.damageToBots += dmg; }
+    if (!a.bot) { const m = modelOf(room, attackerId); m.damageToBots += dmg; m.hits++; }
   }
   if (!killed) return;
   studyLog(room, { type: 'kill', killer: attackerId, killerBot: !!a.bot, victim: victimId, weapon: a.w,
@@ -214,6 +250,7 @@ function onDamage(room, attackerId, victimId, dmg, killed) {
     if (ttk !== null) mt.ttk.push(ttk);
     const m = modelOf(room, victimId);
     m.botKills++;
+    m.recordFight('bot', adaptedLevel(room, victimId));
     if (ttk !== null) m.botTtk.push(ttk);
     if (b.learn && e) {
       m.bandit.update(e.ctx, e.plan.id, L.fightReward('kill', ttk));
@@ -233,6 +270,7 @@ function onDamage(room, attackerId, victimId, dmg, killed) {
       const m = modelOf(room, attackerId);
       const dist = Math.hypot(a.pos[0] - v.pos[0], a.pos[2] - v.pos[2]);
       m.playerKills++;
+      m.recordFight('player', adaptedLevel(room, attackerId));
       m.playerTtk.push(ttd);
       m.playerKillRanges.push(dist);
       m.weaponUse[a.w] = (m.weaponUse[a.w] || 0) + 1;
@@ -271,11 +309,11 @@ function freshV2(bot, bid) {
 
 function dangerCost(room, tid) {
   const b = brainOf(room);
-  if (!b.learn || !tid || !b.models.has(tid)) return null;
+  if (!on(room, 'danger') || !tid || !b.models.has(tid)) return null;
   const dm = b.models.get(tid).dangerFor(room.map);
   if (!dm.m.size) return null;
   const nav = navFor(room.map);
-  return (n) => { const p = nav.pos(n); return dm.at(p[0], p[1], p[2]) * 0.6; };
+  return (n) => { const p = nav.pos(n); return dm.at(p[0], p[1], p[2]) * 0.3; };
 }
 
 function go(room, bot, goal, tid) {
@@ -333,8 +371,14 @@ function flankSpot(room, bot, t, band) {
 }
 
 function patrolGoal(room, bot, tid) {
-  const b = brainOf(room), nav = navFor(room.map);
-  if (b.learn) {
+  const b = brainOf(room), nav = navFor(room.map), s = bot.ai;
+  // intercept: head for where the player will probably be a few seconds from now
+  if (on(room, 'intercept') && s && s.seen && Date.now() - s.seen.at < 20000) {
+    const m = b.models.get(s.seen.tid);
+    const p = m ? m.predictPath(room.map, s.seen.pos, (Date.now() - s.seen.at) / 1000 + 4) : null;
+    if (p) { const n = nav.nearest(p[0], p[1], p[2], 4); if (n >= 0) return nav.pos(n); }
+  }
+  if (on(room, 'patrol')) {
     // go where the opponent usually travels
     const ids = tid ? [tid] : [...b.models.keys()];
     for (const id of ids) {
@@ -349,6 +393,33 @@ function patrolGoal(room, bot, tid) {
   }
   const n = nav.randomNode(rand);
   return n >= 0 ? nav.pos(n) : null;
+}
+
+// Where to look while moving, so first contact tends to happen in front of the bot:
+//  1. if the player was seen recently, where they probably are now (their usual path and speed)
+//  2. otherwise the visible spot they are most likely to appear from (heat map, nearer and hotter is better)
+function likelyContact(room, api, bot, s) {
+  const b = brainOf(room), now = Date.now();
+  if (!on(room, 'look')) return null;
+  if (s.look && now - s.look.at < 400) return s.look.p;
+  const m0 = s.seen ? b.models.get(s.seen.tid) : null;
+  if (m0 && now - s.seen.at < 20000) {
+    const p = m0.predictPath(room.map, s.seen.pos, (now - s.seen.at) / 1000);
+    if (p && Math.hypot(p[0] - bot.pos[0], p[2] - bot.pos[2]) > 3) { s.look = { p, at: now }; return p; }
+  }
+  let best = null, bestScore = 0;
+  for (const m of b.models.values()) {
+    for (const c of m.heatFor(room.map).top(24)) {
+      const d = Math.hypot(c[0] - bot.pos[0], c[2] - bot.pos[2]);
+      if (d < 4 || d > 32) continue;
+      const score = c[3] / (4 + d);
+      if (score <= bestScore) continue;
+      if (api.segmentBlocked(room.map, bot.pos[0], bot.pos[1] + 1.6, bot.pos[2], c[0], c[1] + 1.4, c[2])) continue;
+      best = c; bestScore = score;
+    }
+  }
+  s.look = { p: best, at: now };
+  return best;
 }
 
 function enter(s, state, ms) { s.state = state; s.until = Date.now() + ms; }
@@ -475,7 +546,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
         s.searches++;
         // search around the last sighting; with learning, prefer where this player usually goes
         let goal = null;
-        const m = b.learn && s.seen ? b.models.get(s.seen.tid) : null;
+        const m = on(room, 'search') && s.seen ? b.models.get(s.seen.tid) : null;
         if (m) {
           const near = m.heatFor(room.map).top(30).filter((c) => Math.hypot(c[0] - s.seen.pos[0], c[2] - s.seen.pos[2]) < 25);
           if (near.length) { const c = near[Math.floor(Math.random() * Math.min(5, near.length))]; goal = [c[0], c[1], c[2]]; }
@@ -501,7 +572,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
       if (r === 'arrived') bot.route = null;
       // check the spots this player killed it from (pre-aim), otherwise look where it walks
       let looked = false;
-      if (b.learn && prof.preaim) {
+      if (on(room, 'threats') && prof.preaim) {
         for (const [id, m] of b.models) {
           for (const th of m.threatsFor(room.map)) {
             const d = Math.hypot(th[0] - bot.pos[0], th[2] - bot.pos[2]);
@@ -512,6 +583,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
           if (looked) break;
         }
       }
+      if (!looked && on(room, 'look')) { const lk = likelyContact(room, api, bot, s); if (lk) { face(bot, lk[0], lk[2]); looked = true; } }
       if (!looked && bot.moveDir) face(bot, bot.pos[0] + bot.moveDir[0], bot.pos[2] + bot.moveDir[1]);
     }
   }
@@ -588,6 +660,15 @@ function onShotFired(room, bid, bot, aim) {
 
 function onShotHit(room, bid) { metricsOf(room, bid).hits++; }
 
+// A human fired. Counts toward their accuracy, and the first shot of each fight gives a reaction time.
+function onPlayerShot(room, id) {
+  const b = brainOf(room);
+  if (!b.models.has(id) && !room.players.has(id)) return;
+  const m = modelOf(room, id), now = Date.now();
+  m.shots++;
+  if (m.fightStart && !m.fightShot) { m.fightShot = true; m.reactions.push((now - m.fightStart) / 1000); if (m.reactions.length > 30) m.reactions.shift(); }
+}
+
 // Lock the bot's facing toward its aim point for the reaction delay of a queued shot.
 function lockAim(bot, aim, ms) {
   if (bot.ai && bot.ai.v === 2) bot.ai.aimLock = { until: Date.now() + ms, x: aim[0], z: aim[1] };
@@ -629,4 +710,4 @@ function povExtras(room, botId, targetId) {
 
 function resetLearning(room) { const b = brainOf(room); b.models.clear(); }
 
-module.exports = { tickBots, onDamage, onShotFired, onShotHit, lockAim, povExtras, resetLearning, brainOf, modelOf, metricsOf, legacy };
+module.exports = { tickBots, onDamage, onShotFired, onShotHit, onPlayerShot, lockAim, povExtras, resetLearning, brainOf, modelOf, metricsOf, legacy };

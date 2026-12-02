@@ -2,6 +2,7 @@
 // Movement on the navigation grid, shared by Nemesis bots and the scripted test players:
 // follow a path (walking, jumping up ledges, dropping down), sidestep safely, apply gravity.
 const GRAVITY = 22;   // same as the client
+const MAX_JUMP = 1.45, WALL_JUMP_VEL = 7.6;   // client: JUMP_VEL 8, wall jump 0.95 x JUMP_VEL
 
 // Height of the floor under entity e at its current x/z (the floor it is standing on or just above).
 function floorUnder(nav, e) {
@@ -62,7 +63,7 @@ function tryMove(nav, e, dx, dz, allowGap = false) {
   return true;
 }
 
-// Follow e.route (waypoints [x, y, z, kind]) at `speed`. kind 1 = jump up, 2 = drop down.
+// Follow e.route (waypoints [x, y, z, kind]) at `speed`. kind 1 = jump up, 2 = drop down, 3 = jump + wall jump up.
 // Returns 'moving', 'arrived', or 'blocked'.
 function follow(nav, e, speed, dt) {
   const r = e.route;
@@ -70,8 +71,11 @@ function follow(nav, e, speed, dt) {
   const w = r.pts[r.i];
   const dx = w[0] - e.pos[0], dz = w[2] - e.pos[2], d = Math.hypot(dx, dz);
   // reached: within a step of the waypoint's floor (stair cells hold two floors), exact after a jump
-  if (d < 0.35 && Math.abs(w[1] - e.pos[1]) < (w[3] === 1 ? 0.3 : 0.6)) { r.i++; return r.i >= r.pts.length ? 'arrived' : 'moving'; }
-  if (!e.air && d < 1.2 && w[1] - e.pos[1] > 0.45) jump(e, w[1] - e.pos[1] + 0.4);   // ledge ahead: jump onto it
+  if (d < 0.35 && Math.abs(w[1] - e.pos[1]) < (w[3] === 1 || w[3] === 3 ? 0.3 : 0.6)) { r.i++; return r.i >= r.pts.length ? 'arrived' : 'moving'; }
+  // ledge ahead: jump onto it (a normal jump reaches 1.45 m, like the client)
+  if (!e.air && d < 1.2 && w[1] - e.pos[1] > 0.45) { jump(e, Math.min(MAX_JUMP, w[1] - e.pos[1] + 0.4)); e.wallHops = 0; }
+  // too high for one jump: kick off the ledge's wall near the top of the jump
+  if (e.air && w[3] === 3 && w[1] - e.pos[1] > 0.3 && e.vy < 0.8 && !e.wallHops && d < 1.5) { e.vy = WALL_JUMP_VEL; e.wallHops = 1; }
   const step = Math.min(d, speed * dt);
   let moved = d > 1e-6 && tryMove(nav, e, (dx / d) * step, (dz / d) * step, w[3] === 2);
   if (!moved) {

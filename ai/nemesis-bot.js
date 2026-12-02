@@ -64,8 +64,9 @@ function planShot(room, botId, bot, targetId, target, opts = {}) {
   const tr = tracker(room, targetId);
   if (!tr.predictor.lastPos) return null;
   const reaction = opts.reaction || REACTION_S;
-  const aim = tr.aimPoint(s.mode, reaction);
-  s.pending.push({ due: s.tick + Math.round(reaction * TICK_RATE), botId, targetId, aim, aimY: target.pos[1] + 1.2, mode: s.mode,
+  const mode = opts.mode || s.mode;
+  const aim = tr.aimPoint(mode, reaction);
+  s.pending.push({ due: s.tick + Math.round(reaction * TICK_RATE), botId, targetId, aim, aimY: target.pos[1] + 1.2, mode,
     noise: opts.aimNoise || 1 });
   if (opts.onPlanned) opts.onPlanned(aim, reaction);
   return aim;
@@ -83,7 +84,10 @@ function resolveShots(room, api) {
     if (api.onShotFired && !api.onShotFired(room, shot.botId, bot, shot.aim)) continue;
     const origin = [bot.pos[0], bot.pos[1] + 1.6, bot.pos[2]];
     const range = Math.hypot(shot.aim[0] - origin[0], shot.aim[1] - origin[2]) || 1;
-    const sigma = AIM_NOISE_PER_M * range * (shot.noise || 1);
+    // weapon and shooter movement: snipers are precise, and shooting mid-jump or mid-slide is less accurate
+    const wNoise = bot.w === 3 ? 0.6 : bot.w === 2 ? 1.2 : 1;
+    const moveNoise = bot.air ? 1.6 : bot.sl ? 1.3 : 1;
+    const sigma = AIM_NOISE_PER_M * range * (shot.noise || 1) * wNoise * moveNoise;
     const aim = [shot.aim[0] + gaussian() * sigma, shot.aim[1] + gaussian() * sigma];
     const aimY = shot.aimY + gaussian() * sigma * 0.5;
     const dx = aim[0] - origin[0], dy = aimY - origin[1], dz = aim[1] - origin[2];
@@ -96,13 +100,16 @@ function resolveShots(room, api) {
     const miss = vec.len(vec.sub(aim, [t.pos[0], t.pos[2]]));
     const vertical = Math.abs(aimY - (t.pos[1] + 1.0));
     const blocked = api.segmentBlocked(room.map, origin[0], origin[1], origin[2], t.pos[0], t.pos[1] + 1.4, t.pos[2]);
-    if (miss < BODY_RADIUS && vertical < 1.0 && !blocked) {
+    // shotgun pellets spread, so up close a near miss still hits (fewer pellets, less damage)
+    const radius = bot.w === 2 ? BODY_RADIUS + Math.min(0.55, range * 0.06) : BODY_RADIUS;
+    if (miss < radius && vertical < 1.0 && !blocked) {
       st.hits++;
       if (api.onShotHit) api.onShotHit(room, shot.botId);
       if (NO_DAMAGE) continue;   // recording mode: count the hit, keep the target alive
       const head = Math.random() < 0.12;   // same headshot share as the original bots
       const base = api.weaponDamage[bot.w] || 25;
-      const fall = Math.max(0.4, 1 - Math.max(0, range - 12) * 0.02);
+      const fall = bot.w === 2 ? Math.max(0.25, 1 - Math.max(0, range - 6) * 0.09) * (miss < BODY_RADIUS ? 1 : 0.6)
+        : Math.max(0.4, 1 - Math.max(0, range - 12) * 0.02);
       api.applyDamage(room, shot.botId, shot.targetId, Math.round(base * fall * (head ? 1.7 : 1)), head, bot.w);
     }
   }
@@ -184,4 +191,4 @@ function predictPosition(room, id, seconds) {
   return tr.predictAll(seconds).learned;
 }
 
-module.exports = { observe, planShot, tick, cycleMode, resetModels, predictPosition, REACTION_S, TICK_RATE };
+module.exports = { observe, planShot, tick, cycleMode, resetModels, predictPosition, state, REACTION_S, TICK_RATE };

@@ -75,8 +75,8 @@ test('expertise: scripted beginner and expert players are rated correctly within
   const { runOne } = require('../tools/arena-eval.js');
   const realNow = Date.now, realRandom = Math.random;
   try {
-    const beg = runOne('districts', 'beginner', { id: 'v0.2', version: 2, learn: true }, 1, 4);
-    const exp = runOne('range', 'expert', { id: 'v0.2', version: 2, learn: true }, 1, 4);
+    const beg = runOne('districts', 'beginner', { id: 'full', version: 2, learn: true }, 1, 4);
+    const exp = runOne('range', 'expert', { id: 'full', version: 2, learn: true }, 1, 4);
     assert.strictEqual(beg.expertise, 'beginner');
     assert.strictEqual(exp.expertise, 'expert');
     for (const r of [beg, exp]) {
@@ -89,4 +89,81 @@ test('expertise: scripted beginner and expert players are rated correctly within
     // (vs. a beginner it starts at 'average', so a few early moves are expected before it re-rates)
     assert.ok(beg.slidesPerMin + beg.switchesPerMin < exp.slidesPerMin + exp.switchesPerMin, 'fewer advanced moves vs. a beginner');
   } finally { Date.now = realNow; Math.random = realRandom; }
+});
+
+test('nav: Shipment container tops are reachable with a wall jump, and bots can climb them', () => {
+  const nav = navFor('shipment');
+  const tops = nav.reachList.filter((n) => Math.abs(nav.pos(n)[1] - 2.6) < 0.05);
+  assert.ok(tops.length > 100, `reachable container-top floor cells: ${tops.length}`);
+  const e = { pos: W.MAP_SPAWNS.shipment[0].slice() };
+  MOVE.snap(nav, e);
+  assert.ok(MOVE.routeTo(nav, e, nav.pos(tops[0])), 'route to a container top');
+  let arrived = false;
+  for (let t = 0; t < 60 && !arrived; t += 0.05) { arrived = MOVE.follow(nav, e, 6.5, 0.05) === 'arrived'; MOVE.settle(nav, e, 0.05); }
+  for (let t = 0; t < 1; t += 0.05) MOVE.settle(nav, e, 0.05);   // land
+  assert.ok(arrived && Math.abs(e.pos[1] - 2.6) < 0.1, `bot ended at height ${e.pos[1].toFixed(2)}`);
+});
+
+test('learning: fight plans are learned per range, so a range that keeps winning gets picked', () => {
+  const b = new L.PlanBandit();
+  const rnd = seeded(3);
+  for (let i = 0; i < 25; i++) {
+    const p = b.choose('long', ['push', 'hold', 'flank'], rnd);
+    b.update('long', p.id, p.range === 'close' ? 1.2 : -1);
+  }
+  let close = 0;
+  for (let i = 0; i < 40; i++) if (b.choose('long', ['push', 'hold', 'flank'], rnd).range === 'close') close++;
+  assert.ok(close >= 30, `picked close range ${close}/40 times`);
+});
+
+test('learning: the bot predicts where a player is heading from their usual path', () => {
+  const m = new L.OpponentModel('p', 0);
+  // the player walks east along z = 0 at 8 m/s, many times
+  for (let lap = 0; lap < 4; lap++) for (let x = -40; x <= 40; x += 4) { m._acc.t = 1; m.learnTick('range', [x, 0, 0], lap * 100 + x); }
+  m.speed = 8;
+  const p = m.predictPath('range', [-20, 0, 0], 2);
+  assert.ok(p && p[0] > -8 && Math.abs(p[2]) < 1, `predicted ${p && p.map((v) => v.toFixed(1))}`);
+});
+
+test('skill: a player is not re-rated down just because the bot started playing harder against them', () => {
+  const mk = () => { const m = new L.OpponentModel('p', 0); m.sprintFrac = 0.6; m.slidesPerMin = 4; m.switchesPerMin = 4; m.reversalsPerSec = 1; m.jumpsPerMin = 4; return m; };
+  const a = mk(), c = mk();
+  for (let i = 0; i < 6; i++) { a.recordFight('bot', 'average'); a.botKills++; c.recordFight('bot', 'expert'); c.botKills++; }
+  for (let i = 0; i < 4; i++) { a.recordFight('player', 'average'); a.playerKills++; c.recordFight('player', 'expert'); c.playerKills++; }
+  for (let t = 5; t <= 60; t += 5) { a.assessSkill(t * 1000); c.assessSkill(t * 1000); }
+  assert.ok(c.skillScore > a.skillScore, `vs expert-level bot ${c.skillScore.toFixed(2)} > vs average-level bot ${a.skillScore.toFixed(2)}`);
+});
+
+test('memory: a returning player (same name) starts the next match with what was learned', () => {
+  const mkRoom = (code) => ({ code, map: 'shipment', players: new Map([['h' + code, { name: 'Returning', pos: [0, 0, 0] }]]), nemesisVersion: 2, nemesisLearn: true, nemesisMemory: true });
+  const r1 = mkRoom('m1'), r2 = mkRoom('m2');
+  const m1 = BRAIN.modelOf(r1, 'hm1');
+  m1.level = 'expert'; m1.bandit.update('long', 'mid-flank', 1);
+  const m2 = BRAIN.modelOf(r2, 'hm2');
+  assert.strictEqual(m2.level, 'expert');
+  assert.ok(m2.bandit.table('long').find((x) => x.id === 'mid-flank').value > 0);
+  assert.ok(m2.lessons.some((l) => /remembered/.test(l.text)));
+  const r3 = { ...mkRoom('m3'), nemesisMemory: false };
+  assert.strictEqual(BRAIN.modelOf(r3, 'hm3').level, 'average', 'memory off: fresh model');
+});
+
+test('aim: a shotgun hits a near miss up close, a rifle does not', () => {
+  const NEM = require('../ai/nemesis-bot.js');
+  for (const [w, expectHit] of [[2, true], [1, false]]) {
+    const room = { code: 'shot' + w, map: 'shipment', players: new Map(), mode: 'dm' };
+    const bot = { bot: true, pos: [0, 0, 0], ry: 0, w, deaths: 0 };
+    const t = { pos: [0.7, 0, -5], hp: 100 };   // 0.7 m to the side of where the bot aims, 5 m away
+    room.players.set('b', bot); room.players.set('t', t);
+    NEM.observe(room);
+    const st = NEM.state ? NEM.state(room) : null;
+    let hit = false;
+    const api = { broadcastRoom() {}, segmentBlocked: () => false, weaponDamage: { 1: 25, 2: 60 }, applyDamage: () => { hit = true; } };
+    const realRandom = Math.random; Math.random = () => 0.5;
+    try {
+      if (!st) return;
+      st.pending.push({ due: 0, botId: 'b', targetId: 't', aim: [0, -5], aimY: 1.2, mode: 'lead', noise: 1e-9 });
+      NEM.tick(room, api);
+    } finally { Math.random = realRandom; }
+    if (st) assert.strictEqual(hit, expectHit, `weapon ${w}`);
+  }
 });

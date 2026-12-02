@@ -488,6 +488,7 @@ wss.on('connection', (ws) => {
       case 'shoot': {
         if (!p || !room.started || p.dead) return;
         broadcastRoom(room, { t: 'shot', from: id, origin: msg.origin, dir: msg.dir, w: msg.w }, id);
+        if (p && !p.bot) BRAIN.onPlayerShot(room, id);   // Nemesis: player accuracy and reaction time feed the skill estimate
         break;
       }
       case 'nade': {
@@ -665,7 +666,7 @@ wss.on('connection', (ws) => {
 // ---------- bot AI (runs inside the room tick) ----------
 // All bot logic lives in ai/nemesis-brain.js; these are the server functions it may call.
 const brainApi = { posBlocked, segmentBlocked, pickSpawn, broadcastRoom, applyDamage: (...a) => applyDamage(...a),
-  weaponDamage: BOT_WEAPON_DMG, cooldowns: BOT_COOLDOWN };
+  weaponDamage: BOT_WEAPON_DMG, cooldowns: BOT_COOLDOWN, onPlayerShot: BRAIN.onPlayerShot };
 function tickBots(room, dt) { BRAIN.tickBots(room, dt, brainApi); }
 
 // position broadcast + out-of-combat regen, per room

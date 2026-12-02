@@ -63,23 +63,32 @@ class DecayMap {
 }
 
 // Thompson-sampling bandit over fight plans, per context (player holding a short- or long-range weapon).
+// The range (close/mid/long) and the approach (push/hold/flank) are learned separately: every fight
+// teaches both, so it finds what works in about a third of the fights a 9-way choice would need.
 class PlanBandit {
   constructor() { this.stats = { short: new Map(), long: new Map() }; }
   _s(ctx, id) { const m = this.stats[ctx]; if (!m.has(id)) m.set(id, { n: 0, mean: 0 }); return m.get(id); }
-  choose(ctx, allowed, rand, prior = {}) {
+  _pick(ctx, ids, rand) {
     let best = null, bestV = -Infinity;
-    for (const p of PLANS) {
-      if (!allowed.includes(p.approach)) continue;
-      const s = this._s(ctx, p.id);
-      const v = s.mean + (prior[p.id] || 0) / (1 + s.n) + gaussian(rand) * 0.6 / Math.sqrt(1 + s.n);
-      if (v > bestV) { bestV = v; best = p; }
+    for (const id of ids) {
+      const s = this._s(ctx, id);
+      const v = s.mean + gaussian(rand) * 0.5 / Math.sqrt(1 + s.n);
+      if (v > bestV) { bestV = v; best = id; }
     }
     return best;
   }
+  choose(ctx, allowed, rand) {
+    const range = this._pick(ctx, Object.keys(RANGES).map((r) => 'r:' + r), rand).slice(2);
+    const approach = this._pick(ctx, allowed.map((a) => 'a:' + a), rand).slice(2);
+    return PLANS.find((p) => p.range === range && p.approach === approach);
+  }
   update(ctx, id, reward, weight = 1) {
-    const s = this._s(ctx, id);
-    s.n += weight;
-    s.mean += (weight * (reward - s.mean)) / s.n;
+    const p = PLANS.find((q) => q.id === id);
+    for (const k of [id, 'r:' + p.range, 'a:' + p.approach]) {
+      const s = this._s(ctx, k);
+      s.n += weight;
+      s.mean += (weight * (reward - s.mean)) / s.n;
+    }
   }
   table(ctx) { return PLANS.map((p) => { const s = this._s(ctx, p.id); return { id: p.id, n: +s.n.toFixed(2), value: +s.mean.toFixed(3) }; }); }
 }
@@ -104,6 +113,41 @@ class OpponentModel {
     this.damageToBots = 0; this.engagedSeconds = 0;
     this.lessons = [];
     this.skillScore = null; this.level = 'average'; this.confidence = 0; this._skillAt = 0;
+    this.fightLog = [];   // [winner 'bot'|'player', bot difficulty used] for each finished fight
+    this.shots = 0; this.hits = 0; this.reactions = []; this.fightStart = 0; this.fightShot = false;   // aim skill
+  }
+
+  // a new match against a player we have met before: keep habits, maps, plans and skill; reset per-match state
+  resume(id, now) {
+    this.id = id;
+    this._last = null; this._lastFlags = {}; this._lastW = null; this._latSign = 0;
+    this._acc = { t: 0, dist: 0, sprint: 0, slides: 0, jumps: 0, switches: 0, reversals: 0, ticks: 0, fightT: 0 };
+    this.start = now - 60000;   // treat as already observed for a minute (confidence carries over)
+  }
+
+  recordFight(winner, botLevel) { this.fightLog.push([winner, botLevel || 'average']); }
+
+  // which way this player usually moves through each heat cell: key -> [sum vx, sum vz]
+  flowFor(map) { this.flow = this.flow || new Map(); if (!this.flow.has(map)) this.flow.set(map, new Map()); return this.flow.get(map); }
+  flowAt(map, x, y, z) {
+    const f = this.flowFor(map).get(key(x, y, z));
+    if (!f) return null;
+    const l = Math.hypot(f[0], f[1]);
+    return l > 1e-3 ? [f[0] / l, f[1] / l] : null;
+  }
+
+  // Where this player probably is `seconds` after being seen at `from`: follow the directions they
+  // usually move through each spot, at their usual speed. Returns null if there is no learned path.
+  predictPath(map, from, seconds) {
+    const speed = Math.min(12, Math.max(3, this.speed || 7));
+    let p = from.slice(), steps = 0;
+    for (let t = 0; t < seconds; t += 0.5) {
+      const f = this.flowAt(map, p[0], p[1], p[2]);
+      if (!f) break;
+      p = [p[0] + f[0] * speed * 0.5, p[1], p[2] + f[1] * speed * 0.5];
+      steps++;
+    }
+    return steps >= 2 ? p : null;
   }
 
   heatFor(map) { if (!this.heat.has(map)) this.heat.set(map, new DecayMap(HEAT_HALF_LIFE_S)); return this.heat.get(map); }
@@ -149,7 +193,17 @@ class OpponentModel {
     this.jumpsPerMin = ema(this.jumpsPerMin, (a.jumps / a.t) * 60, k);
     this.switchesPerMin = ema(this.switchesPerMin, (a.switches / a.t) * 60, k);
     if (a.fightT > 0.3) this.reversalsPerSec = ema(this.reversalsPerSec, a.reversals / a.fightT, k);
-    if (pos) this.heatFor(map).add(pos[0], pos[1], pos[2], 1, now);
+    if (pos) {
+      this.heatFor(map).add(pos[0], pos[1], pos[2], 1, now);
+      if (this._prevSec) {
+        const vx = pos[0] - this._prevSec[0], vz = pos[2] - this._prevSec[2];
+        if (Math.hypot(vx, vz) < 15) {
+          const f = this.flowFor(map), k = key(pos[0], pos[1], pos[2]), o = f.get(k) || [0, 0];
+          f.set(k, [o[0] * 0.9 + vx, o[1] * 0.9 + vz]);
+        }
+      }
+      this._prevSec = pos.slice();
+    }
     this._acc = { t: 0, dist: 0, sprint: 0, slides: 0, jumps: 0, switches: 0, reversals: 0, ticks: 0, fightT: 0 };
   }
 
@@ -162,23 +216,35 @@ class OpponentModel {
     const mv = clamp01(clamp01((this.sprintFrac || 0) / 0.75) * 0.3 + clamp01((this.slidesPerMin || 0) / 6) * 0.25 +
       clamp01((this.switchesPerMin || 0) / 6) * 0.2 + clamp01((this.reversalsPerSec || 0) / 1.2) * 0.15 + clamp01((this.jumpsPerMin || 0) / 6) * 0.1);
     const fights = this.botKills + this.playerKills;
-    const kd = this.playerKills / Math.max(1, this.botKills);
+    // K/D adjusted for how hard the bot was playing: winning against the expert-level bot counts more,
+    // so a player does not look worse just because the bot started playing harder against them
+    const W = { beginner: 0.65, average: 1, expert: 1.6 };
+    let pk = 0, bk = 0;
+    for (const [winner, lvl] of this.fightLog) { if (winner === 'player') pk += W[lvl] || 1; else bk += 1 / (W[lvl] || 1); }
+    if (!this.fightLog.length) { pk = this.playerKills; bk = this.botKills; }
+    const kd = pk / Math.max(1, bk);
     const kdS = clamp01(kd / 2.5);
     const med = (xs) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); return s[s.length >> 1]; };
     const ttk = med(this.playerTtk);
     const ttkS = ttk === null ? 0.5 : clamp01(1 - (ttk - 1.2) / 6);
     const dps = this.engagedSeconds > 3 ? this.damageToBots / this.engagedSeconds : null;
     const dpsS = dps === null ? 0.5 : clamp01(dps / 45);
-    const wFight = Math.min(0.6, fights * 0.1);   // trust fight results more as they accumulate
-    const fightS = (kdS * 0.45 + ttkS * 0.25 + dpsS * 0.3);
+    // aim skill: how often the player's shots hit, and how fast they shoot once a fight starts.
+    // Unlike K/D, these barely change when the bot itself plays harder.
+    const acc = this.shots >= 8 ? this.hits / this.shots : null;
+    const accS = acc === null ? 0.5 : clamp01((acc - 0.06) / 0.26);
+    const react = med(this.reactions);
+    const reactS = react === null || this.reactions.length < 3 ? 0.5 : clamp01((1.1 - react) / 0.8);
+    const wFight = Math.min(0.65, fights * 0.08 + Math.min(this.shots, 60) / 150);   // trust fight data more as it accumulates
+    const fightS = kdS * 0.2 + ttkS * 0.1 + dpsS * 0.1 + accS * 0.35 + reactS * 0.25;
     const raw = mv * (1 - wFight) + fightS * wFight;
     this.skillScore = ema(this.skillScore, raw, 0.35);
     this.confidence = clamp01(Math.min(t / 60, 1) * 0.6 + Math.min(fights / 6, 1) * 0.4);
     const s = this.skillScore;
     const lvl = this.level;
     // hysteresis so the level does not flicker at a boundary
-    if (s < (lvl === 'beginner' ? 0.40 : 0.34)) this.level = 'beginner';
-    else if (s > (lvl === 'expert' ? 0.56 : 0.62)) this.level = 'expert';
+    if (s < (lvl === 'beginner' ? 0.34 : 0.30)) this.level = 'beginner';
+    else if (s > (lvl === 'expert' ? 0.50 : 0.56)) this.level = 'expert';
     else this.level = 'average';
     if (this.level !== lvl && t > 5) this.note(now, `re-rated the player: ${lvl} \u2192 ${this.level} (score ${s.toFixed(2)})`);
     this._skillAt = now;
@@ -197,6 +263,8 @@ class OpponentModel {
       speed: r(this.speed), sprint: r(this.sprintFrac), slidesPerMin: r(this.slidesPerMin, 1), jumpsPerMin: r(this.jumpsPerMin, 1),
       switchesPerMin: r(this.switchesPerMin, 1), reversalsPerSec: r(this.reversalsPerSec),
       botKills: this.botKills, playerKills: this.playerKills,
+      accuracy: this.shots >= 8 ? r(this.hits / this.shots) : null,
+      reaction: this.reactions.length >= 3 ? r([...this.reactions].sort((a, b) => a - b)[this.reactions.length >> 1]) : null,
     };
   }
 }

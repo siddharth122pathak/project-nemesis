@@ -9,7 +9,7 @@ const WebSocket = require('ws');
 
 const PORT = 8190 + Math.floor(Math.random() * 500);
 
-test('server runs Nemesis bots against a strafing human', { timeout: 30000 }, async () => {
+test('server runs Nemesis bots against a strafing human', { timeout: 45000 }, async () => {
   const server = spawn(process.execPath, ['server.js'], {
     cwd: path.join(__dirname, '..'), env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1' },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -40,9 +40,11 @@ test('server runs Nemesis bots against a strafing human', { timeout: 30000 }, as
     send({ t: 'addbot' });
     send({ t: 'start' });
 
-    // Strafe left and right 6 m from the bot for 12 seconds of real time.
+    // Strafe left and right 6 m from the bot until it has fired and learned (at least 12 s, at most 30 s;
+    // the upper limit leaves room for a slow machine or other tests running at the same time).
     const t0 = Date.now();
-    while (Date.now() - t0 < 12000) {
+    const done = () => hud && hud.updates > 50 && botShots > 0 && Object.values(hud.stats).some((st) => st.shots > 0);
+    while (Date.now() - t0 < 30000 && (Date.now() - t0 < 12000 || !done())) {
       if (botPos) {
         const s = Math.sign(Math.sin((Date.now() - t0) / 600));
         const off = ((Date.now() - t0) % 1200) / 1200 * 4 - 2;
@@ -63,7 +65,7 @@ test('server runs Nemesis bots against a strafing human', { timeout: 30000 }, as
   }
 });
 
-test('demo mode: a bot hunts the scripted target and streams the AI view', { timeout: 30000 }, async () => {
+test('demo mode: a bot hunts the scripted target and streams the AI view', { timeout: 45000 }, async () => {
   const port = PORT + 1;
   const server = spawn(process.execPath, ['server.js'], {
     cwd: path.join(__dirname, '..'), env: { ...process.env, PORT: String(port), HOST: '127.0.0.1' },
@@ -79,7 +81,9 @@ test('demo mode: a bot hunts the scripted target and streams the AI view', { tim
     let pov = null;
     ws.on('message', (raw) => { const m = JSON.parse(raw); if (m.t === 'nemesispov') pov = m; });
     ws.send(JSON.stringify({ t: 'create', name: 'viewer', demo: true }));
-    await new Promise((r) => setTimeout(r, 10000));
+    // wait until the AI view has streamed enough model updates (at most 30 s, for slow or busy machines)
+    const t0 = Date.now();
+    while (Date.now() - t0 < 30000 && (Date.now() - t0 < 6000 || !(pov && pov.updates > 100))) await new Promise((r) => setTimeout(r, 250));
     ws.close();
     assert.ok(pov, 'received AI view updates');
     assert.equal(pov.targetName, 'TARGET');

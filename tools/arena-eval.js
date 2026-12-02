@@ -1,14 +1,18 @@
 'use strict';
-// Milestone 2 measurement harness: what already existed (v0.1) vs. what was built (v0.2).
+// Bot measurement harness: what already existed (v0.1) vs. the current bot (v0.3).
 //
 // Runs the real bot code (ai/*.js) in simulated LAB ARENA rooms, much faster than real time:
 // one Nemesis bot vs. one scripted human player, on every map, against beginner / average / expert
-// players, for three bot versions:
-//   v0.1           the bot from Milestone 1 (no navigation, no abilities, no learning)
-//   v0.2-nolearn   v0.2 navigation, abilities, and tactics, but learning switched off (ablation)
-//   v0.2           everything, learning each player during the match
+// players, for these bot versions:
+//   v0.1      the bot from Milestone 1 (no navigation, no abilities, no learning)
+//   nolearn   current navigation, abilities and tactics, nothing learned about the player (aim: straight-line lead)
+//   noadapt   learns the player (aim, plans, habits, paths), but never changes difficulty for their skill
+//   full      everything: learning plus playing at the level it rates the player
+// A second experiment, "series", plays 3 matches in a row against the same player with and without
+// memory between matches.
 //
-// Usage: node tools/arena-eval.js [minutes=10] [seeds=2] [outDir=eval_out/m2]
+// Usage: node tools/arena-eval.js [minutes=10] [seeds=5] [outDir=eval_out/m3]
+//        node tools/arena-eval.js series [minutes=6] [seeds=3] [outDir=eval_out/m3]
 const fs = require('fs');
 const path = require('path');
 
@@ -26,9 +30,9 @@ const SKILLS = ['beginner', 'average', 'expert'];
 const ONLY = process.env.CONFIGS ? process.env.CONFIGS.split(',') : null;
 const ALL_CONFIGS = [
   { id: 'v0.1', version: 1, learn: false },
-  { id: 'v0.2-nolearn', version: 2, learn: false },
-  { id: 'v0.2', version: 2, learn: true },
-  { id: 'v0.2-noadapt', version: 2, learn: true, adapt: false },
+  { id: 'nolearn', version: 2, learn: false },
+  { id: 'noadapt', version: 2, learn: true, adapt: false },
+  { id: 'full', version: 2, learn: true },
 ];
 const CONFIGS = ALL_CONFIGS.filter((c) => !ONLY || ONLY.includes(c.id));
 const DT = 0.05;
@@ -37,10 +41,12 @@ const COOLDOWN = { 1: 380, 2: 1100, 3: 1900, 4: 700 };
 
 function seeded(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-function runOne(map, skill, cfg, seed, minutes) {
+function runOne(map, skill, cfg, seed, minutes, opts = {}) {
+  if (!opts.keepClock) SIM_NOW = Date.UTC(2026, 10, 20, 12, 0, 0);   // same clock for every run, so runs are repeatable
   Math.random = seeded(seed * 1009 + MAPS.indexOf(map) * 97 + SKILLS.indexOf(skill) * 13);   // same dice for every config
   const room = { code: `SIM-${map}-${skill}-${cfg.id}`, map, mode: 'dm', started: true, matchOver: false,
-    players: new Map(), nemesisVersion: cfg.version, nemesisLearn: cfg.learn, nemesisAdapt: cfg.adapt !== false };
+    players: new Map(), nemesisVersion: cfg.version, nemesisLearn: cfg.learn, nemesisAdapt: cfg.adapt !== false,
+    nemesisMemory: !!cfg.memory, nemesisOff: cfg.off || [] };   // each run is a fresh player unless the config tests memory
   const respawns = [];
   const applyDamage = (r, killerId, targetId, dmg, head, weapon) => {
     const k = r.players.get(killerId), t = r.players.get(targetId);
@@ -55,13 +61,13 @@ function runOne(map, skill, cfg, seed, minutes) {
     respawns.push({ at: SIM_NOW + 3000, id: targetId });
   };
   const api = { posBlocked: W.posBlocked, segmentBlocked: W.segmentBlocked, pickSpawn: W.pickSpawn,
-    broadcastRoom() {}, applyDamage, weaponDamage: WEAPON_DMG, cooldowns: COOLDOWN };
+    broadcastRoom() {}, applyDamage, weaponDamage: WEAPON_DMG, cooldowns: COOLDOWN, onPlayerShot: BRAIN.onPlayerShot };
   const nemApi = { broadcastRoom() {}, applyDamage, segmentBlocked: W.segmentBlocked, weaponDamage: WEAPON_DMG,
     onShotFired: BRAIN.onShotFired, onShotHit: BRAIN.onShotHit };
   const fakeWs = { readyState: 3, send() {} };
   room.players.set('b1', { ws: fakeWs, bot: true, name: 'BOT ATLAS', color: 0xff4444, pos: W.pickSpawn(room, cfg.version === 1),
     ry: 0, pitch: 0, hp: 100, kills: 0, deaths: 0, dead: false, inGame: true, w: 1, aiWaypoint: null, aiNextShot: 0, aiStuck: 0 });
-  const pid = SIMP.addSimPlayer(room, { pickSpawn: W.pickSpawn, color: 0x44ff88, skill, style: 'rhythm', seed, name: 'PLAYER' });
+  const pid = SIMP.addSimPlayer(room, { pickSpawn: W.pickSpawn, color: 0x44ff88, skill, style: 'rhythm', seed, name: opts.name || 'PLAYER' });
   room.players.get(pid).inGame = true;
 
   const ticks = Math.round((minutes * 60) / DT);
@@ -107,6 +113,7 @@ function runOne(map, skill, cfg, seed, minutes) {
     stuckPct: +(100 * mt.stuck / Math.max(1, mt.moveSecs)).toFixed(2), stuckBy: mt.stuckBy || {},
     shots: mt.shots, hits: mt.hits, hitRate: +(100 * mt.hits / Math.max(1, mt.shots)).toFixed(1),
     firedFacingAway: mt.firedAway, facingErrAtFire: mt.facingErr, cancelledTurnedAway: mt.cancelled,
+    fastOpeners: mt.fastOpeners, checkOpeners: mt.checkOpeners || 0, engagements: mt.engagements,
     coveragePct: +(100 * mt.cells.size / Math.max(1, walk2m)).toFixed(1),
     sprintPct: +(100 * mt.sprintSecs / Math.max(1, mt.aliveSecs)).toFixed(1),
     slidesPerMin: +(mt.slides / minutes).toFixed(2), jumpsPerMin: +(mt.jumps / minutes).toFixed(2), switchesPerMin: +(mt.switches / minutes).toFixed(2),
@@ -118,10 +125,32 @@ function runOne(map, skill, cfg, seed, minutes) {
   };
 }
 
+// 3 matches in a row against the same player (same name), with or without memory between them
+function runSeries(minutes, seeds, outDir) {
+  const out = [];
+  for (const map of MAPS) for (const skill of SKILLS) for (let seed = 1; seed <= seeds; seed++) {
+    for (const memory of [false, true]) {
+      const name = `P-${map}-${skill}-${seed}-${memory}`;
+      for (let match = 1; match <= 3; match++) {
+        const r = runOne(map, skill, { id: memory ? 'memory' : 'fresh', version: 2, learn: true, memory }, seed * 10 + match, minutes, { name });
+        out.push({ map, skill, seed, memory, match, kills: r.botKills, deaths: r.botDeaths, expertise: r.expertise,
+          firstMinute: r.perMin[0], skillAt60: (r.skillSamples.find((x) => x.t >= 60) || {}).level });
+      }
+    }
+  }
+  fs.writeFileSync(path.join(outDir, 'series.json'), JSON.stringify(out, null, 1));
+  console.log(`${out.length} series matches. Wrote ${outDir}/series.json`);
+}
+
 function main() {
+  if (process.argv[2] === 'series') {
+    const outDir = path.resolve(process.argv[5] || 'eval_out/m3');
+    fs.mkdirSync(outDir, { recursive: true });
+    return runSeries(Number(process.argv[3]) || 6, Number(process.argv[4]) || 3, outDir);
+  }
   const minutes = Number(process.argv[2]) || 10;
-  const seeds = Number(process.argv[3]) || 2;
-  const outDir = path.resolve(process.argv[4] || 'eval_out/m2');
+  const seeds = Number(process.argv[3]) || 5;
+  const outDir = path.resolve(process.argv[4] || 'eval_out/m3');
   fs.mkdirSync(outDir, { recursive: true });
   const runs = [];
   const started = process.hrtime.bigint();
