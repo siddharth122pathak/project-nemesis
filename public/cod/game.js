@@ -3353,7 +3353,7 @@ function connect(action, name, code) {
   const wsProto = location.protocol === 'https:' ? 'wss' : 'ws';
   ws = new WebSocket(`${wsProto}://${location.host}`);
   ws.onopen = () => send(action === 'create'
-    ? { t: 'create', name, ...(AIPOV.demo ? { demo: true, map: AIPOV_Q.get('map') || 'shipment', style: AIPOV_Q.get('style') || 'rhythm', skill: AIPOV_Q.get('skill') || 'average' } : {}) }
+    ? { t: 'create', name, ...(AIPOV.demo ? { demo: true, map: AIPOV_Q.get('map') || 'shipment', style: AIPOV_Q.get('style') || 'rhythm', skill: AIPOV_Q.get('skill') || 'average', ver: Number(AIPOV_Q.get('ver')) || 2 } : {}) }
     : { t: 'join', name, code, spectate: AIPOV.on });
   ws.onclose = (ev) => {
     if (ev.target.intentional) return;
