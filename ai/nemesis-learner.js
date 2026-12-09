@@ -24,9 +24,12 @@ const SHORT_WEAPONS = new Set([2, 4]);                     // shotgun, deagle
 
 // Bot behavior per expertise level: how a beginner, average, or expert human plays.
 const PROFILES = {
-  beginner: { reaction: 0.45, aimNoise: 1.6, cooldownMul: 1.3, approaches: ['push', 'hold'], slide: 0, jump: 0, preaim: false, switchWeapons: false, turn: 450 },
-  average:  { reaction: 0.32, aimNoise: 1.0, cooldownMul: 1.0, approaches: ['push', 'hold', 'flank'], slide: 0.35, jump: 0.08, preaim: true, switchWeapons: true, turn: 800 },
-  expert:   { reaction: 0.24, aimNoise: 0.8, cooldownMul: 0.9, approaches: ['push', 'hold', 'flank'], slide: 0.7, jump: 0.2, preaim: true, switchWeapons: true, turn: 1400 },
+  beginner: { reaction: 0.45, aimNoise: 1.6, cooldownMul: 1.3, approaches: ['push', 'hold'], slide: 0, jump: 0, preaim: false, switchWeapons: false, turn: 450,
+    kit: { frag: 0.3, flash: 0, punish: 0, wall: 0, slide: 0, cook: false, dodge: 0.4, topUp: false } },
+  average:  { reaction: 0.32, aimNoise: 1.0, cooldownMul: 1.0, approaches: ['push', 'hold', 'flank'], slide: 0.35, jump: 0.08, preaim: true, switchWeapons: true, turn: 800,
+    kit: { frag: 0.8, flash: 0.6, punish: 0.6, wall: 0.5, slide: 1, cook: false, dodge: 0.75, topUp: true } },
+  expert:   { reaction: 0.24, aimNoise: 0.8, cooldownMul: 0.9, approaches: ['push', 'hold', 'flank'], slide: 0.7, jump: 0.2, preaim: true, switchWeapons: true, turn: 1400,
+    kit: { frag: 1, flash: 1, punish: 1, wall: 1, slide: 1, cook: true, dodge: 0.95, topUp: true } },
 };
 const LEVELS = ['beginner', 'average', 'expert'];
 

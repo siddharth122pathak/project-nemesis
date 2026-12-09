@@ -15,6 +15,8 @@ const { navFor } = require('./nemesis-nav.js');
 const MOVE = require('./nemesis-move.js');
 const L = require('./nemesis-learner.js');
 const NEMESIS = require('./nemesis-bot.js');
+const K = require('./nemesis-kit.js');
+const TAC = require('./nemesis-tactics.js');
 
 const BOT_SIGHT = 50;
 const SPEED = { walk: 7, sprint: 10.5, strafe: 5.5, slide: 13 };
@@ -67,6 +69,9 @@ function metricsOf(room, bid) {
       kills: 0, deaths: 0, events: [], ttk: [], ttd: [], shots: 0, hits: 0, facingErr: 0, firedAway: 0, cancelled: 0,
       stuck: 0, moveSecs: 0, cells: new Set(), sprintSecs: 0, slides: 0, jumps: 0, switches: 0, aliveSecs: 0,
       fastOpeners: 0, engagements: 0, ambushes: 0, ambushContacts: 0,
+      kit: { fragThrown: 0, fragHits: 0, fragDmg: 0, fragKills: 0, flashThrown: 0, flashBlinded: 0, reloads: 0, reloadsSafe: 0,
+        deathsReloading: 0, swapsInsteadOfReload: 0, evades: 0, evadeOk: 0, evadeFail: 0, nadeDmgTaken: 0, nadesFaced: 0,
+        wallJumps: 0, purposeSlides: 0, punishes: 0, adsShots: 0, hipShots: 0, lightSecs: 0, decisions: {} },
     });
   }
   return b.metrics.get(bid);
@@ -129,12 +134,18 @@ function maybeShoot(room, api, bid, bot, target, prof) {
   const now = Date.now();
   if (now < (bot.aiNextShot || 0) || now < (bot.switchUntil || 0)) return;
   const t = target.p;
+  const v2 = brainOf(room).version === 2 && room.nemesisKit !== false;
+  if (v2 && (K.reloading(bot, now) || !K.spend(bot))) return;   // v0.5: real magazines
   bot.aiNextShot = now + (api.cooldowns[bot.w] || 500) * (prof ? prof.cooldownMul : 1) * (0.9 + Math.random() * 0.4);
+  bot.firedAt = now;
+  if (v2) metricsOf(room, bid).kit[bot.ads ? 'adsShots' : 'hipShots']++;
+  // aiming down sights tightens the aim; a sniper fired from the hip is wild
+  const sights = !v2 ? 1 : bot.ads ? 0.55 : bot.w === 3 ? 2.2 : 1;
   if (!t.bot) {
     // learning off means no learning at all, including the aim model (it falls back to straight-line lead)
     const mode = brainOf(room).version === 2 && !on(room, 'aim') ? 'lead' : undefined;
     NEMESIS.planShot(room, bid, bot, target.id, t, prof
-      ? { reaction: prof.reaction, aimNoise: prof.aimNoise, mode, onPlanned: (aim, r) => lockAim(bot, aim, r * 1000 + 60) } : {});
+      ? { reaction: prof.reaction, aimNoise: prof.aimNoise * sights, mode, onPlanned: (aim, r) => lockAim(bot, aim, r * 1000 + 60) } : {});
     return;
   }
   // bot vs. bot: the original LAB ARENA dice roll (unchanged)
@@ -245,6 +256,13 @@ function onDamage(room, attackerId, victimId, dmg, killed) {
   const now = Date.now();
   // bot dealt damage
   if (a.bot && a.ai && a.ai.eng && a.ai.eng.tid === victimId) { a.ai.eng.dealt += dmg; a.ai.eng.pDealt += dmg; }
+  if (a.bot && a.ai) TAC.windowEvent(a, 'dealt', dmg);
+  if (v.bot && v.ai) TAC.windowEvent(v, 'taken', dmg);
+  if (killed && a.bot && a.ai) TAC.windowEvent(a, 'kill', 1);
+  if (killed && v.bot && v.ai) {
+    TAC.windowEvent(v, 'death', 1);
+    if (K.reloading(v, now)) metricsOf(room, victimId).kit.deathsReloading++;
+  }
   // bot took damage
   if (v.bot) {
     v.ai = v.ai || {};
@@ -528,7 +546,11 @@ function tickV2(room, dt, api, bid, bot, alive) {
     bot.route = null;
   }
   const s = bot.ai;
-  const target = findTarget(room, api, bid, bot, alive, canNotice);
+  const useKit = room.nemesisKit !== false;   // false = the v0.4 bot (no planner, endless ammo), for comparison
+  if (useKit) K.tickAmmo(bot, now);
+  const blinded = K.blind(bot, now);
+  const notice = (q, id, o, d) => !blinded && d <= K.sightRange(room, q, o, d, now) && canNotice(q, id, o, d);
+  const target = findTarget(room, api, bid, bot, alive, notice);
   const tid = target ? target.id : s.eng ? s.eng.tid : s.seen ? s.seen.tid : null;
   const prof = profileFor(room, tid);
   let speed = SPEED.walk, wantMove = false, shoot = false;
@@ -539,7 +561,9 @@ function tickV2(room, dt, api, bid, bot, alive) {
     if (!s.eng || s.eng.tid !== target.id || now - s.eng.lastSeen > 6000) { endEngagement(room, bot, 'lost'); startEngagement(room, bot, target, prof); }
     s.eng.lastSeen = now;
     s.seen = { tid: target.id, pos: target.p.pos.slice(), at: now };
-    if (!['engage', 'cover'].includes(s.state)) enter(s, 'engage', between(2500, 5000));
+    if (!['engage', 'cover', 'act'].includes(s.state)) enter(s, 'engage', between(2500, 5000));
+    // is the player holding one spot? (a frag forces them out)
+    if (!s.holdRef || Math.hypot(target.p.pos[0] - s.holdRef[0], target.p.pos[2] - s.holdRef[2]) > 1.5) { s.holdRef = target.p.pos.slice(); s.holdSince = now; }
   } else if (s.eng && now - s.eng.lastSeen > 6000) {
     endEngagement(room, bot, 'lost');
   }
@@ -569,7 +593,36 @@ function tickV2(room, dt, api, bid, bot, alive) {
     if (!go(room, bot, goal, s.seen.tid)) go(room, bot, s.seen.pos, s.seen.tid);
   }
 
+  // --- v0.5 tactical planner: what in its kit is worth using right now ---
+  const mt0 = metricsOf(room, bid), mdl = tid ? b.models.get(tid) : null;
+  const ctx = { b, s, m: mdl, prof, target, now, learn: on(room, 'tools'), plan, metrics: mt0,
+    predict: (sec) => (on(room, 'intercept') && mdl && s.seen ? mdl.predictPath(room.map, s.seen.pos, sec) : null),
+    cover: () => (target ? coverSpot(room, api, bot, target.p.pos) : null), face: (x, z) => face(bot, x, z) };
+  TAC.closeWindows(room, bot, mdl, ctx.learn);
+  if (blinded && s.state !== 'act' && !s.blindReact) {   // blinded: back off to cover, like a person would
+    s.blindReact = true;
+    const c = s.seen ? coverSpot(room, api, bot, s.seen.pos) : null;
+    if (c && go(room, bot, c, tid)) enter(s, 'cover', 2500);
+  }
+  if (!blinded) s.blindReact = false;
+  if (useKit && s.flashPush && now >= s.flashPush.popAt) {
+    const fp = s.flashPush; s.flashPush = null;
+    TAC.begin(room, api, bid, bot, { type: 'punish', u: 6, push: true, why: 'flash popped: pushing in while the player is blind', tid: s.seen && s.seen.tid, at: fp.spot }, ctx);
+  }
+  const choice = useKit ? TAC.think(room, api, bid, bot, ctx) : null;
+  if (choice) {
+    const r = TAC.begin(room, api, bid, bot, choice, ctx);
+    if (r) mt0.kit.decisions[choice.type] = (mt0.kit.decisions[choice.type] || 0) + 1;
+  }
+
   switch (s.state) {
+    case 'act': {
+      const r = TAC.step(room, api, bid, bot, ctx, dt);
+      wantMove = r.wantMove;
+      shoot = r.shoot && !!target && now >= s.canShootAt;
+      if (r.done) { s.act = null; enter(s, target ? 'engage' : 'patrol', target ? between(2000, 4000) : 0); if (!target) bot.route = null; }
+      break;
+    }
     case 'engage': {
       const t = target ? target.p : { pos: s.seen ? s.seen.pos : bot.pos };
       const dx = t.pos[0] - bot.pos[0], dz = t.pos[2] - bot.pos[2], dist = Math.hypot(dx, dz) || 1;
@@ -592,7 +645,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
       if (keep > 0.5 && now > s.slideCd && Math.random() < prof.slide * dt * 2) {
         s.slideUntil = now + 550; s.slideCd = now + 3000; metricsOf(room, bid).slides++;
       }
-      const sp = now < s.slideUntil ? SPEED.slide : SPEED.strafe;
+      const sp = now < s.slideUntil ? SPEED.slide : SPEED.strafe * (bot.ads ? 0.55 : 1);   // slower while aiming down sights
       if (!MOVE.tryMove(nav, bot, mx * sp * dt, mz * sp * dt)) { s.strafe = -s.strafe; s.strafeUntil = now + between(300, 800); }
       face(bot, t.pos[0], t.pos[2]);
       if (target) pitchTo(bot, target.p);
@@ -704,7 +757,12 @@ function tickV2(room, dt, api, bid, bot, alive) {
     }
   }
 
-  turnToward(bot, prof.turn || 600, dt);
+  bot.ads = useKit && TAC.wantsAds(bot, target, wantMove);
+  const near = s.seen && now - s.seen.at < 8000 && Math.hypot(s.seen.pos[0] - bot.pos[0], s.seen.pos[2] - bot.pos[2]) < 22;
+  bot.fl = useKit && TAC.wantsLight(room, bot, s, prof, now, near);
+  if (bot.fl) mt0.kit.lightSecs += dt;
+  bot.wj = now - (bot.wjAt || 0) < 400;
+  turnToward(bot, (prof.turn || 600) * (bot.ads ? 0.7 : 1), dt);
   MOVE.settle(nav, bot, dt);
   if (shoot && target) maybeShoot(room, api, bid, bot, target, prof);
   bot.spr = s.sprint && wantMove;
@@ -736,6 +794,7 @@ function tickBots(room, dt, api) {
   const b = brainOf(room);
   b.tick++;
   learnerTick(room, dt, b);
+  K.tickNades(room, dt, api, { onDetonate });
   if (STUDY && b.tick % 100 === 0) {
     const score = [...room.players.entries()].filter(([, q]) => q.inGame && !q.spectator).map(([id, q]) => ({ id, bot: !!q.bot, kills: q.kills, deaths: q.deaths }));
     studyLog(room, { type: 'tick', score, models: [...b.models.entries()].map(([id, m]) => ({ id, ...m.summary() })) });
@@ -762,6 +821,31 @@ function tickBots(room, dt, api) {
     const turn = Math.abs(Math.atan2(Math.sin((bot.ry || 0) - ry0), Math.cos((bot.ry || 0) - ry0))) * 180 / Math.PI;
     if (dt > 0 && turn / dt > 2000) mt.snapTurns = (mt.snapTurns || 0) + 1;
     mt.cells.add(`${Math.floor(bot.pos[0] / 2)},${Math.floor(bot.pos[2] / 2)},${Math.round(bot.pos[1] / 2.5)}`);
+  }
+}
+
+// A grenade went off: score it for the thrower, and count who dodged it.
+function onDetonate(room, r) {
+  const b = brainOf(room), owner = room.players.get(r.owner);
+  if (owner && owner.bot && b.metrics.has(r.owner)) {
+    const mt = metricsOf(room, r.owner), enemies = r.hits.filter((h) => h.id !== r.owner && !(room.players.get(h.id) || {}).bot);
+    if (r.kind === 'frag') {
+      const dmg = enemies.reduce((a, h) => a + h.dmg, 0);
+      if (dmg) { mt.kit.fragHits++; mt.kit.fragDmg += dmg; }
+      if (enemies.some((h) => { const q = room.players.get(h.id); return q && q.hp <= 0; })) mt.kit.fragKills++;
+      const tid = enemies[0] ? enemies[0].id : owner.ai && owner.ai.seen ? owner.ai.seen.tid : null;
+      const m = tid ? b.models.get(tid) : null;
+      TAC.rewardTool(m, 'frag', dmg / 100 - 0.2, on(room, 'tools'), dmg ? `grenade hit the player for ${dmg}` : 'grenade missed');
+    } else if (enemies.some((h) => h.k > 0.3)) mt.kit.flashBlinded++;
+  }
+  if (owner && !owner.bot && r.kind === 'frag') {
+    for (const [bid, q] of room.players) {
+      if (!q.bot || !q.ai || !b.metrics.has(bid)) continue;
+      const mt = metricsOf(room, bid), hit = r.hits.find((h) => h.id === bid);
+      if (Math.hypot(q.pos[0] - r.pos[0], q.pos[2] - r.pos[2]) < K.NADES.frag.radius + 4 || hit) mt.kit.nadesFaced++;
+      if (hit) mt.kit.nadeDmgTaken += hit.dmg;
+      if (q.ai.act && q.ai.act.type === 'evade' || q.ai.evadedAt && Date.now() - q.ai.evadedAt < 3000) mt.kit[hit ? 'evadeFail' : 'evadeOk']++;
+    }
   }
 }
 
@@ -810,6 +894,8 @@ function povExtras(room, botId, targetId) {
     botGoal: bot.route && bot.route.goal ? [bot.route.goal[0], bot.route.goal[2]] : null,
     route: bot.route ? bot.route.pts.slice(bot.route.i, bot.route.i + 40).map((p) => [+p[0].toFixed(1), +p[1].toFixed(1), +p[2].toFixed(1)]) : [],
     plan: s.eng ? s.eng.plan.id : null,
+    why: s.why && Date.now() - (s.whyAt || 0) < 4000 ? s.why : null, options: s.options || [], act: s.act ? s.act.type : null,
+    kit: bot.kit ? { ammo: bot.kit.ammo[bot.w], mag: K.WEAPONS[bot.w].mag, frag: bot.kit.nades.frag, flash: bot.kit.nades.flash, rel: !!bot.rel, ads: !!bot.ads, fl: !!bot.fl } : null,
     lifeSecs: s.lifeStart ? Math.round((Date.now() - s.lifeStart) / 1000) : 0,
   };
   const mt = b.metrics.get(botId);
@@ -834,4 +920,4 @@ function povExtras(room, botId, targetId) {
 
 function resetLearning(room) { const b = brainOf(room); b.models.clear(); }
 
-module.exports = { tickBots, onDamage, onShotFired, onShotHit, onPlayerShot, lockAim, povExtras, resetLearning, brainOf, modelOf, metricsOf, legacy };
+module.exports = { onDetonate, tickBots, onDamage, onShotFired, onShotHit, onPlayerShot, lockAim, povExtras, resetLearning, brainOf, modelOf, metricsOf, legacy };

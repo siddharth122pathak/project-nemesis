@@ -10,7 +10,8 @@ const NFS = require('./nfs-server.js');   // NFS racing game module (self-contai
 const FIGHT = require('./fight-server.js');   // FRAME TRAP fighter relay (public/tekken): rooms with game === 'tekken'
 const NEMESIS = require('./ai/nemesis-bot.js');   // Nemesis Engine: bots that predict where humans will be
 const BRAIN = require('./ai/nemesis-brain.js');   // Nemesis bots: navigation, tactics, and learning each player during the match
-const SIM = require('./ai/nemesis-simplayer.js');  // Nemesis demo/test: scripted human players that fight back
+const SIM = require('./ai/nemesis-simplayer.js');
+const KIT = require('./ai/nemesis-kit.js');   // Nemesis: the player's kit (ammo, grenades) simulated on the server  // Nemesis demo/test: scripted human players that fight back
 
 const PORT = process.env.PORT || 8090;
 // Listener interface: this computer only by default. LAN parties opt in with HOST=0.0.0.0 (npm run start:lan);
@@ -500,6 +501,8 @@ wss.on('connection', (ws) => {
         const relay = { t: 'nade', from: id, kind, pos: msg.pos.map(Number), vel: msg.vel.map(Number) };
         if (Number.isFinite(msg.fuse)) relay.fuse = Math.min(Math.max(Number(msg.fuse), 120), 3000);
         broadcastRoom(room, relay, id);
+        // Nemesis: track the grenade on the server too, so bots can see it coming and dodge it
+        KIT.spawnNade(room, brainApi, id, kind, relay.pos, relay.vel, relay.fuse || (kind === 'flash' ? 1900 : 2800), { broadcast: false });
         break;
       }
       case 'nadeboom': {
@@ -513,6 +516,7 @@ wss.on('connection', (ws) => {
         const dazeMs = isFlash ? 3200 : 1500;
         for (const [, q] of room.players) {
           if (!q.bot || q.dead) continue;
+          if (isFlash && q.ai && q.ai.v === 2) continue;   // v0.5 bots get blinded by the tracked grenade (line of sight, facing)
           if (Math.hypot(q.pos[0] - bx, q.pos[2] - bz) <= R)
             q.aiNextShot = Math.max(q.aiNextShot || 0, Date.now() + dazeMs);
         }

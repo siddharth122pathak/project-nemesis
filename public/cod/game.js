@@ -3295,17 +3295,21 @@ function aiPovHud(d, bot) {
     peek: ['PEEKING', '#66aaff', 'stepping out pre-aimed at the last known spot'],
     hunt: ['HUNTING', '#ffaa44', 'lost sight: going where the model PREDICTS the player went'],
     search: ['SEARCHING', '#ffaa44', 'checking spots the player likes (yellow tiles)'],
+    act: ['USING ITS KIT', '#ffd84a', 'a planned action (reason below)'],
     ambush: ['AMBUSH', '#cc88ff', 'waiting, pre-aimed, where it PREDICTS the player will come through'],
     patrol: ['PATROLLING', '#9ab', d.learn === false ? 'roaming the map' : 'roaming toward places this player usually goes'],
   };
   const st0 = STATE_TEXT[d.botState] || STATE_TEXT.patrol;
   const f = d.botFlags || {};
   const WN = { 1: 'RIFLE', 2: 'SHOTGUN', 3: 'SNIPER', 4: 'DEAGLE' };
-  const chips = [f.spr && 'SPRINT', f.sl && 'SLIDE', f.air && 'JUMP'].filter(Boolean).map((x) => `<b style="color:#000;background:#5df;padding:0 4px;border-radius:3px">${x}</b>`).join(' ');
+  const kt = d.kit || {};
+  const chips = [f.spr && 'SPRINT', f.sl && 'SLIDE', f.air && 'JUMP', kt.ads && 'ADS', kt.rel && 'RELOADING', kt.fl && 'LIGHT'].filter(Boolean).map((x) => `<b style="color:#000;background:#5df;padding:0 4px;border-radius:3px">${x}</b>`).join(' ');
   const LV = { beginner: '#7f7', average: '#fc4', expert: '#f66' };
-  const head = `<div style="font-size:14px;letter-spacing:2px;color:#ff6655">AI VIEW &middot; ${name} <span style="font-size:10px;color:#9ab;letter-spacing:1px">v0.${d.version === 1 ? 1 : 4}${d.learn === false ? ' (learning off)' : ''} &middot; ${(d.map || '').toUpperCase()} &middot; camera ${AIPOV_MODE_TEXT[AIPOV.camMode]}</span></div>`;
+  const head = `<div style="font-size:14px;letter-spacing:2px;color:#ff6655">AI VIEW &middot; ${name} <span style="font-size:10px;color:#9ab;letter-spacing:1px">v0.${d.version === 1 ? 1 : 5}${d.learn === false ? ' (learning off)' : ''} &middot; ${(d.map || '').toUpperCase()} &middot; camera ${AIPOV_MODE_TEXT[AIPOV.camMode]}</span></div>`;
   const stateLine = `<div style="margin-top:4px">bot is <b style="color:${st0[1]}">${st0[0]}</b> <span style="color:#9ab">&middot; ${st0[2]}</span></div>`
-    + `<div>weapon <b>${WN[f.w] || '--'}</b> ${chips}${d.plan ? ` &middot; plan <b>${d.plan.toUpperCase()}</b>` : ''}${d.score ? ` &middot; life ${d.score.lives} (${d.lifeSecs || 0}s) &middot; K ${d.score.kills} / D ${d.score.deaths}` : ''}</div>`;
+    + `<div>weapon <b>${WN[f.w] || '--'}</b>${d.kit ? ` ${kt.ammo}/${kt.mag} &middot; frag ${kt.frag} &middot; flash ${kt.flash}` : ''} ${chips}${d.plan ? ` &middot; plan <b>${d.plan.toUpperCase()}</b>` : ''}${d.score ? ` &middot; life ${d.score.lives} (${d.lifeSecs || 0}s) &middot; K ${d.score.kills} / D ${d.score.deaths}` : ''}</div>`
+    + (d.why ? `<div style="color:#ffd84a">why: ${d.why}</div>` : '')
+    + (d.options && d.options.length && size === 0 ? `<div style="color:#9ab">options it weighed: ${d.options.join(' &middot; ')}</div>` : '');
   const keys = AIPOV.noKeys ? '' : `<div style="color:#9ab;font-size:11px;margin-top:6px">[V] camera &middot; [L] learned map &middot; [H] panel size${AIPOV.demo ? ' &middot; [M] next map &middot; [K] player skill &middot; [B] strafe style' : ''} &middot; [N] aim mode &middot; [Shift+N] forget player${AIPOV.camMode === 'world' ? '<br>world camera: WASD move, Q/E down/up, Shift fast, drag mouse to look' : ''}</div>`;
   if (!d.targetId) {
     if (d.demo) { el.innerHTML = head + stateLine + `<div style="color:#fc8">player is respawning...</div>` + keys; return; }

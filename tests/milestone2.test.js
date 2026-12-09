@@ -193,10 +193,100 @@ test('human-like: the v0.4 bot turns at a human speed and waits in ambush once i
   const realNow = Date.now, realRandom = Math.random;
   try {
     const old = runOne('killhouse', 'average', { id: 'v0.1', version: 1, learn: false }, 1, 3);
-    const now = runOne('killhouse', 'beginner', { id: 'full', version: 2, learn: true }, 1, 10);
+    const now = runOne('killhouse', 'beginner', { id: 'full', version: 2, learn: true, kit: false }, 1, 10);
     assert.ok(old.snapTurns > 50, `v0.1 snap turns ${old.snapTurns}`);
     assert.strictEqual(now.snapTurns, 0);
     assert.ok(now.predTests >= 8 && now.predHit > 0.2, `prediction tests ${now.predTests}, hit share ${now.predHit}`);
     assert.ok(now.ambushes > 0, 'ambushed at least once');
+  } finally { Date.now = realNow; Math.random = realRandom; }
+});
+
+// ---------------------------------------------------------------- v0.5: the bot knows its kit
+const K = require('../ai/nemesis-kit.js');
+
+test('kit: magazines empty and reload with the client\'s sizes and times', () => {
+  const p = { w: 2, deaths: 0 };
+  for (let i = 0; i < 6; i++) assert.ok(K.spend(p));
+  assert.strictEqual(K.spend(p), false, 'shotgun holds 6');
+  assert.ok(K.startReload(p, 0));
+  K.tickAmmo(p, 2100); assert.strictEqual(p.rel, true);
+  K.tickAmmo(p, 2300); assert.strictEqual(p.rel, false); assert.strictEqual(K.kitOf(p).ammo[2], 6);
+  p.deaths = 1; assert.strictEqual(K.kitOf(p).nades.frag, 2, 'grenades refill on respawn');
+});
+
+test('kit: a planned grenade throw lands where the bot aimed it, bounces included', () => {
+  const W = require('../world.js');
+  const sp = W.MAP_SPAWNS.killhouse;
+  let ok = 0, n = 0;
+  for (const a of sp) for (const b of sp) {
+    const d = Math.hypot(a[0] - b[0], a[2] - b[2]);
+    if (d < 10 || d > 28) continue;
+    n++;
+    const t = K.planThrow('killhouse', a, b, 'frag', { cook: true });
+    if (!t) continue;
+    const land = K.landing('killhouse', t.origin, t.vel, t.fuse);   // replay with the real physics
+    if (Math.hypot(land[0] - b[0], land[2] - b[2]) < 3.5) ok++;
+  }
+  assert.ok(ok / n > 0.7, `${ok} of ${n} throws land within 3.5 m`);
+});
+
+test('kit: cooking makes the grenade pop near touch-down instead of rolling for seconds', () => {
+  const plain = K.planThrow('killhouse', [0, 0, 0], [0, 0, 14], 'frag', { cook: false, tol: 99 });
+  const cooked = K.planThrow('killhouse', [0, 0, 0], [0, 0, 14], 'frag', { cook: true, tol: 99 });
+  assert.strictEqual(plain.cookMs, 0);
+  assert.ok(cooked.cookMs > 500, `cooked ${cooked.cookMs} ms`);
+});
+
+test('kit: a flashbang behind a wall or behind your back blinds far less', () => {
+  const blast = [0, 0, 0];
+  const facing = K.flashAmount('range', blast, [0, 1.6, 6], 0);        // ry 0 faces -z, toward the blast
+  const away = K.flashAmount('range', blast, [0, 1.6, 6], Math.PI);
+  assert.ok(facing > 0.5 && away < facing * 0.5, `facing ${facing.toFixed(2)}, away ${away.toFixed(2)}`);
+});
+
+test('planner: the v0.5 bot uses its whole kit, and fewer tricks against a beginner', () => {
+  const { runOne } = require('../tools/arena-eval.js');
+  const realNow = Date.now, realRandom = Math.random;
+  try {
+    const exp = runOne('killhouse', 'expert', { id: 'full', version: 2, learn: true }, 1, 6);
+    const beg = runOne('killhouse', 'beginner', { id: 'full', version: 2, learn: true }, 1, 6);
+    const k = exp.kit;
+    for (const f of ['fragThrown', 'reloads', 'wallJumps', 'adsShots']) assert.ok(k[f] > 0, `expert match: ${f} = ${k[f]}`);
+    assert.ok(k.reloads >= k.deathsReloading, 'reloads counted');
+    assert.ok(exp.stuckPct < 2, `stuck ${exp.stuckPct}%`);
+    const tricks = (x) => x.kit.fragThrown + x.kit.flashThrown + x.kit.wallJumps + x.kit.punishes;
+    assert.ok(tricks(beg) < tricks(exp), `beginner ${tricks(beg)} < expert ${tricks(exp)}`);
+  } finally { Date.now = realNow; Math.random = realRandom; }
+});
+
+test('planner: a bot notices a grenade at its feet and runs out of the blast', () => {
+  const BR = require('../ai/nemesis-brain.js');
+  const W = require('../world.js');
+  const realNow = Date.now, realRandom = Math.random;
+  let clock = realNow();
+  Date.now = () => clock;
+  let seed = 7; Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 * 0.7; };   // dice that pass the 75% reaction roll
+  try {
+    const mk = (dodge) => {
+      const room = { code: 'nade' + dodge, map: 'range', mode: 'dm', started: true, players: new Map(), nemesisVersion: 2, nemesisLearn: dodge, nemesisKit: dodge };
+      const api = { posBlocked: W.posBlocked, segmentBlocked: W.segmentBlocked, pickSpawn: W.pickSpawn, broadcastRoom() {},
+        applyDamage(r, k, t, dmg) { const q = r.players.get(t); q.hp -= dmg; }, weaponDamage: { 1: 25 }, cooldowns: { 1: 380 } };
+      const bot = { bot: true, name: 'B', pos: [0, 0, 0], ry: 0, hp: 100, kills: 0, deaths: 0, dead: false, inGame: true, w: 1 };
+      room.players.set('b1', bot);
+      room.players.set('h1', { name: 'H', sim: {}, pos: [0, 0, 45], ry: 0, hp: 100, deaths: 0, dead: false, inGame: true, w: 1 });
+      return { room, api, bot };
+    };
+    const run = (dodge) => {
+      const { room, api, bot } = mk(dodge);
+      BR.tickBots(room, 0.05, api);
+      bot.ai.state = 'hold'; bot.ai.until = clock + 60000; bot.route = null;   // standing still, so only a dodge moves it
+      bot.ry = Math.PI;                                                       // facing +z, toward the grenade
+      K.spawnNade(room, api, 'h1', 'frag', [bot.pos[0], 0.3, bot.pos[2] + 1.5], [0, 0, 0], 2800, { broadcast: false });
+      for (let t = 0; t < 3.2; t += 0.05) { clock += 50; BR.tickBots(room, 0.05, api); }
+      return bot.hp;
+    };
+    const dodged = run(true), stayed = run(false);
+    assert.ok(stayed < 0, `the v0.4 bot (no kit awareness) takes the full blast: hp ${stayed}`);
+    assert.ok(dodged === 100, `the v0.5 bot runs out of the blast: hp ${dodged}`);
   } finally { Date.now = realNow; Math.random = realRandom; }
 });

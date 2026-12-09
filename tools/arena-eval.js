@@ -11,8 +11,8 @@
 // A second experiment, "series", plays 3 matches in a row against the same player with and without
 // memory between matches.
 //
-// Usage: node tools/arena-eval.js [minutes=10] [seeds=5] [outDir=eval_out/m4]
-//        node tools/arena-eval.js series [minutes=6] [seeds=3] [outDir=eval_out/m4]
+// Usage: node tools/arena-eval.js [minutes=10] [seeds=5] [outDir=eval_out/m5]
+//        node tools/arena-eval.js series [minutes=6] [seeds=3] [outDir=eval_out/m5]
 const fs = require('fs');
 const path = require('path');
 
@@ -30,7 +30,9 @@ const SKILLS = ['beginner', 'average', 'expert'];
 const ONLY = process.env.CONFIGS ? process.env.CONFIGS.split(',') : null;
 const ALL_CONFIGS = [
   { id: 'v0.1', version: 1, learn: false },
+  { id: 'v0.4', version: 2, learn: true, kit: false },            // Milestone 4 bot: no tactical planner, endless ammo
   { id: 'nolearn', version: 2, learn: false },
+  { id: 'notools', version: 2, learn: true, off: ['tools'] },    // learns the player, but not which tools work on them
   { id: 'noadapt', version: 2, learn: true, adapt: false },
   { id: 'full', version: 2, learn: true },
 ];
@@ -46,7 +48,7 @@ function runOne(map, skill, cfg, seed, minutes, opts = {}) {
   Math.random = seeded(seed * 1009 + MAPS.indexOf(map) * 97 + SKILLS.indexOf(skill) * 13);   // same dice for every config
   const room = { code: `SIM-${map}-${skill}-${cfg.id}`, map, mode: 'dm', started: true, matchOver: false,
     players: new Map(), nemesisVersion: cfg.version, nemesisLearn: cfg.learn, nemesisAdapt: cfg.adapt !== false,
-    nemesisMemory: !!cfg.memory, nemesisOff: cfg.off || [] };   // each run is a fresh player unless the config tests memory
+    nemesisMemory: !!cfg.memory, nemesisOff: cfg.off || [], nemesisKit: cfg.kit !== false };   // each run is a fresh player unless the config tests memory
   const respawns = [];
   const applyDamage = (r, killerId, targetId, dmg, head, weapon) => {
     const k = r.players.get(killerId), t = r.players.get(targetId);
@@ -114,7 +116,8 @@ function runOne(map, skill, cfg, seed, minutes, opts = {}) {
     shots: mt.shots, hits: mt.hits, hitRate: +(100 * mt.hits / Math.max(1, mt.shots)).toFixed(1),
     firedFacingAway: mt.firedAway, facingErrAtFire: mt.facingErr, cancelledTurnedAway: mt.cancelled,
     fastOpeners: mt.fastOpeners, checkOpeners: mt.checkOpeners || 0, engagements: mt.engagements,
-    ambushes: mt.ambushes || 0, ambushContacts: mt.ambushContacts || 0, backstabs: mt.backstabs || 0, fights: mt.fights || {}, snapTurns: mt.snapTurns || 0,
+    ambushes: mt.ambushes || 0, ambushContacts: mt.ambushContacts || 0, backstabs: mt.backstabs || 0, fights: mt.fights || {}, kit: mt.kit || null,
+    playerKit: player.kit ? { reloads: player.kit.reloads } : null, snapTurns: mt.snapTurns || 0,
     predTests: model ? model.predTests : 0, predHit: model && model.predTests ? +model.predHit.toFixed(3) : null,
     coveragePct: +(100 * mt.cells.size / Math.max(1, walk2m)).toFixed(1),
     sprintPct: +(100 * mt.sprintSecs / Math.max(1, mt.aliveSecs)).toFixed(1),
@@ -146,13 +149,13 @@ function runSeries(minutes, seeds, outDir) {
 
 function main() {
   if (process.argv[2] === 'series') {
-    const outDir = path.resolve(process.argv[5] || 'eval_out/m4');
+    const outDir = path.resolve(process.argv[5] || 'eval_out/m5');
     fs.mkdirSync(outDir, { recursive: true });
     return runSeries(Number(process.argv[3]) || 6, Number(process.argv[4]) || 3, outDir);
   }
   const minutes = Number(process.argv[2]) || 10;
   const seeds = Number(process.argv[3]) || 5;
-  const outDir = path.resolve(process.argv[4] || 'eval_out/m4');
+  const outDir = path.resolve(process.argv[4] || 'eval_out/m5');
   fs.mkdirSync(outDir, { recursive: true });
   const runs = [];
   const started = process.hrtime.bigint();

@@ -7,11 +7,12 @@
 // so bots get killed and have something to learn from.
 const { navFor } = require('./nemesis-nav.js');
 const MOVE = require('./nemesis-move.js');
+const K = require('./nemesis-kit.js');
 
 const SKILLS = {
-  beginner: { reaction: 0.65, accuracy: 0.11, strafe: 0.35, sprint: 0.3, slidePerMin: 0, jumpPerMin: 0.5, switchWeapons: false, retreatHp: 0, fov: 0.35 },
-  average:  { reaction: 0.42, accuracy: 0.19, strafe: 0.75, sprint: 0.6, slidePerMin: 3, jumpPerMin: 3, switchWeapons: true, retreatHp: 30, fov: 0.0 },
-  expert:   { reaction: 0.26, accuracy: 0.29, strafe: 1.0, sprint: 0.85, slidePerMin: 7, jumpPerMin: 6, switchWeapons: true, retreatHp: 45, fov: -0.3 },
+  beginner: { reaction: 0.65, accuracy: 0.11, strafe: 0.35, sprint: 0.3, slidePerMin: 0, jumpPerMin: 0.5, switchWeapons: false, retreatHp: 0, fov: 0.35, nadePerSec: 0.04, flashShare: 0, dodge: 0.3, topUp: false, light: 1, cook: false },
+  average:  { reaction: 0.42, accuracy: 0.19, strafe: 0.75, sprint: 0.6, slidePerMin: 3, jumpPerMin: 3, switchWeapons: true, retreatHp: 30, fov: 0.0, nadePerSec: 0.12, flashShare: 0.3, dodge: 0.6, topUp: true, light: 0.5, cook: false },
+  expert:   { reaction: 0.26, accuracy: 0.29, strafe: 1.0, sprint: 0.85, slidePerMin: 7, jumpPerMin: 6, switchWeapons: true, retreatHp: 45, fov: -0.3, nadePerSec: 0.2, flashShare: 0.4, dodge: 0.85, topUp: true, light: 0, cook: true },
 };
 // human weapons: damage per hit, seconds between shots, best range
 const WEAPONS = {
@@ -65,13 +66,29 @@ function tickSims(room, dt, api) {
       p.route = null;
       p.w = s.home;
       s.routeI = Math.floor(s.rand() * s.loop.length);
+      s.lightOn = K.DARK_MAPS.has(room.map) && Math.random() < sk.light;
+    }
+    K.tickAmmo(p, now);
+    p.fl = s.lightOn && !(s.lastSeen && now - s.lastSeen < 2000 && sk.light < 1);   // an expert kills the light in a fight
+    const blinded = K.blind(p, now);
+    // a bot grenade it noticed: get out of the blast, if it reacts in time (skill)
+    if (!s.dodging || now > s.dodging.until) s.dodging = null;
+    for (const n of K.nadesOf(room)) {
+      if (n.kind !== 'frag' || n.owner === id || s.judged === n.id) continue;
+      const bp = K.blastPoint(room, n), d = Math.hypot(bp[0] - p.pos[0], bp[2] - p.pos[2]);
+      if (d > K.NADES.frag.radius + 1 || now - n.thrownAt < sk.reaction * 1000) continue;
+      s.judged = n.id;
+      if (Math.random() < sk.dodge) {
+        const ax = p.pos[0] - bp[0], az = p.pos[2] - bp[2], al = Math.hypot(ax, az) || 1;
+        s.dodging = { dir: [ax / al, az / al], until: n.popAt + 100 };
+      }
     }
     // nearest visible bot within the player's view
     let target = null, best = 45;
     const fx = -Math.sin(p.ry || 0), fz = -Math.cos(p.ry || 0);
     for (const [bid, b] of bots) {
       const d = Math.hypot(b.pos[0] - p.pos[0], b.pos[2] - p.pos[2]);
-      if (d > best) continue;
+      if (d > best || blinded || d > K.sightRange(room, p, b, d, now)) continue;
       const dot = (fx * (b.pos[0] - p.pos[0]) + fz * (b.pos[2] - p.pos[2])) / (d || 1);
       const shotAt = s.threatId === bid && now - (s.hurtAt || 0) < 2000;
       if (d > 5 && dot < sk.fov && !shotAt) continue;
@@ -79,10 +96,14 @@ function tickSims(room, dt, api) {
       target = [bid, b, d]; best = d;
     }
     p.spr = false;
-    if (target) {
+    if (s.dodging) {   // running from a grenade beats everything else
+      MOVE.tryMove(nav, p, s.dodging.dir[0] * SPEED.sprint * dt, s.dodging.dir[1] * SPEED.sprint * dt) || MOVE.tryMove(nav, p, -s.dodging.dir[1] * SPEED.sprint * dt, s.dodging.dir[0] * SPEED.sprint * dt);
+      p.spr = true;
+      p.ry = Math.atan2(-s.dodging.dir[0], -s.dodging.dir[1]);
+    } else if (target) {
       const [bid, b, d] = target;
       if (s.threatId !== bid || now - s.lastSeen > 1500) s.fireAt = now + sk.reaction * 1000 * between(0.8, 1.3);
-      s.threatId = bid; s.lastSeen = now;
+      s.threatId = bid; s.lastSeen = now; s.lastSeenPos = b.pos.slice();
       p.ry = Math.atan2(-(b.pos[0] - p.pos[0]), -(b.pos[2] - p.pos[2]));
       p.pitch = Math.atan2(b.pos[1] + 1.2 - (p.pos[1] + 1.6), d || 1);
       // weapon for the range
@@ -106,8 +127,10 @@ function tickSims(room, dt, api) {
       if (ml > 0.05) { mx /= ml; mz /= ml; if (!MOVE.tryMove(nav, p, mx * sp * dt, mz * sp * dt)) s.sign = -s.sign; }
       // shoot
       const wpn = WEAPONS[p.w] || WEAPONS[1];
-      if (now >= s.fireAt) {
+      if (!K.reloading(p, now) && K.kitOf(p).ammo[p.w] === 0) K.startReload(p, now);
+      if (now >= s.fireAt && K.spend(p)) {
         s.fireAt = now + wpn.rate * 1000;
+        p.firedAt = now;
         // harder to hit a bot that is strafing fast, sliding, or in the air
         const lateral = b.ai && b.ai.state === 'engage' ? 0.8 : 1;
         const moving = (b.sl || b.air) ? 0.6 : 1;
@@ -123,6 +146,16 @@ function tickSims(room, dt, api) {
         }
       }
     } else {
+      const kit = K.kitOf(p);
+      if (sk.topUp && !K.reloading(p, now) && kit.ammo[p.w] < K.WEAPONS[p.w].mag * 0.5) K.startReload(p, now);
+      if (s.threatId && s.lastSeenPos && now - s.lastSeen < 3000 && now - s.lastSeen > 400 && now - (s.nadeAt || 0) > 7000 && Math.random() < sk.nadePerSec * dt) {
+        const kind = Math.random() < sk.flashShare && kit.nades.flash > 0 ? 'flash' : 'frag';
+        const d = Math.hypot(s.lastSeenPos[0] - p.pos[0], s.lastSeenPos[2] - p.pos[2]);
+        if (kit.nades[kind] > 0 && d > 9 && d < 26) {
+          const t = K.planThrow(room.map, p.pos, s.lastSeenPos, kind, { cook: sk.cook && kind === 'frag' });
+          if (t) { kit.nades[kind]--; s.nadeAt = now; K.spawnNade(room, api, id, kind, [p.pos[0], p.pos[1] + 1.5, p.pos[2]], t.vel.map((v) => v * between(0.95, 1.05)), K.NADES[kind].fuse - t.cookMs); }
+        }
+      }
       // walk the habit loop
       if (!p.route || p.route.i >= p.route.pts.length) {
         s.routeI = (s.routeI + 1) % s.loop.length;
