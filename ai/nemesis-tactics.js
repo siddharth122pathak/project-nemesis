@@ -29,25 +29,41 @@ const d2 = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
 function gaussian() { const u = Math.random() || 1e-9, v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
 // ---------------------------------------------------------------- per-player tool learning
-// Each tool keeps a running average reward against each player. Thompson sampling: tools that
-// worked get used more, untried ones still get tried. With learning off every tool scores 1.
+// Each tool keeps a running average ADVANTAGE against each player: how much better the next few
+// seconds went than this bot's usual stretch of fighting against them (the baseline). Against an
+// expert the bot loses most fights, so raw rewards are all negative; without a baseline every tool
+// would look bad and it would stop using the ones that help. Thompson sampling picks from it:
+// tools that beat the baseline get used more, untried ones still get tried. Learning off = 1.
 function toolStats(m) {
   if (!m.tools) m.tools = Object.fromEntries(TOOLS.map((t) => [t, { n: 0, mean: 0 }]));
+  if (m.toolBase === undefined) { m.toolBase = 0; m.toolBaseN = 0; }
   return m.tools;
 }
+// Learning can only make the bot use a tool LESS on this player, once it has clearly failed
+// (5+ uses, clearly worse than usual on average). It never pushes the bot past what its skill profile uses:
+// an earlier version let good scores raise usage too, and that made it worse against experts.
 function toolValue(m, tool, learn) {
   if (!learn || !m) return 1;
   const s = toolStats(m)[tool];
-  return Math.max(0.15, 1 + s.mean + gaussian() * 0.6 / Math.sqrt(1 + s.n));
+  return s.n >= 5 && s.mean < -0.3 ? Math.max(0.35, 1 + s.mean) : 1;
+}
+// the baseline: every few seconds of fighting, tool or not, updates it
+function baselineSample(m, r) {
+  if (!m) return;
+  toolStats(m);
+  m.toolBaseN = Math.min(m.toolBaseN + 1, 30);
+  m.toolBase += (r - m.toolBase) / m.toolBaseN;
 }
 function rewardTool(m, tool, r, learn, note) {
   if (!learn || !m) return;
   const s = toolStats(m)[tool];
-  s.n += 1; s.mean += (Math.max(-1.5, Math.min(1.5, r)) - s.mean) / s.n;
-  if (note) m.note(Date.now(), `${note} \u2192 ${tool} scored ${r >= 0 ? 'up' : 'down'} (${s.mean >= 0 ? '+' : ''}${s.mean.toFixed(2)})`);
+  const adv = Math.max(-1.5, Math.min(1.5, r - m.toolBase));
+  s.n += 1; s.mean += (adv - s.mean) / s.n;
+  if (note) m.note(Date.now(), `${note} \u2192 ${tool} ${adv >= 0 ? 'better' : 'worse'} than usual (${s.mean >= 0 ? '+' : ''}${s.mean.toFixed(2)})`);
 }
 
 // A tool use is judged over the next few seconds: damage dealt minus taken, plus kills and deaths.
+const windowReward = (w) => (w.dealt - w.taken) / 100 + w.kill - w.death;
 function openWindow(s, tool, ms, tid) { (s.windows = s.windows || []).push({ tool, until: Date.now() + ms, tid, dealt: 0, taken: 0, kill: 0, death: 0 }); }
 function windowEvent(bot, kind, amount) {
   for (const w of (bot.ai && bot.ai.windows) || []) w[kind] += amount;
@@ -57,8 +73,8 @@ function closeWindows(room, bot, m, learn, force = false) {
   if (!s.windows) return;
   s.windows = s.windows.filter((w) => {
     if (!force && now < w.until && !w.kill && !w.death) return true;
-    const r = (w.dealt - w.taken) / 100 + w.kill * 1 - w.death * 1;
-    rewardTool(m, w.tool, r, learn, w.kill ? `${w.tool} led to a kill` : w.death ? `died after using ${w.tool}` : null);
+    if (w.tool === 'base') { baselineSample(m, windowReward(w)); return false; }
+    rewardTool(m, w.tool, windowReward(w), learn, w.kill ? `${w.tool} led to a kill` : w.death ? `died after using ${w.tool}` : null);
     return false;
   });
 }
@@ -302,7 +318,7 @@ function step(room, api, bid, bot, ctx, dt) {
         const n = K.spawnNade(room, api, bid, a.type, [bot.pos[0], bot.pos[1] + 1.5, bot.pos[2]], vel, K.NADES[a.type].fuse - t.cookMs);
         n.forTool = a.type;
         if (a.type === 'flash') { s.flashPush = { popAt: n.popAt, spot: a.spot }; openWindow(s, 'flash', K.NADES.flash.fuse + 4500, s.seen && s.seen.tid); }
-        else { n.target = s.seen ? s.seen.tid : null; }
+        else { n.target = s.seen ? s.seen.tid : null; openWindow(s, 'frag', K.NADES.frag.fuse - t.cookMs + 3000, n.target); }
       }
       if (now > a.until) out.done = true;
       break;
@@ -347,4 +363,4 @@ function wantsLight(room, bot, s, prof, now, playerNear) {
   return !playerNear;
 }
 
-module.exports = { think, begin, step, wantsAds, wantsLight, openWindow, windowEvent, closeWindows, rewardTool, toolStats, TOOLS };
+module.exports = { baselineSample, think, begin, step, wantsAds, wantsLight, openWindow, windowEvent, closeWindows, rewardTool, toolStats, TOOLS };

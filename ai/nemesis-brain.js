@@ -437,8 +437,10 @@ function patrolGoal(room, api, bot, tid) {
   const b = brainOf(room), nav = navFor(room.map), s = bot.ai;
   s.ambush = null;
   // intercept: head for where the player will probably be a few seconds from now
-  if (on(room, 'intercept') && s && s.seen && Date.now() - s.seen.at < 20000) {
-    const m = b.models.get(s.seen.tid);
+  // (only once its path predictions have proven right; an unproven guess walks it into the player)
+  const m0 = s && s.seen ? b.models.get(s.seen.tid) : null;
+  if (on(room, 'intercept') && s && s.seen && Date.now() - s.seen.at < 20000 && m0 && m0.predConfident()) {
+    const m = m0;
     const p = m ? m.predictPath(room.map, s.seen.pos, (Date.now() - s.seen.at) / 1000 + 4) : null;
     if (p && Math.hypot(p[0] - bot.pos[0], p[2] - bot.pos[2]) > 6) {
       const n = nav.nearest(p[0], p[1], p[2], 4);
@@ -599,6 +601,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
     predict: (sec) => (on(room, 'intercept') && mdl && s.seen ? mdl.predictPath(room.map, s.seen.pos, sec) : null),
     cover: () => (target ? coverSpot(room, api, bot, target.p.pos) : null), face: (x, z) => face(bot, x, z) };
   TAC.closeWindows(room, bot, mdl, ctx.learn);
+  if (useKit && s.eng && (!s.windows || !s.windows.length) && now - (s.baseAt || 0) > 4000) { s.baseAt = now; TAC.openWindow(s, 'base', 4000, s.eng.tid); }
   if (blinded && s.state !== 'act' && !s.blindReact) {   // blinded: back off to cover, like a person would
     s.blindReact = true;
     const c = s.seen ? coverSpot(room, api, bot, s.seen.pos) : null;
@@ -835,7 +838,7 @@ function onDetonate(room, r) {
       if (enemies.some((h) => { const q = room.players.get(h.id); return q && q.hp <= 0; })) mt.kit.fragKills++;
       const tid = enemies[0] ? enemies[0].id : owner.ai && owner.ai.seen ? owner.ai.seen.tid : null;
       const m = tid ? b.models.get(tid) : null;
-      TAC.rewardTool(m, 'frag', dmg / 100 - 0.2, on(room, 'tools'), dmg ? `grenade hit the player for ${dmg}` : 'grenade missed');
+      if (m && dmg) m.note(Date.now(), `grenade hit the player for ${dmg}`);
     } else if (enemies.some((h) => h.k > 0.3)) mt.kit.flashBlinded++;
   }
   if (owner && !owner.bot && r.kind === 'frag') {
