@@ -142,9 +142,79 @@ Tags: Intelligent, Intentional, Related
 
 ---
 
+## 2026-12-09 · v0.5: the bot knows its kit
+
+**Problem:** the player has a full kit: frag grenades, flashbangs, magazines and reloads, aiming
+down sights, wall jumps, slides, a flashlight on the night map. The bot had none of it as a choice.
+It never threw a grenade, never reloaded (endless ammo), never saw a grenade coming, and only
+slid or jumped on random timers. It was a state machine with movement tricks bolted on, not a
+player that understands its tools.
+
+**Options considered:**
+1. **More states in the state machine** (a "throw grenade" state, a "reload" state). Simple, but
+   every new tool needs hand-written transitions from every state, and it can't weigh two good
+   options against each other.
+2. **A behavior tree.** Better structure, but still a fixed priority order.
+3. **Utility-based planning.** Every 250 ms the bot lists the actions open to it right now, scores
+   each one (how useful it is in this situation, times whether it has worked on this player), and
+   takes the best if it beats carrying on. I chose this: tools are added as scored options instead
+   of new wiring, it can weigh "reload" against "frag" against "dodge", and every choice comes with
+   a reason the AI view can show ("why: player has been holding the same spot: grenade there").
+
+**Built:**
+- **The kit, with the player's numbers** (`ai/nemesis-kit.js`): magazine sizes and reload times,
+  2 frags and 2 flashbangs per life, the same fuse, throw speed, bounce, blast radius and damage as
+  the game client, flash blindness from distance, line of sight and facing, and darkness on the
+  night map. Bots get no tool the player doesn't have.
+- **Grenade throws planned by simulation:** the bot tries 15 throw angles, simulates each one with
+  the real bounce physics, and keeps the one that pops closest to its target. Expert-level bots
+  cook the grenade so it goes off on landing. In tests, more than 70% of planned throws land within
+  3.5 m of the aim point.
+- **The planner** (`ai/nemesis-tactics.js`): dodge grenades it notices (seen, heard landing, or seen
+  thrown, after its reaction time), turn away from flashbangs, reload from cover or swap to the
+  pistol in a close fight, rush a player who is reloading or blinded, frag or flash where it
+  predicts the player is, flash a room before pushing it, wall-jump out of a losing close fight,
+  and slide in with the shotgun. Aiming down sights and the flashlight are decided every tick.
+- **Skill profiles scale the kit:** against a beginner the bot almost never throws (0.8 frags per
+  match); against an expert it uses everything (21 frags, 8 flashes and 23 wall jumps per match).
+- **Scripted test players got the kit too** (they reload, throw at the bot, and dodge), so the bot
+  has something real to dodge and punish.
+
+**A mistake I caught with an ablation:** the first full run showed learning *hurting* against
+experts (0.56 K/D with learning vs. 0.65 without). Instead of guessing, I switched off one learned
+behavior at a time against experts. Two causes stood out: intercepting on an unproven path
+prediction walked the bot into the player, and tool scores raised a tool's use after a few lucky
+results. The fixes: intercept now needs a proven prediction (like ambushes already did), tools are
+scored against the bot's usual fighting rather than in absolute terms (against an expert almost
+every few seconds are negative), and learning may only cut a tool that clearly failed on this
+player, never push past the skill profile.
+
+**Checked (540 simulated matches, 6 versions × 6 maps × 3 skills × 5 seeds):**
+
+| Measurement | v0.4 (Milestone 4) | v0.5 |
+| --- | --- | --- |
+| K/D vs. experts | 0.53 | **0.86** (+0.33, 95% interval +0.21 to +0.45; better in 23 of 30 matched runs) |
+| K/D vs. average players | 0.79 | **1.36** (+0.57, interval +0.37 to +0.76) |
+| Hit rate | 21.0% | 23.9% (aims down sights for 47% of shots) |
+| Grenade damage taken per grenade it faced | 33 | 23 (dodged 66 of 69 it tried to escape) |
+| Deaths while reloading | n/a (no ammo) | 108 of 2,078 reloads (35% of reloads done with nobody in sight) |
+| Snap turns / shots while facing away | 0 / 1 | 0 / 0 |
+
+**Still open, reported as it is:** learning alone is still not a gain. With learning on but no
+difficulty change, K/D is −0.03 against learning off (interval −0.16 to +0.11), even against
+experts. The ablation fix removed the harm, but nothing learned yet beats a bot that plays the
+same well-equipped way every time. Learning which tools work per player made no measurable
+difference either (−0.03, interval −0.07 to +0.01). The gain in v0.5 comes from the kit and the
+planner, not from learning. That is the main problem for next month.
+
+Tags: Intelligent, Intentional, Related
+
+---
+
 ## Open problems going into next month
 
-1. The path prediction is right about a third of the time, so the bot ambushes about once per
-   match. Next: predict from the player's last few positions, not one.
+1. Learning alone is not a gain yet (see the v0.5 entry). The path prediction is right about a
+   third of the time, so learned behaviors fire rarely. Next: predict from the player's last few
+   positions, not one, and test each learned behavior on its own before turning it on.
 2. Memory gets a returning player's rating right sooner but doesn't win more fights yet.
 3. Every result so far is against scripted players. The IRB study will test real people.

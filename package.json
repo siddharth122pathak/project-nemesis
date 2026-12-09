@@ -1,6 +1,6 @@
 {
   "name": "project-nemesis",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Nemesis Engine: LAB ARENA shooter with bots that learn where you will be",
   "main": "server.js",
   "scripts": {
