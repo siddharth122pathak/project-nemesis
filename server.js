@@ -306,7 +306,7 @@ wss.on('connection', (ws) => {
           map: gameDefaults.map, mode: gameDefaults.mode, players: new Map() };
         rooms.set(code, newRoom);
         const demo = game === 'cod' && !!msg.demo;   // Nemesis demo: you watch, a bot hunts a scripted target
-        if (demo) { newRoom.map = MAP_IDS.includes(msg.map) ? msg.map : 'range'; newRoom.mode = 'dm'; if (Number(msg.ver) === 1) newRoom.nemesisVersion = 1; }
+        if (demo) { newRoom.map = MAP_IDS.includes(msg.map) ? msg.map : 'range'; newRoom.mode = 'dm'; if (Number(msg.ver) === 1) newRoom.nemesisVersion = 1; if (Number(msg.ver) === 4) newRoom.nemesisKit = false; }
         newRoom.players.set(id, {
           ws, name: String(msg.name || 'player').slice(0, 16),
           color: PLAYER_COLORS[0],
