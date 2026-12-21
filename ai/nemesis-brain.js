@@ -56,6 +56,8 @@ function modelOf(room, id) {
     let m = b.learn && b.memory && name ? MEMORY.get(name) : null;
     if (m) { m.resume(id, Date.now()); m.note(Date.now(), `remembered ${name} from an earlier match (${m.botKills + m.playerKills} fights so far)`); }
     else m = new L.OpponentModel(id, Date.now());
+    if (room.nemesisOff && room.nemesisOff.includes('sequence')) m.useSequence = false;
+    if (room.nemesisOff && room.nemesisOff.includes('match')) m.useMatch = false;
     if (b.learn && b.memory && name) MEMORY.set(name, m);
     b.models.set(id, m);
   }
@@ -206,7 +208,7 @@ function startEngagement(room, bot, target, prof) {
     const opts = L.PLANS.filter((p) => prof.approaches.includes(p.approach));
     plan = opts[Math.floor(Math.random() * opts.length)];
   }
-  s.eng = { tid: target.id, start: now, lastSeen: now, plan, ctx, origin: s.state === 'ambush' ? (s.ambush && s.ambush.backstab ? 'backstab' : 'ambush') : 'other', dealt: 0, taken: 0, pDealt: 0, pTaken: 0, lastPartial: now };
+  s.eng = { tid: target.id, start: now, lastSeen: now, plan, ctx, origin: s.state === 'ambush' ? (s.ambush && s.ambush.backstab ? 'backstab' : 'ambush') : s.campApproach && now - s.campApproach.at < 30000 ? 'campflank' : 'other', dealt: 0, taken: 0, pDealt: 0, pTaken: 0, lastPartial: now };
   if (m && (!m.fightStart || now - m.fightStart > 4000)) { m.fightStart = now; m.fightShot = false; }
   // holding an angle: if the bot was already looking where the player appeared and standing still,
   // it reacts faster, like a person holding an angle. Learning is what puts it in those spots.
@@ -287,7 +289,7 @@ function onDamage(room, attackerId, victimId, dmg, killed) {
     m.botKills++;
     m.recordFight('bot', adaptedLevel(room, victimId));
     if (ttk !== null) m.botTtk.push(ttk);
-    if (e && e.origin !== 'other') m.ambushWins++;
+    if (e && (e.origin === 'ambush' || e.origin === 'backstab')) m.ambushWins++;
     if (b.learn && e) {
       m.bandit.update(e.ctx, e.plan.id, L.fightReward('kill', ttk));
       m.note(now, `killed ${v.name} in ${ttk.toFixed(1)} s with plan ${e.plan.id} \u2192 plan scored up`);
@@ -307,7 +309,7 @@ function onDamage(room, attackerId, victimId, dmg, killed) {
       const m = modelOf(room, attackerId);
       const dist = Math.hypot(a.pos[0] - v.pos[0], a.pos[2] - v.pos[2]);
       m.playerKills++;
-      if (e && e.origin !== 'other') { m.ambushLosses++; if (b.learn && !m.ambushWorks()) m.note(now, 'ambushes are not working on this player; back to hunting'); }
+      if (e && (e.origin === 'ambush' || e.origin === 'backstab')) { m.ambushLosses++; if (b.learn && !m.ambushWorks()) m.note(now, 'ambushes are not working on this player; back to hunting'); }
       m.recordFight('player', adaptedLevel(room, attackerId));
       m.playerTtk.push(ttd);
       m.playerKillRanges.push(dist);
@@ -355,8 +357,36 @@ function dangerCost(room, tid) {
 }
 
 function go(room, bot, goal, tid) {
-  const nav = navFor(room.map);
-  return MOVE.routeTo(nav, bot, goal, dangerCost(room, tid));
+  const nav = navFor(room.map), dc = dangerCost(room, tid), cc = bot.ai && bot.ai.campCost;
+  if (bot.ai) bot.ai.campCost = null;
+  return MOVE.routeTo(nav, bot, goal, cc ? (n) => cc(n) + (dc ? dc(n) : 0) : dc);
+}
+
+// A player who keeps camping the same spot facing the same way: come up behind them. Picks a spot
+// 6-12 m behind the camp spot with a clear view of it, and routes there through cells outside the
+// direction they face, so the approach stays out of their sight. Returns the goal or null.
+function campFlank(room, api, bot, m) {
+  const c = m.campSpot(room.map);
+  if (!c || c.steady < 0.6 || Math.hypot(c.pos[0] - bot.pos[0], c.pos[2] - bot.pos[2]) < 6) return null;
+  const nav = navFor(room.map), fx = -Math.sin(c.face), fz = -Math.cos(c.face);   // the way the camper looks
+  for (let i = 0; i < 20; i++) {
+    const a = c.face + between(-0.7, 0.7), r = between(6, 12);   // behind = opposite of where they look
+    const n = nav.nearest(c.pos[0] + Math.sin(a) * r, c.pos[1], c.pos[2] + Math.cos(a) * r, 2);
+    if (n < 0) continue;
+    const p = nav.pos(n);
+    if (Math.abs(p[1] - c.pos[1]) > 3) continue;
+    if (fx * (p[0] - c.pos[0]) + fz * (p[2] - c.pos[2]) > 0) continue;   // still in front of them
+    if (api.segmentBlocked(room.map, p[0], p[1] + 1.6, p[2], c.pos[0], c.pos[1] + 1.4, c.pos[2])) continue;
+    bot.ai.campCost = (k) => {
+      const q = nav.pos(k), dx = q[0] - c.pos[0], dz = q[2] - c.pos[2], d = Math.hypot(dx, dz) || 1;
+      return d < 35 && (fx * dx + fz * dz) / d > 0.2 ? 4 : 0;   // cells in their view cone cost more
+    };
+    bot.ai.campApproach = { spot: c.pos, at: Date.now() };
+    metricsOf(room, bot.ai.bid).campFlanks = (metricsOf(room, bot.ai.bid).campFlanks || 0) + 1;
+    m.note(Date.now(), `player keeps camping one spot facing the same way: coming up from behind`);
+    return p;
+  }
+  return null;
 }
 
 // a spot near the bot that the threat cannot see
@@ -435,13 +465,14 @@ function flankSpot(room, bot, t, band) {
 
 function patrolGoal(room, api, bot, tid) {
   const b = brainOf(room), nav = navFor(room.map), s = bot.ai;
-  s.ambush = null;
+  s.ambush = null; s.campApproach = null;
+  if (on(room, 'camp')) for (const m of b.models.values()) { const g = campFlank(room, api, bot, m); if (g) return g; }
   // intercept: head for where the player will probably be a few seconds from now
   // (only once its path predictions have proven right; an unproven guess walks it into the player)
   const m0 = s && s.seen ? b.models.get(s.seen.tid) : null;
   if (on(room, 'intercept') && s && s.seen && Date.now() - s.seen.at < 20000 && m0 && m0.predConfident()) {
     const m = m0;
-    const p = m ? m.predictPath(room.map, s.seen.pos, (Date.now() - s.seen.at) / 1000 + 4) : null;
+    const p = m ? m.predictPath(room.map, s.seen.pos, (Date.now() - s.seen.at) / 1000 + 4, seenPrev(s)) : null;
     if (p && Math.hypot(p[0] - bot.pos[0], p[2] - bot.pos[2]) > 6) {
       const n = nav.nearest(p[0], p[1], p[2], 4);
       // once the prediction has proven itself, wait for the player there instead of walking into them
@@ -494,7 +525,7 @@ function likelyContact(room, api, bot, s) {
   if (s.look && now - s.look.at < 400) return s.look.p;
   const m0 = s.seen ? b.models.get(s.seen.tid) : null;
   if (m0 && now - s.seen.at < 20000) {
-    const p = m0.predictPath(room.map, s.seen.pos, (now - s.seen.at) / 1000);
+    const p = m0.predictPath(room.map, s.seen.pos, (now - s.seen.at) / 1000, seenPrev(s));
     if (p && Math.hypot(p[0] - bot.pos[0], p[2] - bot.pos[2]) > 3) { s.look = { p, at: now }; return p; }
   }
   let best = null, bestScore = 0;
@@ -535,6 +566,9 @@ function hear(room, bot, s, alive, now) {
   return best;
 }
 
+// the sighting about a second before the last one, if it is the same player and the same run of sightings
+function seenPrev(s) { return s.seenTrail && s.seen && s.seenTrail.tid === s.seen.tid ? s.seenTrail.prev : null; }
+
 function enter(s, state, ms) { s.state = state; s.until = Date.now() + ms; }
 
 function tickV2(room, dt, api, bid, bot, alive) {
@@ -562,6 +596,9 @@ function tickV2(room, dt, api, bid, bot, alive) {
   if (target) {
     if (!s.eng || s.eng.tid !== target.id || now - s.eng.lastSeen > 6000) { endEngagement(room, bot, 'lost'); startEngagement(room, bot, target, prof); }
     s.eng.lastSeen = now;
+    // where it saw the player about a second ago too, for sequence prediction
+    if (!s.seenTrail || s.seenTrail.tid !== target.id || now - s.seenTrail.at >= 1000)
+      s.seenTrail = { tid: target.id, prev: s.seenTrail && s.seenTrail.tid === target.id && now - s.seenTrail.at < 2500 ? s.seenTrail.cur : null, cur: target.p.pos.slice(), at: now };
     s.seen = { tid: target.id, pos: target.p.pos.slice(), at: now };
     if (!['engage', 'cover', 'act'].includes(s.state)) enter(s, 'engage', between(2500, 5000));
     // is the player holding one spot? (a frag forces them out)
@@ -598,7 +635,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
   // --- v0.5 tactical planner: what in its kit is worth using right now ---
   const mt0 = metricsOf(room, bid), mdl = tid ? b.models.get(tid) : null;
   const ctx = { b, s, m: mdl, prof, target, now, learn: on(room, 'tools'), plan, metrics: mt0,
-    predict: (sec) => (on(room, 'intercept') && mdl && s.seen ? mdl.predictPath(room.map, s.seen.pos, sec) : null),
+    predict: (sec) => (on(room, 'intercept') && mdl && s.seen ? mdl.predictPath(room.map, s.seen.pos, sec, seenPrev(s)) : null),
     cover: () => (target ? coverSpot(room, api, bot, target.p.pos) : null), face: (x, z) => face(bot, x, z) };
   TAC.closeWindows(room, bot, mdl, ctx.learn);
   if (useKit && s.eng && (!s.windows || !s.windows.length) && now - (s.baseAt || 0) > 4000) { s.baseAt = now; TAC.openWindow(s, 'base', 4000, s.eng.tid); }
@@ -727,7 +764,7 @@ function tickV2(room, dt, api, bid, bot, alive) {
         const g = patrolGoal(room, api, bot, null);
         s.until = now + 20000;
         if (g) go(room, bot, g, null);
-        s.sprintLeg = prof === L.PROFILES.beginner ? Math.random() < 0.3 : Math.random() < 0.8;
+        s.sprintLeg = s.campApproach ? false : prof === L.PROFILES.beginner ? Math.random() < 0.3 : Math.random() < 0.8;
       }
       speed = s.sprintLeg ? SPEED.sprint : SPEED.walk;
       s.sprint = s.sprintLeg;
@@ -744,6 +781,9 @@ function tickV2(room, dt, api, bid, bot, alive) {
       // check the spots this player killed it from (pre-aim), otherwise look where it walks
       let looked = false;
       if (heard) { face(bot, heard.pos[0], heard.pos[2]); looked = true; }
+      if (!looked && s.campApproach && Math.hypot(s.campApproach.spot[0] - bot.pos[0], s.campApproach.spot[2] - bot.pos[2]) < 22) {
+        face(bot, s.campApproach.spot[0], s.campApproach.spot[2]); looked = true;
+      }
       if (!looked && on(room, 'threats') && prof.preaim) {
         for (const [id, m] of b.models) {
           for (const th of m.threatsFor(room.map)) {
@@ -897,7 +937,7 @@ function povExtras(room, botId, targetId) {
     botGoal: bot.route && bot.route.goal ? [bot.route.goal[0], bot.route.goal[2]] : null,
     route: bot.route ? bot.route.pts.slice(bot.route.i, bot.route.i + 40).map((p) => [+p[0].toFixed(1), +p[1].toFixed(1), +p[2].toFixed(1)]) : [],
     plan: s.eng ? s.eng.plan.id : null,
-    why: s.why && Date.now() - (s.whyAt || 0) < 4000 ? s.why : null, options: s.options || [], act: s.act ? s.act.type : null,
+    why: s.campApproach && Date.now() - s.campApproach.at < 20000 && !s.act ? 'player keeps camping one spot facing the same way: coming up from behind' : s.why && Date.now() - (s.whyAt || 0) < 4000 ? s.why : null, options: s.options || [], act: s.act ? s.act.type : null,
     kit: bot.kit ? { ammo: bot.kit.ammo[bot.w], mag: K.WEAPONS[bot.w].mag, frag: bot.kit.nades.frag, flash: bot.kit.nades.flash, rel: !!bot.rel, ads: !!bot.ads, fl: !!bot.fl } : null,
     lifeSecs: s.lifeStart ? Math.round((Date.now() - s.lifeStart) / 1000) : 0,
   };

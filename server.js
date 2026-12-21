@@ -319,7 +319,8 @@ wss.on('connection', (ws) => {
           newRoom.demo = true;
           addBot(newRoom);
           SIM.addSimPlayer(newRoom, { pickSpawn, color: PLAYER_COLORS[2], style: msg.style === 'random' ? 'random' : 'rhythm',
-            skill: ['beginner', 'average', 'expert'].includes(msg.skill) ? msg.skill : 'average', seed: 1 + Math.floor(Math.random() * 1000) });
+            skill: ['beginner', 'average', 'expert'].includes(msg.skill) ? msg.skill : 'average',
+            habit: ['roamer', 'rusher', 'camper'].includes(msg.habit) ? msg.habit : 'roamer', seed: 1 + Math.floor(Math.random() * 1000) });
           startMatch(newRoom);
           console.log(`[room ${code}] Nemesis demo started on ${newRoom.map}`);
           break;

@@ -27,11 +27,15 @@ const between = (a, b) => a + Math.random() * (b - a);
 
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-function addSimPlayer(room, { pickSpawn, color, skill = 'average', style = 'rhythm', name = 'TARGET', seed = 1, weapon = 1 }) {
+// habit: how predictable the player is between fights, like real players:
+//   roamer  a loop of 4-5 spots around the map (hard to predict)
+//   rusher  always the same two far-apart spots, sprinting back and forth
+//   camper  goes to one of its two favorite spots and holds it, facing the same way
+function addSimPlayer(room, { pickSpawn, color, skill = 'average', style = 'rhythm', name = 'TARGET', seed = 1, weapon = 1, habit = 'roamer' }) {
   const id = 'd' + Math.floor(Math.random() * 1e6);
   room.players.set(id, {
     ws: fakeWs, dummy: true, name, color, pos: pickSpawn(room, false), ry: 0, pitch: 0, hp: 100, kills: 0, deaths: 0, dead: false,
-    inGame: room.started, w: weapon, sim: { skill, style, seed, home: weapon, route: null, routeI: 0, rand: rng(seed), sign: 1, flipAt: 0,
+    inGame: room.started, w: weapon, sim: { skill, style, habit, seed, home: weapon, route: null, routeI: 0, rand: rng(seed), sign: 1, flipAt: 0,
       seenAt: 0, fireAt: 0, slideUntil: 0, slideCd: 0, life: -1, threatId: null, lastSeen: 0 },
   });
   return id;
@@ -48,6 +52,14 @@ function makeRoute(nav, s, map) {
     if (pts.every((q) => Math.hypot(q[0] - p[0], q[2] - p[2]) > 12)) pts.push(p);
   }
   s.loop = pts;
+  if (s.habit === 'rusher' || s.habit === 'camper') {
+    // the two spots of the loop that are farthest apart
+    let a = pts[0], b = pts[1] || pts[0], best = 0;
+    for (const p of pts) for (const q of pts) { const d = Math.hypot(p[0] - q[0], p[2] - q[2]); if (d > best) { best = d; a = p; b = q; } }
+    s.loop = [a, b];
+    // a camper faces back along the way it came in, toward the other spot
+    s.faceAt = [Math.atan2(-(b[0] - a[0]), -(b[2] - a[2])), Math.atan2(-(a[0] - b[0]), -(a[2] - b[2]))];
+  }
   s.map = map;
 }
 
@@ -66,6 +78,7 @@ function tickSims(room, dt, api) {
       p.route = null;
       p.w = s.home;
       s.routeI = Math.floor(s.rand() * s.loop.length);
+      s.atSpot = false;
       s.lightOn = K.DARK_MAPS.has(room.map) && Math.random() < sk.light;
     }
     K.tickAmmo(p, now);
@@ -156,12 +169,17 @@ function tickSims(room, dt, api) {
           if (t) { kit.nades[kind]--; s.nadeAt = now; K.spawnNade(room, api, id, kind, [p.pos[0], p.pos[1] + 1.5, p.pos[2]], t.vel.map((v) => v * between(0.95, 1.05)), K.NADES[kind].fuse - t.cookMs); }
         }
       }
-      // walk the habit loop
-      if (!p.route || p.route.i >= p.route.pts.length) {
+      // walk the habit loop (a camper stays at its spot once there)
+      const camping = s.habit === 'camper' && s.atSpot;
+      if (camping) { p.ry = s.faceAt[s.routeI]; p.route = null; }
+      else if (!p.route || p.route.i >= p.route.pts.length) {
+        if (s.habit === 'camper' && p.route) { s.atSpot = true; p.route = null; }
+        else {
         s.routeI = (s.routeI + 1) % s.loop.length;
         MOVE.routeTo(nav, p, s.loop[s.routeI]);
-        s.sprintLeg = Math.random() < sk.sprint;
+        s.sprintLeg = s.habit === 'rusher' ? true : Math.random() < sk.sprint;
         if (sk.switchWeapons) p.w = s.home;
+        }
       }
       const sp = s.sprintLeg ? SPEED.sprint : SPEED.walk;
       if (p.route) {

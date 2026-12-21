@@ -290,3 +290,33 @@ test('planner: a bot notices a grenade at its feet and runs out of the blast', (
     assert.ok(dodged === 100, `the v0.5 bot runs out of the blast: hp ${dodged}`);
   } finally { Date.now = realNow; Math.random = realRandom; }
 });
+
+// ---------------------------------------------------------------- v0.6: camping habits and trajectory matching
+test('learning: a player who keeps camping one spot facing one way is recognized as a habit', () => {
+  const m = new L.OpponentModel('p', 0);
+  const spot = [10, 0, 10];
+  let t = 0;
+  for (let visit = 0; visit < 4; visit++) {
+    for (let i = 0; i < 20; i++) { m._acc.t = 1; m.learnTick('killhouse', [30, 0, -10 + i], (t += 1) * 1000); m.observe({ pos: [30, 0, -10 + i], ry: 0 }, null, 1); }
+    for (let i = 0; i < 160; i++) { if (i % 20 === 0) { m._acc.t = 1; m.learnTick('killhouse', spot, (t += 1) * 1000); } m.observe({ pos: spot, ry: 1.2 }, null, 0.05); }
+  }
+  const c = m.campSpot('killhouse');
+  assert.ok(c, 'camp spot found');
+  assert.ok(Math.hypot(c.pos[0] - spot[0], c.pos[2] - spot[2]) < 4, `at ${c.pos}`);
+  assert.ok(Math.abs(c.face - 1.2) < 0.1 && c.steady > 0.9, `faces ${c.face.toFixed(2)}, steady ${c.steady.toFixed(2)}`);
+  const once = new L.OpponentModel('q', 0);
+  for (let i = 0; i < 600; i++) { if (i % 20 === 0) { once._acc.t = 1; once.learnTick('killhouse', spot, i * 50); } once.observe({ pos: spot, ry: 1.2 }, null, 0.05); }
+  assert.strictEqual(once.campSpot('killhouse'), null, 'one long stop is not a habit');
+});
+
+test('learning: trajectory matching finds where the player went last time they moved like this', () => {
+  const m = new L.OpponentModel('p', 0);
+  const loop = [];
+  for (let x = -30; x <= 30; x += 6) loop.push([x, 0, 0]);
+  for (let z = 6; z <= 30; z += 6) loop.push([30, 0, z]);
+  for (let lap = 0; lap < 6; lap++) for (const p of loop) m.remember('range', p);
+  m.remember('range', [-60, 0, -60]);   // respawn
+  const q = [[0, 0, 0], [6, 0, 0], [12, 0, 0]];
+  const f = m.matchFuture('range', q, 4);
+  assert.ok(f && Math.abs(f[0] - 30) < 7 && Math.abs(f[2]) < 7, `predicted ${f}`);
+});

@@ -122,6 +122,7 @@ class OpponentModel {
     // how good the path prediction is: every second it predicts where the player would be now from 4 s ago
     this.predTests = 0; this.predHit = null; this.predErr = null; this._trail = [];
     this.ambushWins = 0; this.ambushLosses = 0;
+    this.still = new Map();   // per map: where this player stands still, and which way they face there
   }
 
   // trust the path prediction enough to wait for the player at the predicted spot
@@ -161,32 +162,107 @@ class OpponentModel {
     for (const h of HORIZONS) {
       const old = tr[tr.length - 1 - h];
       if (!old) continue;
-      const t = this.transFor(map, h), k = key(old[0], old[1], old[2]);
-      const row = t.get(k) || new Map();
-      for (const [d, w] of row) row.set(d, w * 0.92);   // newer routes count more
-      const dk = key(now[0], now[1], now[2]);
-      row.set(dk, (row.get(dk) || 0) + 1);
-      t.set(k, row);
+      const t = this.transFor(map, h), k = key(old[0], old[1], old[2]), dk = key(now[0], now[1], now[2]);
+      const keys = [k];
+      // second order: the spot they came from as well, so the same corner taken in different
+      // directions gives different predictions
+      const older = tr[tr.length - 2 - h];
+      if (older) { const k0 = key(older[0], older[1], older[2]); if (k0 !== k) keys.push(k0 + '>' + k); }
+      for (const kk of keys) {
+        const row = t.get(kk) || new Map();
+        for (const [d, w] of row) row.set(d, w * 0.92);   // newer routes count more
+        row.set(dk, (row.get(dk) || 0) + 1);
+        t.set(kk, row);
+      }
     }
   }
   // most likely spot `h` seconds after `from`, or null when this spot has not been seen often enough
-  routeStep(map, from, h) {
-    const row = this.transFor(map, h).get(key(from[0], from[1], from[2]));
-    if (!row) return null;
-    let best = null, bw = 0, tot = 0;
-    for (const [d, w] of row) { tot += w; if (w > bw) { bw = w; best = d; } }
-    return tot >= 1.5 ? cellCenter(best) : null;
+  // `prev` (where they were about a second earlier) is used when this pair of spots has been seen
+  // often enough; otherwise it falls back to the single spot.
+  routeStep(map, from, h, prev) {
+    const t = this.transFor(map, h), k = key(from[0], from[1], from[2]);
+    const pick = (row, need) => {
+      if (!row) return null;
+      let best = null, bw = 0, tot = 0;
+      for (const [d, w] of row) { tot += w; if (w > bw) { bw = w; best = d; } }
+      return tot >= need ? cellCenter(best) : null;
+    };
+    if (prev && this.useSequence !== false) {
+      const k0 = key(prev[0], prev[1], prev[2]);
+      const q = k0 !== k ? pick(t.get(k0 + '>' + k), 1.2) : null;
+      if (q) return q;
+    }
+    return pick(t.get(k), 1.5);
+  }
+
+  // ---- trajectory matching: "the last time this player moved like this, where were they h seconds later?"
+  // Every second the player's position is stored (per map, last 15 minutes, with a life number so a
+  // match never runs across a respawn). To predict, the bot compares the last few positions it knows
+  // with every stretch of history, takes the 5 closest stretches, and answers with the future spot
+  // most of them agree on. Like a person thinking "he always comes through here after the stairs".
+  histFor(map) { this.hist = this.hist || new Map(); if (!this.hist.has(map)) this.hist.set(map, { pos: [], life: [] }); return this.hist.get(map); }
+  remember(map, pos) {
+    const H = this.histFor(map), n = H.pos.length;
+    const jumped = n && Math.hypot(pos[0] - H.pos[n - 1][0], pos[2] - H.pos[n - 1][2]) > 15;
+    H.life.push((n ? H.life[n - 1] : 0) + (jumped ? 1 : 0));
+    H.pos.push(pos.slice());
+    if (H.pos.length > 900) { H.pos.shift(); H.life.shift(); }
+  }
+  matchFuture(map, query, h) {
+    const H = this.histFor(map), n = H.pos.length, k = query.length;
+    if (k < 2 || n < 40) return null;
+    const best = [];
+    for (let i = k - 1; i <= n - 1 - h - 3; i++) {
+      if (H.life[i - k + 1] !== H.life[i]) continue;   // the matched stretch crosses a respawn
+      let c = 0;
+      for (let j = 0; j < k; j++) {
+        const a = H.pos[i - k + 1 + j], q = query[j];
+        c += (j + 1) * Math.hypot(a[0] - q[0], a[2] - q[2]);   // recent points count more
+      }
+      c /= (k * (k + 1)) / 2;
+      if (c > 5) continue;
+      best.push([c, i]);
+      if (best.length > 40) { best.sort((x, y) => x[0] - y[0]); best.length = 20; }
+    }
+    if (best.length < 2) return null;
+    best.sort((x, y) => x[0] - y[0]);
+    // follow each matched path for the distance the player is covering NOW (their speed changes:
+    // walking vs sprinting), not for a fixed time, then stop at the end of that life
+    const q1 = query[k - 1], q0 = query[k - 2];
+    const speed = Math.min(16, Math.hypot(q1[0] - q0[0], q1[2] - q0[2]));
+    const along = (i) => {
+      if (speed < 1.5) return H.pos[i];   // standing still / strafing on the spot: stays about here
+      let left = speed * h, p = H.pos[i];
+      for (let j = i + 1; j < n && H.life[j] === H.life[i]; j++) {
+        const nxt = H.pos[j], d = Math.hypot(nxt[0] - p[0], nxt[2] - p[2]);
+        if (d >= left) { const f = left / (d || 1); return [p[0] + (nxt[0] - p[0]) * f, nxt[1], p[2] + (nxt[2] - p[2]) * f]; }
+        left -= d; p = nxt;
+      }
+      return p;
+    };
+    const fut = best.slice(0, 5).map(([, i]) => along(i));
+    // the future most of the matches agree on (not the average, which can land inside a wall between two routes)
+    let pick = null, votes = 0;
+    for (const f of fut) { const v = fut.filter((g) => Math.hypot(g[0] - f[0], g[2] - f[2]) < 6).length; if (v > votes) { votes = v; pick = f; } }
+    return votes >= 2 ? pick.slice() : null;
   }
 
   // Where this player probably is `seconds` after being seen at `from`: first their usual routes
   // (where they ended up after being here before), then the direction they usually move through
   // each spot at their usual speed. Returns null if nothing has been learned yet.
-  predictPath(map, from, seconds) {
+  predictPath(map, from, seconds, prev = null, query = null) {
+    if (this.useMatch !== false) {
+      const q = query || (prev ? [prev, from] : null);
+      const h = Math.round(seconds);
+      const m = q && h >= 1 && h <= 12 ? this.matchFuture(map, q, h) : null;
+      if (m) return m;
+    }
     let p = from.slice(), left = seconds, steps = 0;
     while (left >= 1.5) {
       const h = HORIZONS.filter((x) => x <= left + 0.5).pop() || HORIZONS[0];
-      const q = this.routeStep(map, p, h);
+      const q = this.routeStep(map, p, h, prev);
       if (!q) break;
+      prev = steps ? null : p;   // only the first step has a real "came from"
       p = [q[0], p[1], q[2]]; left -= h; steps += 2;
     }
     const speed = Math.min(12, Math.max(3, this.speed || 7));
@@ -204,10 +280,30 @@ class OpponentModel {
   addThreat(map, pos) { const t = this.threatsFor(map); t.unshift(pos.slice()); if (t.length > 6) t.pop(); }
   dangerFor(map) { if (!this.danger.has(map)) this.danger.set(map, new DecayMap(DANGER_HALF_LIFE_S)); return this.danger.get(map); }
 
+  // ---- camping: where this player stands still for a long time, and which way they face there
+  stillFor(map) { if (!this.still.has(map)) this.still.set(map, { w: new DecayMap(240), face: new Map(), visits: new Map() }); return this.still.get(map); }
+  campSpot(map) {
+    const S = this.stillFor(map), top = S.w.top(1)[0];
+    // a habit, not a one-off: at least 20 s standing there, over at least 3 separate visits
+    if (!top || top[3] < 20 || (S.visits.get(key(top[0], top[1], top[2])) || 0) < 3) return null;
+    const f = S.face.get(key(top[0], top[1], top[2])) || [0, 0];
+    const strength = Math.hypot(f[0], f[1]) / Math.max(1e-6, Math.abs(f[2] || 1));
+    return { pos: [top[0], top[1], top[2]], face: Math.atan2(f[0], f[1]), steady: strength, seconds: top[3] };
+  }
+
   // every tick: the player's coordinates and movement flags; botPos = nearest bot (for strafe direction)
   observe(p, botPos, dt) {
     const a = this._acc;
     const pos = p.pos;
+    if (this._last && Math.hypot(pos[0] - this._last[0], pos[2] - this._last[2]) < 0.05 * dt * 20 ) {
+      // standing still: a camping habit (facing stored as a unit vector sum)
+      const S = this.stillFor(this._map || 'x');
+      S.w.add(pos[0], pos[1], pos[2], dt, this._clock || 0);
+      const k = key(pos[0], pos[1], pos[2]), f = S.face.get(k) || [0, 0, 0];
+      this._stillT = (this._stillT || 0) + dt;
+      if (this._stillT >= 3 && !this._visitCounted) { S.visits.set(k, (S.visits.get(k) || 0) + 1); this._visitCounted = true; }
+      S.face.set(k, [f[0] + Math.sin(p.ry || 0) * dt, f[1] + Math.cos(p.ry || 0) * dt, f[2] + dt]);
+    }
     if (this._last) {
       const d = Math.hypot(pos[0] - this._last[0], pos[2] - this._last[2]);
       if (d < 3) a.dist += d;   // larger jumps are respawns
@@ -221,6 +317,7 @@ class OpponentModel {
         if (sign) this._latSign = sign;
       }
     }
+    if (this._last && Math.hypot(pos[0] - this._last[0], pos[2] - this._last[2]) >= 0.05 * dt * 20) { this._stillT = 0; this._visitCounted = false; }
     if (p.spr) a.sprint += dt;
     if (p.sl && !this._lastFlags.sl) a.slides++;
     if (p.air && !this._lastFlags.air && this._last && pos[1] > this._last[1] + 0.02) a.jumps++;   // a real jump goes up
@@ -233,6 +330,7 @@ class OpponentModel {
 
   // every second: fold the last second into the habit averages and the travel heat map
   learnTick(map, pos, now) {
+    this._map = map; this._clock = now;
     const a = this._acc;
     if (a.t <= 0) return;
     const k = 0.15;
@@ -263,10 +361,11 @@ class OpponentModel {
     const tr = this._trail;
     if (tr.length && Math.hypot(pos[0] - tr[tr.length - 1][0], pos[2] - tr[tr.length - 1][2]) > 15) tr.length = 0;   // respawned
     tr.push(pos.slice());
-    if (tr.length > 9) tr.shift();
+    if (tr.length > 11) tr.shift();
     // test before learning this second, so the guess never sees the answer
     if (tr.length >= 5) {
-      const from = tr[tr.length - 5], p = this.predictPath(map, from, 4);
+      const from = tr[tr.length - 5], q = tr.slice(Math.max(0, tr.length - 8), tr.length - 4);
+      const p = this.predictPath(map, from, 4, tr[tr.length - 6] || null, q);
       if (p) {
         const err = Math.hypot(p[0] - pos[0], p[2] - pos[2]);
         this.predTests++;
@@ -279,6 +378,7 @@ class OpponentModel {
       }
     }
     this.learnRoutes(map);
+    this.remember(map, pos);   // after the test, so the guess never sees the answer
   }
 
   context(playerWeapon) { return SHORT_WEAPONS.has(playerWeapon) ? 'short' : 'long'; }

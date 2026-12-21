@@ -69,7 +69,7 @@ function runOne(map, skill, cfg, seed, minutes, opts = {}) {
   const fakeWs = { readyState: 3, send() {} };
   room.players.set('b1', { ws: fakeWs, bot: true, name: 'BOT ATLAS', color: 0xff4444, pos: W.pickSpawn(room, cfg.version === 1),
     ry: 0, pitch: 0, hp: 100, kills: 0, deaths: 0, dead: false, inGame: true, w: 1, aiWaypoint: null, aiNextShot: 0, aiStuck: 0 });
-  const pid = SIMP.addSimPlayer(room, { pickSpawn: W.pickSpawn, color: 0x44ff88, skill, style: 'rhythm', seed, name: opts.name || 'PLAYER' });
+  const pid = SIMP.addSimPlayer(room, { pickSpawn: W.pickSpawn, color: 0x44ff88, skill, style: 'rhythm', seed, name: opts.name || 'PLAYER', habit: opts.habit || process.env.HABIT || 'roamer' });
   room.players.get(pid).inGame = true;
 
   const ticks = Math.round((minutes * 60) / DT);
@@ -109,14 +109,14 @@ function runOne(map, skill, cfg, seed, minutes, opts = {}) {
   const med = (xs) => { if (!xs.length) return null; const s = [...xs].sort((a, c) => a - c); return +s[s.length >> 1].toFixed(2); };
   const model = b.models.get(pid);
   return {
-    map, skill, config: cfg.id, seed, minutes,
+    map, skill, config: cfg.id, seed, minutes, habit: opts.habit || process.env.HABIT || 'roamer',
     botKills: bot.kills, botDeaths: bot.deaths, kd: +(bot.kills / Math.max(1, bot.deaths)).toFixed(2),
     medianTtk: med(mt.ttk), medianTtd: med(mt.ttd),
     stuckPct: +(100 * mt.stuck / Math.max(1, mt.moveSecs)).toFixed(2), stuckBy: mt.stuckBy || {},
     shots: mt.shots, hits: mt.hits, hitRate: +(100 * mt.hits / Math.max(1, mt.shots)).toFixed(1),
     firedFacingAway: mt.firedAway, facingErrAtFire: mt.facingErr, cancelledTurnedAway: mt.cancelled,
     fastOpeners: mt.fastOpeners, checkOpeners: mt.checkOpeners || 0, engagements: mt.engagements,
-    ambushes: mt.ambushes || 0, ambushContacts: mt.ambushContacts || 0, backstabs: mt.backstabs || 0, fights: mt.fights || {}, kit: mt.kit || null, toolTable: model && model.tools ? model.tools : null, toolBase: model ? model.toolBase : null,
+    ambushes: mt.ambushes || 0, ambushContacts: mt.ambushContacts || 0, backstabs: mt.backstabs || 0, campFlanks: mt.campFlanks || 0, fights: mt.fights || {}, kit: mt.kit || null, toolTable: model && model.tools ? model.tools : null, toolBase: model ? model.toolBase : null,
     playerKit: player.kit ? { reloads: player.kit.reloads } : null, snapTurns: mt.snapTurns || 0,
     predTests: model ? model.predTests : 0, predHit: model && model.predTests ? +model.predHit.toFixed(3) : null,
     coveragePct: +(100 * mt.cells.size / Math.max(1, walk2m)).toFixed(1),

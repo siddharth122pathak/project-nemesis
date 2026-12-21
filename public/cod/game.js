@@ -3305,7 +3305,7 @@ function aiPovHud(d, bot) {
   const kt = d.kit || {};
   const chips = [f.spr && 'SPRINT', f.sl && 'SLIDE', f.air && 'JUMP', kt.ads && 'ADS', kt.rel && 'RELOADING', kt.fl && 'LIGHT'].filter(Boolean).map((x) => `<b style="color:#000;background:#5df;padding:0 4px;border-radius:3px">${x}</b>`).join(' ');
   const LV = { beginner: '#7f7', average: '#fc4', expert: '#f66' };
-  const head = `<div style="font-size:14px;letter-spacing:2px;color:#ff6655">AI VIEW &middot; ${name} <span style="font-size:10px;color:#9ab;letter-spacing:1px">v0.${d.version === 1 ? 1 : d.kit ? 5 : 4}${d.learn === false ? ' (learning off)' : ''} &middot; ${(d.map || '').toUpperCase()} &middot; camera ${AIPOV_MODE_TEXT[AIPOV.camMode]}</span></div>`;
+  const head = `<div style="font-size:14px;letter-spacing:2px;color:#ff6655">AI VIEW &middot; ${name} <span style="font-size:10px;color:#9ab;letter-spacing:1px">v0.${d.version === 1 ? 1 : d.kit ? 6 : 4}${d.learn === false ? ' (learning off)' : ''} &middot; ${(d.map || '').toUpperCase()} &middot; camera ${AIPOV_MODE_TEXT[AIPOV.camMode]}</span></div>`;
   const stateLine = `<div style="margin-top:4px">bot is <b style="color:${st0[1]}">${st0[0]}</b> <span style="color:#9ab">&middot; ${st0[2]}</span></div>`
     + `<div>weapon <b>${WN[f.w] || '--'}</b>${d.kit ? ` ${kt.ammo}/${kt.mag} &middot; frag ${kt.frag} &middot; flash ${kt.flash}` : ''} ${chips}${d.plan ? ` &middot; plan <b>${d.plan.toUpperCase()}</b>` : ''}${d.score ? ` &middot; life ${d.score.lives} (${d.lifeSecs || 0}s) &middot; K ${d.score.kills} / D ${d.score.deaths}` : ''}</div>`
     + (d.why ? `<div style="color:#ffd84a">why: ${d.why}</div>` : '')
@@ -3357,7 +3357,7 @@ function connect(action, name, code) {
   const wsProto = location.protocol === 'https:' ? 'wss' : 'ws';
   ws = new WebSocket(`${wsProto}://${location.host}`);
   ws.onopen = () => send(action === 'create'
-    ? { t: 'create', name, ...(AIPOV.demo ? { demo: true, map: AIPOV_Q.get('map') || 'shipment', style: AIPOV_Q.get('style') || 'rhythm', skill: AIPOV_Q.get('skill') || 'average', ver: Number(AIPOV_Q.get('ver')) || 2 } : {}) }
+    ? { t: 'create', name, ...(AIPOV.demo ? { demo: true, map: AIPOV_Q.get('map') || 'shipment', style: AIPOV_Q.get('style') || 'rhythm', skill: AIPOV_Q.get('skill') || 'average', ver: Number(AIPOV_Q.get('ver')) || 2, habit: AIPOV_Q.get('habit') || 'roamer' } : {}) }
     : { t: 'join', name, code, spectate: AIPOV.on });
   ws.onclose = (ev) => {
     if (ev.target.intentional) return;
