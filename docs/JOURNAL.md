@@ -211,6 +211,42 @@ Tags: Intelligent, Intentional, Related
 
 ---
 
+## 2026-12-20 · Milestone 6: can learning pay off on its own?
+
+**Problem:** in Milestone 5, learning the player on its own made no measurable difference. Before
+adding more features, I wanted to know why.
+
+**What I tried, in order, and what each showed:**
+1. **Better path prediction.** First a route table that also uses where the player came from (accuracy
+   32.8% → 33.6%), then trajectory matching: compare the recent path with the player's whole history
+   and take the future most similar stretches agree on, followed at the player's current speed. Still
+   33%. So I measured the ceiling: a roaming scripted player moves 8 to 32 m in 4 seconds, changes
+   speed, and gets pulled into fights, so even simple baselines are right only 0–10% of the time while
+   it travels. **Conclusion: the predictor was not the bottleneck; the player was.**
+2. **An ablation of every learned behavior** (one off at a time). "Learned aim off" looked like a clear
+   gain (+0.09). I checked it directly instead of trusting it: the aim choice stays on straight-line lead
+   93% of the time in fights, because lead predicts best there, and its real hit rate is no worse
+   (22.7% vs. 21.9%). It was noise.
+3. **Players with stronger habits.** I gave the scripted players three habits (roamer, rusher, camper),
+   and taught the bot to recognize camping (a spot held 20 s over 3+ visits, facing one way) and come
+   up from behind through cells outside the camper's view. Against campers, prediction accuracy is 72%.
+
+**A measurement lesson:** the camp-flank comparison gave +0.32 K/D in one run and +0.03 in a repeat
+with nearly identical code, both with "tight" 3-seed intervals. A match is chaotic, so any code change
+reshuffles every fight, and the bootstrap interval only covers the seeds. I moved to 8 seeds and
+1,872 matches, and set a rule: no claim without 8+ seeds and a repeat run.
+
+**Result:** learning alone is now slightly positive against all three habits (+0.03 to +0.08) where it
+was −0.03, but it is clear only against expert rushers (+0.08, interval +0.01 to +0.15). Coming up
+behind campers happens (683 fights) but wins about as often as other fights (70% vs. 68%), because
+scripted players see 140–215° around them. The honest conclusion for the thesis: learning pays off
+when the player has a strong, repeated habit, and the simulation cannot settle it further. Real people
+are the test, which is what the user study is for.
+
+Tags: Intelligent, Intentional, Related
+
+---
+
 ## Open problems going into next month
 
 1. Learning alone is not a gain yet (see the v0.5 entry). The path prediction is right about a
