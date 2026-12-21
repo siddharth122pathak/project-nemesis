@@ -142,21 +142,31 @@ function groundHeightAtServer(map, x, z) {
   return h;
 }
 
-// segment vs AABB (slab method) — true if the segment a->b is blocked
+// segment vs AABB (slab method) — true if the segment a->b is blocked.
+// Performance (Milestone 7 profiling): this is the most-called function on the server (line of sight
+// for every bot, every tick). It used to build three small arrays per box per call; now it rejects
+// boxes outside the segment's bounding box first and does the slab test with plain numbers.
+function slab(o, d, mn, mx, t) {   // narrows t = [t0, t1] to where o + d*s is inside [mn, mx]; false if empty
+  if (d > -1e-9 && d < 1e-9) return o >= mn && o <= mx;
+  let a = (mn - o) / d, b = (mx - o) / d;
+  if (a > b) { const c = a; a = b; b = c; }
+  if (a > t[0]) t[0] = a;
+  if (b < t[1]) t[1] = b;
+  return t[0] <= t[1];
+}
+const _t = [0, 1];
 function segmentBlocked(map, ax, ay, az, bx, by, bz) {
   const boxes = MAP_AABBS[map];
   if (!boxes) return false;
   const dx = bx - ax, dy = by - ay, dz = bz - az;
-  for (const [x0, y0, z0, x1, y1, z1] of boxes) {
-    let t0 = 0, t1 = 1, miss = false;
-    for (const [o, d, mn, mx] of [[ax, dx, x0, x1], [ay, dy, y0, y1], [az, dz, z0, z1]]) {
-      if (Math.abs(d) < 1e-9) { if (o < mn || o > mx) { miss = true; break; } continue; }
-      let a = (mn - o) / d, b = (mx - o) / d;
-      if (a > b) [a, b] = [b, a];
-      t0 = Math.max(t0, a); t1 = Math.min(t1, b);
-      if (t0 > t1) { miss = true; break; }
-    }
-    if (!miss && t1 > 0 && t0 < 1) return true;
+  const lx = ax < bx ? ax : bx, hx = ax < bx ? bx : ax, lz = az < bz ? az : bz, hz = az < bz ? bz : az;
+  const ly = ay < by ? ay : by, hy = ay < by ? by : ay;
+  for (let i = 0; i < boxes.length; i++) {
+    const bb = boxes[i];
+    if (bb[3] < lx || bb[0] > hx || bb[5] < lz || bb[2] > hz || bb[4] < ly || bb[1] > hy) continue;   // nowhere near the segment
+    _t[0] = 0; _t[1] = 1;
+    if (!slab(ax, dx, bb[0], bb[3], _t) || !slab(ay, dy, bb[1], bb[4], _t) || !slab(az, dz, bb[2], bb[5], _t)) continue;
+    if (_t[1] > 0 && _t[0] < 1) return true;
   }
   return false;
 }

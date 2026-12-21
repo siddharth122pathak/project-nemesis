@@ -726,6 +726,14 @@ setInterval(() => {
 }, 1000 / TICK_RATE);
 
 server.on('error', (e) => { console.error(`[server] cannot listen on ${HOST}:${PORT} — ${e.code || e.message}`); process.exit(1); });
+// Build every map's navigation grid before accepting players. Built lazily it took 40-190 ms on the
+// first tick of a match (Milestone 7 profiling), a visible hitch; up front it costs about 1 s at startup.
+{
+  const { navFor } = require('./ai/nemesis-nav.js');
+  const t0 = Date.now();
+  for (const m of MAP_IDS) navFor(m);
+  console.log(`[nemesis] navigation grids for ${MAP_IDS.length} maps built in ${Date.now() - t0} ms`);
+}
 server.listen(PORT, HOST, () => {
   const nets = os.networkInterfaces();
   const candidates = [];

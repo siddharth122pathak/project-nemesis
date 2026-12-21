@@ -1,0 +1,648 @@
+Statistical profiling result from isolate-0x79740c000-39738-v8.log, (1398 ticks, 278 unaccounted, 0 excluded).
+
+ [Shared libraries]:
+   ticks  total  nonlib   name
+
+ [JavaScript]:
+   ticks  total  nonlib   name
+    282   20.2%   20.2%  JS: *segmentBlocked ./world.js:146:24
+    158   11.3%   11.3%  JS: *path ./ai/nemesis-nav.js:294:7
+    140   10.0%   10.0%  JS: *edges ./ai/nemesis-nav.js:164:8
+     98    7.0%    7.0%  Builtin: FindOrderedHashSetEntry
+     45    3.2%    3.2%  JS: *stepNade ./ai/nemesis-kit.js:54:18
+     42    3.0%    3.0%  Builtin: ArrayPrototypePush
+     32    2.3%    2.3%  JS: *floorAt ./ai/nemesis-kit.js:46:17
+     32    2.3%    2.3%  Builtin: FindOrderedHashMapEntry
+     27    1.9%    1.9%  Builtin: LoadIC_Megamorphic
+     25    1.8%    1.8%  Builtin: LoadIC
+     21    1.5%    1.5%  JS: *_build ./ai/nemesis-nav.js:71:9
+     18    1.3%    1.3%  Builtin: MapPrototypeSet
+     16    1.1%    1.1%  Builtin: MathHypot
+     14    1.0%    1.0%  JS: *update ./ai/nemesis-aim.js:41:9
+     13    0.9%    0.9%  Builtin: ArrayIteratorPrototypeNext
+     11    0.8%    0.8%  Builtin: KeyedLoadIC
+     10    0.7%    0.7%  Builtin: KeyedLoadIC_Megamorphic
+      9    0.6%    0.6%  Builtin: LoadICTrampoline_Megamorphic
+      8    0.6%    0.6%  Builtin: ToBooleanForBaselineJump
+      6    0.4%    0.4%  JS: ^stepNade ./ai/nemesis-kit.js:54:18
+      6    0.4%    0.4%  JS: *_neighborNode ./ai/nemesis-nav.js:128:16
+      6    0.4%    0.4%  Builtin: Add_Baseline
+      5    0.4%    0.4%  Builtin: Call_ReceiverIsNotNullOrUndefined
+      4    0.3%    0.3%  Builtin: LessThan_Baseline
+      4    0.3%    0.3%  Builtin: LessThanOrEqual_Baseline
+      4    0.3%    0.3%  Builtin: Call_ReceiverIsNotNullOrUndefined_Baseline_Compact
+      3    0.2%    0.2%  JS: *_gap ./ai/nemesis-nav.js:142:7
+      3    0.2%    0.2%  Builtin: StringAdd_CheckNone
+      3    0.2%    0.2%  Builtin: CallFunction_ReceiverIsNotNullOrUndefined
+      2    0.1%    0.1%  JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      2    0.1%    0.1%  JS: ^segmentBlocked ./world.js:146:24
+      2    0.1%    0.1%  JS: ^_reach ./ai/nemesis-nav.js:190:9
+      2    0.1%    0.1%  JS: ^_build ./ai/nemesis-nav.js:71:9
+      2    0.1%    0.1%  JS: *tryMove ./ai/nemesis-move.js:52:17
+      2    0.1%    0.1%  JS: *pos ./ai/nemesis-nav.js:261:6
+      2    0.1%    0.1%  JS: *observe ./ai/nemesis-bot.js:42:17
+      2    0.1%    0.1%  JS: *findTarget ./ai/nemesis-brain.js:120:20
+      2    0.1%    0.1%  JS: *face ./ai/nemesis-brain.js:83:14
+      2    0.1%    0.1%  JS: *clearLine ./ai/nemesis-nav.js:330:12
+      2    0.1%    0.1%  JS: *_reach ./ai/nemesis-nav.js:190:9
+      2    0.1%    0.1%  Builtin: StoreIC
+      2    0.1%    0.1%  Builtin: StoreFastElementIC_InBounds
+      2    0.1%    0.1%  Builtin: SetPrototypeAdd
+      2    0.1%    0.1%  Builtin: Multiply_Baseline
+      2    0.1%    0.1%  Builtin: MathMin
+      2    0.1%    0.1%  Builtin: GrowFastSmiOrObjectElements
+      2    0.1%    0.1%  Builtin: GreaterThanOrEqual_Baseline
+      2    0.1%    0.1%  Builtin: CreateShallowObjectLiteral
+      2    0.1%    0.1%  Builtin: CallIteratorWithFeedback
+      2    0.1%    0.1%  Builtin: BaselineLeaveFrame
+      1    0.1%    0.1%  JS: ~_gap ./ai/nemesis-nav.js:142:7
+      1    0.1%    0.1%  JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1    0.1%    0.1%  JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      1    0.1%    0.1%  JS: ^spend ./ai/nemesis-kit.js:43:15
+      1    0.1%    0.1%  JS: ^resolveShots ./ai/nemesis-bot.js:76:22
+      1    0.1%    0.1%  JS: ^perp ./ai/nemesis-aim.js:18:14
+      1    0.1%    0.1%  JS: ^observe ./ai/nemesis-aim.js:119:10
+      1    0.1%    0.1%  JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      1    0.1%    0.1%  JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1    0.1%    0.1%  JS: *reloading ./ai/nemesis-kit.js:29:19
+      1    0.1%    0.1%  JS: *pop ./ai/nemesis-nav.js:31:6
+      1    0.1%    0.1%  JS: *nearest ./ai/nemesis-nav.js:240:10
+      1    0.1%    0.1%  JS: *features ./ai/nemesis-aim.js:99:11
+      1    0.1%    0.1%  JS: *add ./ai/nemesis-aim.js:13:13
+      1    0.1%    0.1%  JS: *Math.random ./tools/perf-bench.js:14:26
+      1    0.1%    0.1%  Builtin: StrictEqual_Baseline
+      1    0.1%    0.1%  Builtin: StoreIC_Megamorphic
+      1    0.1%    0.1%  Builtin: StoreICBaseline
+      1    0.1%    0.1%  Builtin: RecordWriteSaveFP
+      1    0.1%    0.1%  Builtin: MergeAt
+      1    0.1%    0.1%  Builtin: MathMax
+      1    0.1%    0.1%  Builtin: LoadIC_NoFeedback
+      1    0.1%    0.1%  Builtin: LoadGlobalIC
+      1    0.1%    0.1%  Builtin: KeyedLoadICTrampoline_Megamorphic
+      1    0.1%    0.1%  Builtin: Increment_Baseline
+      1    0.1%    0.1%  Builtin: GetIteratorBaseline
+      1    0.1%    0.1%  Builtin: FastNewClosureBaseline
+      1    0.1%    0.1%  Builtin: Divide_Baseline
+      1    0.1%    0.1%  Builtin: CreateShallowArrayLiteral
+      1    0.1%    0.1%  Builtin: CallFunction_ReceiverIsAny
+      1    0.1%    0.1%  Builtin: CEntry_Return1_ArgvOnStack_NoBuiltinExit
+      1    0.1%    0.1%  Builtin: ArrayPrototypeSlice
+      1    0.1%    0.1%  Builtin: ArrayIsArray
+
+ [C++]:
+   ticks  total  nonlib   name
+
+ [Summary]:
+   ticks  total  nonlib   name
+   1120   80.1%   80.1%  JavaScript
+      0    0.0%    0.0%  C++
+    165   11.8%   11.8%  GC
+      0    0.0%          Shared libraries
+    278   19.9%          Unaccounted
+
+ [C++ entry points]:
+   ticks    cpp   total   name
+
+ [Bottom up (heavy) profile]:
+  Note: percentage shows a share of a particular caller in the total
+  amount of its parent calls.
+  Callers occupying less than 1.0% are not shown.
+
+   ticks parent  name
+    282   20.2%  JS: *segmentBlocked ./world.js:146:24
+    140   49.6%    JS: *findTarget ./ai/nemesis-brain.js:120:20
+     92   65.7%      JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+     78   84.8%        JS: *tickBots ./ai/nemesis-brain.js:836:18
+     78  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     78  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     14   15.2%        JS: ^tickBots ./ai/nemesis-brain.js:836:18
+     12   85.7%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     12  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2   14.3%          JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     48   34.3%      JS: *tickV2 ./ai/nemesis-brain.js:574:16
+     48  100.0%        JS: *tickBots ./ai/nemesis-brain.js:836:18
+     48  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     48  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     36   12.8%    JS: *coverSpot ./ai/nemesis-brain.js:393:19
+     25   69.4%      JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+     25  100.0%        JS: *tickBots ./ai/nemesis-brain.js:836:18
+     25  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     25  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     11   30.6%      JS: *tickV2 ./ai/nemesis-brain.js:574:16
+     11  100.0%        JS: *tickBots ./ai/nemesis-brain.js:836:18
+     11  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     11  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     31   11.0%    JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+     29   93.5%      JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     29  100.0%        JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2    6.5%      JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%        JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     28    9.9%    JS: ^coverSpot ./ai/nemesis-brain.js:393:19
+     28  100.0%      JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+     19   67.9%        JS: *tickBots ./ai/nemesis-brain.js:836:18
+     19  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     19  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      9   32.1%        JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      6   66.7%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      6  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      3   33.3%          JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      3  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     19    6.7%    JS: ^visible ./ai/nemesis-brain.js:116:17
+     19  100.0%      JS: ^findTarget ./ai/nemesis-brain.js:120:20
+     19  100.0%        JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+     19  100.0%          JS: ^tickBots ./ai/nemesis-brain.js:836:18
+     13   68.4%            JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      6   31.6%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     15    5.3%    JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+     15  100.0%      JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     15  100.0%        JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      8    2.8%    JS: ^escapeSpot ./ai/nemesis-tactics.js:106:20
+      8  100.0%      JS: ^think ./ai/nemesis-tactics.js:135:15
+      4   50.0%        JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      4  100.0%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+      4  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      4   50.0%        JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      4  100.0%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+      4  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+
+    278   19.9%  UNKNOWN
+     26    9.4%    Builtin: MapPrototypeSet
+     26  100.0%      JS: *path ./ai/nemesis-nav.js:294:7
+     26  100.0%        JS: ^routeTo ./ai/nemesis-move.js:104:17
+     19   73.1%          JS: ^go ./ai/nemesis-brain.js:359:12
+     12   63.2%            JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      7   36.8%            JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      6   23.1%          JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      6  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1    3.8%          JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      7    2.5%    JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      7  100.0%      JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      7    2.5%    JS: ^compileForInternalLoader node:internal/bootstrap/realm:385:27
+      7  100.0%      JS: ^requireBuiltin node:internal/bootstrap/realm:422:24
+      3   42.9%        JS: ~<anonymous> node:internal/streams/duplex:1:1
+      3  100.0%          JS: ^compileForInternalLoader node:internal/bootstrap/realm:385:27
+      3  100.0%            JS: ^requireBuiltin node:internal/bootstrap/realm:422:24
+      2   28.6%        JS: ~<anonymous> node:perf_hooks:1:1
+      2  100.0%          JS: ^compileForInternalLoader node:internal/bootstrap/realm:385:27
+      2  100.0%            JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      1   14.3%        JS: ~<anonymous> node:internal/streams/operators:1:1
+      1  100.0%          JS: ^compileForInternalLoader node:internal/bootstrap/realm:385:27
+      1  100.0%            JS: ^requireBuiltin node:internal/bootstrap/realm:422:24
+      1   14.3%        JS: ~<anonymous> node:internal/streams/compose:1:1
+      1  100.0%          JS: ^compileForInternalLoader node:internal/bootstrap/realm:385:27
+      1  100.0%            JS: ^requireBuiltin node:internal/bootstrap/realm:422:24
+      6    2.2%    JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      6    2.2%    Builtin: SetPrototypeAdd
+      6  100.0%      JS: *path ./ai/nemesis-nav.js:294:7
+      6  100.0%        JS: ^routeTo ./ai/nemesis-move.js:104:17
+      4   66.7%          JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      4  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2   33.3%          JS: ^go ./ai/nemesis-brain.js:359:12
+      2  100.0%            JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      4    1.4%    JS: ~<anonymous> ./ai/nemesis-brain.js:1:1
+      4  100.0%      JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      4  100.0%        JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      4    1.4%    JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      2   50.0%      JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      2  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2   50.0%      JS: *tickBots ./ai/nemesis-brain.js:836:18
+      2  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      4    1.4%    JS: *_reach ./ai/nemesis-nav.js:190:9
+      4  100.0%      JS: ^NavGrid ./ai/nemesis-nav.js:51:14
+      4  100.0%        JS: ~navFor ./ai/nemesis-nav.js:370:16
+      4  100.0%          JS: ~tickSims ./ai/nemesis-simplayer.js:66:18
+      4  100.0%            JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      3    1.1%    Builtin: MathHypot
+      1   33.3%      JS: *path ./ai/nemesis-nav.js:294:7
+      1  100.0%        JS: ^routeTo ./ai/nemesis-move.js:104:17
+      1  100.0%          JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1   33.3%      JS: *nearest ./ai/nemesis-nav.js:240:10
+      1  100.0%        JS: ^coverSpot ./ai/nemesis-brain.js:393:19
+      1  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1   33.3%      JS: *features ./ai/nemesis-aim.js:99:11
+      1  100.0%        JS: ^observe ./ai/nemesis-aim.js:119:10
+      1  100.0%          JS: *observe ./ai/nemesis-bot.js:42:17
+      1  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+
+    158   11.3%  JS: *path ./ai/nemesis-nav.js:294:7
+    157   99.4%    JS: ^routeTo ./ai/nemesis-move.js:104:17
+     98   62.4%      JS: ^go ./ai/nemesis-brain.js:359:12
+     58   59.2%        JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+     45   77.6%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+     45  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     13   22.4%          JS: ^tickBots ./ai/nemesis-brain.js:836:18
+     13  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     40   40.8%        JS: *tickV2 ./ai/nemesis-brain.js:574:16
+     40  100.0%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+     40  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     49   31.2%      JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+     49  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     49  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     10    6.4%      JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+     10  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     10  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+
+    140   10.0%  JS: *edges ./ai/nemesis-nav.js:164:8
+    129   92.1%    JS: *path ./ai/nemesis-nav.js:294:7
+    127   98.4%      JS: ^routeTo ./ai/nemesis-move.js:104:17
+     73   57.5%        JS: ^go ./ai/nemesis-brain.js:359:12
+     54   74.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+     41   75.9%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+     13   24.1%            JS: ^tickBots ./ai/nemesis-brain.js:836:18
+     19   26.0%          JS: *tickV2 ./ai/nemesis-brain.js:574:16
+     19  100.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+     49   38.6%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+     49  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     49  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      5    3.9%        JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      5  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      5  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2    1.6%      JS: ~routeTo ./ai/nemesis-move.js:104:17
+      2  100.0%        JS: ~go ./ai/nemesis-brain.js:359:12
+      2  100.0%          JS: ~tickV2 ./ai/nemesis-brain.js:574:16
+      2  100.0%            JS: ~tickBots ./ai/nemesis-brain.js:836:18
+     10    7.1%    JS: *_reach ./ai/nemesis-nav.js:190:9
+     10  100.0%      JS: ^NavGrid ./ai/nemesis-nav.js:51:14
+     10  100.0%        JS: ~navFor ./ai/nemesis-nav.js:370:16
+     10  100.0%          JS: ~tickSims ./ai/nemesis-simplayer.js:66:18
+     10  100.0%            JS: ~<anonymous> ./tools/perf-bench.js:1:1
+
+     98    7.0%  Builtin: FindOrderedHashSetEntry
+     93   94.9%    JS: ^routeTo ./ai/nemesis-move.js:104:17
+     49   52.7%      JS: ^go ./ai/nemesis-brain.js:359:12
+     36   73.5%        JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+     30   83.3%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+     30  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      6   16.7%          JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      6  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     13   26.5%        JS: *tickV2 ./ai/nemesis-brain.js:574:16
+     13  100.0%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+     13  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     32   34.4%      JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+     32  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     32  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     11   11.8%      JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+     11  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     11  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    1.1%      JS: ^step ./ai/nemesis-tactics.js:273:14
+      1  100.0%        JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      3    3.1%    JS: *path ./ai/nemesis-nav.js:294:7
+      3  100.0%      JS: ^routeTo ./ai/nemesis-move.js:104:17
+      3  100.0%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      3  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      3  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    1.0%    JS: ^path ./ai/nemesis-nav.js:294:7
+      1  100.0%      JS: ~routeTo ./ai/nemesis-move.js:104:17
+      1  100.0%        JS: ~go ./ai/nemesis-brain.js:359:12
+      1  100.0%          JS: ~tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%            JS: ~tickBots ./ai/nemesis-brain.js:836:18
+      1    1.0%    Builtin: SetPrototypeHas
+      1  100.0%      JS: ^path ./ai/nemesis-nav.js:294:7
+      1  100.0%        JS: ^routeTo ./ai/nemesis-move.js:104:17
+      1  100.0%          JS: ^go ./ai/nemesis-brain.js:359:12
+      1  100.0%            JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+
+     45    3.2%  JS: *stepNade ./ai/nemesis-kit.js:54:18
+     19   42.2%    JS: *tryPitch ./ai/nemesis-kit.js:111:20
+     19  100.0%      JS: ^planThrow ./ai/nemesis-kit.js:104:19
+     18   94.7%        JS: ^think ./ai/nemesis-tactics.js:135:15
+     15   83.3%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+     15  100.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      3   16.7%          JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      3  100.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1    5.3%        JS: ~tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+     15   33.3%    JS: ^landing ./ai/nemesis-kit.js:94:17
+     11   73.3%      JS: ^blastPoint ./ai/nemesis-kit.js:152:20
+      9   81.8%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      9  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      9  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2   18.2%        JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      2  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      4   26.7%      JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      4  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      4  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      4    8.9%    JS: ^tryPitch ./ai/nemesis-kit.js:111:20
+      4  100.0%      JS: ^planThrow ./ai/nemesis-kit.js:104:19
+      4  100.0%        JS: ^think ./ai/nemesis-tactics.js:135:15
+      4  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      2   50.0%            JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      2   50.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      3    6.7%    JS: *tickBots ./ai/nemesis-brain.js:836:18
+      3  100.0%      JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      3  100.0%        JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      3    6.7%    JS: *landing ./ai/nemesis-kit.js:94:17
+      3  100.0%      JS: ^blastPoint ./ai/nemesis-kit.js:152:20
+      3  100.0%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      3  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      3  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    2.2%    JS: ^tickNades ./ai/nemesis-kit.js:174:19
+      1  100.0%      JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+
+     42    3.0%  Builtin: ArrayPrototypePush
+     38   90.5%    JS: *edges ./ai/nemesis-nav.js:164:8
+     35   92.1%      JS: *path ./ai/nemesis-nav.js:294:7
+     35  100.0%        JS: ^routeTo ./ai/nemesis-move.js:104:17
+     19   54.3%          JS: ^go ./ai/nemesis-brain.js:359:12
+     14   73.7%            JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      5   26.3%            JS: *tickV2 ./ai/nemesis-brain.js:574:16
+     14   40.0%          JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+     14  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2    5.7%          JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      2  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      3    7.9%      JS: *_reach ./ai/nemesis-nav.js:190:9
+      3  100.0%        JS: ^NavGrid ./ai/nemesis-nav.js:51:14
+      3  100.0%          JS: ~navFor ./ai/nemesis-nav.js:370:16
+      3  100.0%            JS: ~tickSims ./ai/nemesis-simplayer.js:66:18
+      2    4.8%    JS: ^_reach ./ai/nemesis-nav.js:190:9
+      2  100.0%      JS: ^NavGrid ./ai/nemesis-nav.js:51:14
+      2  100.0%        JS: ~navFor ./ai/nemesis-nav.js:370:16
+      2  100.0%          JS: ~tickSims ./ai/nemesis-simplayer.js:66:18
+      2  100.0%            JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      2    4.8%    JS: *path ./ai/nemesis-nav.js:294:7
+      2  100.0%      JS: ^routeTo ./ai/nemesis-move.js:104:17
+      2  100.0%        JS: ^go ./ai/nemesis-brain.js:359:12
+      2  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      2  100.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+
+     32    2.3%  JS: *floorAt ./ai/nemesis-kit.js:46:17
+     30   93.8%    JS: *stepNade ./ai/nemesis-kit.js:54:18
+     12   40.0%      JS: *tryPitch ./ai/nemesis-kit.js:111:20
+     12  100.0%        JS: ^planThrow ./ai/nemesis-kit.js:104:19
+     12  100.0%          JS: ^think ./ai/nemesis-tactics.js:135:15
+      9   75.0%            JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      3   25.0%            JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      9   30.0%      JS: ^landing ./ai/nemesis-kit.js:94:17
+      6   66.7%        JS: ^blastPoint ./ai/nemesis-kit.js:152:20
+      5   83.3%          JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      5  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1   16.7%          JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      3   33.3%        JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      3  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      3  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      4   13.3%      JS: ^tryPitch ./ai/nemesis-kit.js:111:20
+      2   50.0%        JS: ~planThrow ./ai/nemesis-kit.js:104:19
+      2  100.0%          JS: ^think ./ai/nemesis-tactics.js:135:15
+      2  100.0%            JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      2   50.0%        JS: ^planThrow ./ai/nemesis-kit.js:104:19
+      2  100.0%          JS: ^think ./ai/nemesis-tactics.js:135:15
+      2  100.0%            JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      2    6.7%      JS: *tickBots ./ai/nemesis-brain.js:836:18
+      2  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2    6.7%      JS: *landing ./ai/nemesis-kit.js:94:17
+      2  100.0%        JS: ^blastPoint ./ai/nemesis-kit.js:152:20
+      2  100.0%          JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      2  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1    3.3%      JS: ^tickNades ./ai/nemesis-kit.js:174:19
+      1  100.0%        JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2    6.3%    JS: ^stepNade ./ai/nemesis-kit.js:54:18
+      1   50.0%      JS: ^tryPitch ./ai/nemesis-kit.js:111:20
+      1  100.0%        JS: ~planThrow ./ai/nemesis-kit.js:104:19
+      1  100.0%          JS: ^think ./ai/nemesis-tactics.js:135:15
+      1  100.0%            JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1   50.0%      JS: ^landing ./ai/nemesis-kit.js:94:17
+      1  100.0%        JS: ^blastPoint ./ai/nemesis-kit.js:152:20
+      1  100.0%          JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+
+     32    2.3%  Builtin: FindOrderedHashMapEntry
+     30   93.8%    JS: ^routeTo ./ai/nemesis-move.js:104:17
+     18   60.0%      JS: ^go ./ai/nemesis-brain.js:359:12
+     11   61.1%        JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      9   81.8%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+      9  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2   18.2%          JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      2  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      7   38.9%        JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      7  100.0%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+      7  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     10   33.3%      JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+     10  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+     10  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    3.3%      JS: ^step ./ai/nemesis-tactics.js:273:14
+      1  100.0%        JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%          JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1    3.3%      JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2    6.3%    Builtin: MapPrototypeHas
+      2  100.0%      JS: ^path ./ai/nemesis-nav.js:294:7
+      2  100.0%        JS: ~routeTo ./ai/nemesis-move.js:104:17
+      2  100.0%          JS: ~go ./ai/nemesis-brain.js:359:12
+      1   50.0%            JS: ~tickV2 ./ai/nemesis-brain.js:574:16
+      1   50.0%            JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+
+     27    1.9%  Builtin: LoadIC_Megamorphic
+      9   33.3%    JS: *tryPitch ./ai/nemesis-kit.js:111:20
+      9  100.0%      JS: ^planThrow ./ai/nemesis-kit.js:104:19
+      9  100.0%        JS: ^think ./ai/nemesis-tactics.js:135:15
+      6   66.7%          JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      6  100.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      3   33.3%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      3  100.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      6   22.2%    JS: ^landing ./ai/nemesis-kit.js:94:17
+      3   50.0%      JS: ^blastPoint ./ai/nemesis-kit.js:152:20
+      2   66.7%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      2  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1   33.3%        JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      3   50.0%      JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      3  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      3  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      4   14.8%    JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      4  100.0%      JS: *tickBots ./ai/nemesis-brain.js:836:18
+      4  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      4  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      3   11.1%    JS: ^tryPitch ./ai/nemesis-kit.js:111:20
+      3  100.0%      JS: ^planThrow ./ai/nemesis-kit.js:104:19
+      3  100.0%        JS: ^think ./ai/nemesis-tactics.js:135:15
+      3  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      2   66.7%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1   33.3%            JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      3   11.1%    JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      3  100.0%      JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      2    7.4%    JS: *landing ./ai/nemesis-kit.js:94:17
+      2  100.0%      JS: ^blastPoint ./ai/nemesis-kit.js:152:20
+      2  100.0%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      2  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+
+     25    1.8%  Builtin: LoadIC
+      5   20.0%    JS: ^landing ./ai/nemesis-kit.js:94:17
+      5  100.0%      JS: ^blastPoint ./ai/nemesis-kit.js:152:20
+      5  100.0%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      5  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      5  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      4   16.0%    JS: ^stepNade ./ai/nemesis-kit.js:54:18
+      3   75.0%      JS: ~landing ./ai/nemesis-kit.js:94:17
+      3  100.0%        JS: ~blastPoint ./ai/nemesis-kit.js:152:20
+      3  100.0%          JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      3  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1   25.0%      JS: ^landing ./ai/nemesis-kit.js:94:17
+      1  100.0%        JS: ^blastPoint ./ai/nemesis-kit.js:152:20
+      1  100.0%          JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2    8.0%    JS: ^tryPitch ./ai/nemesis-kit.js:111:20
+      1   50.0%      JS: ~planThrow ./ai/nemesis-kit.js:104:19
+      1  100.0%        JS: ^think ./ai/nemesis-tactics.js:135:15
+      1  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%            JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      1   50.0%      JS: ^planThrow ./ai/nemesis-kit.js:104:19
+      1  100.0%        JS: ^think ./ai/nemesis-tactics.js:135:15
+      1  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%            JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      2    8.0%    JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      2  100.0%      JS: *tickBots ./ai/nemesis-brain.js:836:18
+      2  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    4.0%    JS: ~landing ./ai/nemesis-kit.js:94:17
+      1  100.0%      JS: ~blastPoint ./ai/nemesis-kit.js:152:20
+      1  100.0%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    4.0%    JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%      JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    4.0%    JS: ^visible ./ai/nemesis-brain.js:116:17
+      1  100.0%      JS: ^findTarget ./ai/nemesis-brain.js:120:20
+      1  100.0%        JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%          JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%            JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      1    4.0%    JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%      JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%        JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    4.0%    JS: ^step ./ai/nemesis-tactics.js:273:14
+      1  100.0%      JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%        JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    4.0%    JS: ^hear ./ai/nemesis-brain.js:553:14
+      1  100.0%      JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%        JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    4.0%    JS: ^floorNear ./ai/nemesis-nav.js:264:12
+      1  100.0%      JS: ^standAt ./ai/nemesis-move.js:13:17
+      1  100.0%        JS: ^tryMove ./ai/nemesis-move.js:52:17
+      1  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1    4.0%    JS: ^edges ./ai/nemesis-nav.js:164:8
+      1  100.0%      JS: ^path ./ai/nemesis-nav.js:294:7
+      1  100.0%        JS: ~routeTo ./ai/nemesis-move.js:104:17
+      1  100.0%          JS: ~go ./ai/nemesis-brain.js:359:12
+      1  100.0%            JS: ~tickV2 ./ai/nemesis-brain.js:574:16
+      1    4.0%    JS: ^_reach ./ai/nemesis-nav.js:190:9
+      1  100.0%      JS: ^NavGrid ./ai/nemesis-nav.js:51:14
+      1  100.0%        JS: ~navFor ./ai/nemesis-nav.js:370:16
+      1  100.0%          JS: ~tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%            JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      1    4.0%    JS: ^NavGrid ./ai/nemesis-nav.js:51:14
+      1  100.0%      JS: ~navFor ./ai/nemesis-nav.js:370:16
+      1  100.0%        JS: ~tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%          JS: ~<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    4.0%    JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%      JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%        JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    4.0%    JS: *path ./ai/nemesis-nav.js:294:7
+      1  100.0%      JS: ^routeTo ./ai/nemesis-move.js:104:17
+      1  100.0%        JS: ^go ./ai/nemesis-brain.js:359:12
+      1  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%            JS: ^tickBots ./ai/nemesis-brain.js:836:18
+
+     21    1.5%  JS: *_build ./ai/nemesis-nav.js:71:9
+     21  100.0%    JS: ^NavGrid ./ai/nemesis-nav.js:51:14
+     21  100.0%      JS: ~navFor ./ai/nemesis-nav.js:370:16
+     21  100.0%        JS: ~tickSims ./ai/nemesis-simplayer.js:66:18
+     21  100.0%          JS: ~<anonymous> ./tools/perf-bench.js:1:1
+     21  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+
+     18    1.3%  Builtin: MapPrototypeSet
+     16   88.9%    JS: *path ./ai/nemesis-nav.js:294:7
+     16  100.0%      JS: ^routeTo ./ai/nemesis-move.js:104:17
+     11   68.8%        JS: ^go ./ai/nemesis-brain.js:359:12
+      7   63.6%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      6   85.7%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1   14.3%            JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      4   36.4%          JS: *tickV2 ./ai/nemesis-brain.js:574:16
+      4  100.0%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      4   25.0%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      4  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      4  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    6.3%        JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    5.6%    JS: ^routeTo ./ai/nemesis-move.js:104:17
+      1  100.0%      JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    5.6%    JS: ^path ./ai/nemesis-nav.js:294:7
+      1  100.0%      JS: ^routeTo ./ai/nemesis-move.js:104:17
+      1  100.0%        JS: ^go ./ai/nemesis-brain.js:359:12
+      1  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%            JS: ^tickBots ./ai/nemesis-brain.js:836:18
+
+     16    1.1%  Builtin: MathHypot
+     13   81.3%    JS: *path ./ai/nemesis-nav.js:294:7
+     13  100.0%      JS: ^routeTo ./ai/nemesis-move.js:104:17
+      6   46.2%        JS: ^tickSims ./ai/nemesis-simplayer.js:66:18
+      6  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      6  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      6   46.2%        JS: ^go ./ai/nemesis-brain.js:359:12
+      6  100.0%          JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      5   83.3%            JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1   16.7%            JS: ^tickBots ./ai/nemesis-brain.js:836:18
+      1    7.7%        JS: *tickSims ./ai/nemesis-simplayer.js:66:18
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    6.3%    JS: ^tickV2 ./ai/nemesis-brain.js:574:16
+      1  100.0%      JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    6.3%    JS: *observe ./ai/nemesis-learner.js:295:10
+      1  100.0%      JS: *learnerTick ./ai/nemesis-brain.js:170:21
+      1  100.0%        JS: *tickBots ./ai/nemesis-brain.js:836:18
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    6.3%    JS: *horizonDisplacement ./ai/nemesis-aim.js:156:22
+      1  100.0%      JS: ^predictDisplacement ./ai/nemesis-aim.js:165:22
+      1  100.0%        JS: *observe ./ai/nemesis-bot.js:42:17
+      1  100.0%          JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      1  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+
+     14    1.0%  JS: *update ./ai/nemesis-aim.js:41:9
+     11   78.6%    JS: *<anonymous> ./ai/nemesis-aim.js:144:27
+     11  100.0%      Builtin: ArrayForEach
+     11  100.0%        JS: ^observe ./ai/nemesis-aim.js:119:10
+      7   63.6%          JS: *observe ./ai/nemesis-bot.js:42:17
+      7  100.0%            JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      4   36.4%          JS: ^observe ./ai/nemesis-aim.js:253:10
+      4  100.0%            JS: ^observe ./ai/nemesis-bot.js:42:17
+      2   14.3%    JS: *observe ./ai/nemesis-aim.js:119:10
+      2  100.0%      JS: *observe ./ai/nemesis-bot.js:42:17
+      2  100.0%        JS: ^<anonymous> ./tools/perf-bench.js:1:1
+      2  100.0%          JS: ~<anonymous> node:internal/main/run_main_module:1:1
+      1    7.1%    JS: ^<anonymous> ./ai/nemesis-aim.js:144:27
+      1  100.0%      Builtin: ArrayForEach
+      1  100.0%        JS: ^observe ./ai/nemesis-aim.js:119:10
+      1  100.0%          JS: ^observe ./ai/nemesis-aim.js:253:10
+      1  100.0%            JS: ^observe ./ai/nemesis-bot.js:42:17
+

@@ -1,0 +1,38 @@
+[
+ {
+  "map": "districts",
+  "bots": 1,
+  "ticks": 2400,
+  "mean": 0.066,
+  "p50": 0.016,
+  "p99": 1.065,
+  "max": 11.54,
+  "over50": 0,
+  "first": 9.5,
+  "heapMB": -7.6
+ },
+ {
+  "map": "districts",
+  "bots": 4,
+  "ticks": 2400,
+  "mean": 0.13,
+  "p50": 0.032,
+  "p99": 3.027,
+  "max": 5.96,
+  "over50": 0,
+  "first": 4.8,
+  "heapMB": 2.8
+ },
+ {
+  "map": "districts",
+  "bots": 8,
+  "ticks": 2400,
+  "mean": 0.216,
+  "p50": 0.066,
+  "p99": 3.17,
+  "max": 10.25,
+  "over50": 0,
+  "first": 4.3,
+  "heapMB": 5.4
+ }
+]

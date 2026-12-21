@@ -58,6 +58,7 @@ class NavGrid {
     this.nx = Math.ceil((x1 - x0 + 2) / CELL); this.nz = Math.ceil((z1 - z0 + 2) / CELL);
     this._build(boxes);
     this._reach(spawns);
+    this._packEdges();   // after _reach, which removes floors not connected both ways
   }
 
   cellOf(x, z) {
@@ -161,7 +162,29 @@ class NavGrid {
   }
 
   // outgoing edges of node n: [neighbor, cost, kind] with kind 0 walk, 1 jump, 2 drop, 3 wall jump
+  // The grid never changes after it is built, so each node's edges are worked out once and kept
+  // (Milestone 7 profiling: A* was recomputing them on every visit, ~14% of server CPU). They are
+  // packed into typed arrays (start offset per node, then neighbor / cost / kind): a JavaScript array
+  // per edge cost about 55 MB on one map, this costs about 6 MB.
+  _packEdges() {
+    const N = this.h.length, start = new Uint32Array(N + 1), to = [], cost = [], kind = [];
+    for (let n = 0; n < N; n++) {
+      start[n] = to.length;
+      for (const [m, c, k] of this._edgesOf(n)) { to.push(m); cost.push(c); kind.push(k); }
+    }
+    start[N] = to.length;
+    this._es = { start, to: Int32Array.from(to), cost: Float64Array.from(cost), kind: Uint8Array.from(kind) };
+  }
+
+  // edges of n as [neighbor, cost, kind] (convenience; hot loops read this._es directly)
   edges(n) {
+    if (!this._es) return this._edgesOf(n);   // still building: no pack yet
+    const E = this._es, out = [];
+    for (let i = E.start[n]; i < E.start[n + 1]; i++) out.push([E.to[i], E.cost[i], E.kind[i]]);
+    return out;
+  }
+
+  _edgesOf(n) {
     const out = [];
     for (let d = 0; d < 8; d++) {
       const [di, dj] = DIRS[d];
@@ -291,38 +314,48 @@ class NavGrid {
   randomNode(rand = Math.random) { return this.reachList.length ? this.reachList[Math.floor(rand() * this.reachList.length)] : -1; }
 
   // A* from node a to node b. extraCost(node) lets the learner make paths avoid dangerous areas.
+  // Performance (Milestone 7 profiling): the search state lives in typed arrays allocated once per
+  // grid and reused, marked with a search number instead of being cleared, so a search allocates
+  // almost nothing. The Map/Set version spent most of its time hashing node numbers.
   path(a, b, extraCost = null, maxExpand = 60000) {
     if (a < 0 || b < 0) return null;
     if (a === b) return [a];
+    const N = this.h.length;
+    if (!this._g || this._g.length !== N) {
+      this._g = new Float64Array(N); this._came = new Int32Array(N); this._kind = new Uint8Array(N);
+      this._seen = new Uint32Array(N); this._done = new Uint32Array(N); this._run = 0;
+    }
+    const g = this._g, came = this._came, kindOf = this._kind, seen = this._seen, done = this._done;
+    const run = ++this._run;
     const [bx, , bz] = this.pos(b);
-    const g = new Map([[a, 0]]), came = new Map(), kindOf = new Map();
-    const open = new MinHeap();
     const hfn = (n) => { const [x, , z] = this.pos(n); return Math.hypot(x - bx, z - bz); };
+    const open = new MinHeap();
+    seen[a] = run; g[a] = 0; came[a] = -1; kindOf[a] = 0;
     open.push(hfn(a), a);
-    const closed = new Set();
-    let expanded = 0;
+    let expanded = 0, found = false;
     while (open.size) {
       const n = open.pop();
-      if (n === b) break;
-      if (closed.has(n)) continue;
-      closed.add(n);
+      if (n === b) { found = true; break; }
+      if (done[n] === run) continue;
+      done[n] = run;
       if (++expanded > maxExpand) return null;
-      const gn = g.get(n);
-      for (const [m, cost, kind] of this.edges(n)) {
-        if (closed.has(m)) continue;
-        const ng = gn + cost + (extraCost ? extraCost(m) : 0);
-        if (ng < (g.has(m) ? g.get(m) : Infinity)) {
-          g.set(m, ng); came.set(m, n); kindOf.set(m, kind);
+      const gn = g[n];
+      const E = this._es;
+      for (let i = E.start[n], e = E.start[n + 1]; i < e; i++) {
+        const m = E.to[i];
+        if (done[m] === run) continue;
+        const ng = gn + E.cost[i] + (extraCost ? extraCost(m) : 0);
+        if (seen[m] !== run || ng < g[m]) {
+          seen[m] = run; g[m] = ng; came[m] = n; kindOf[m] = E.kind[i];
           open.push(ng + hfn(m), m);
         }
       }
     }
-    if (!came.has(b)) return null;
+    if (!found && seen[b] !== run) return null;
     const out = [b];
-    let n = b;
-    while (came.has(n)) { n = came.get(n); out.push(n); }
+    for (let n = b; came[n] >= 0 && n !== a; ) { n = came[n]; out.push(n); }
     out.reverse();
-    out.kinds = out.map((m) => kindOf.get(m) || 0);
+    out.kinds = out.map((m) => (m === a ? 0 : kindOf[m]));
     return out;
   }
 

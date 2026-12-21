@@ -1,0 +1,38 @@
+[
+ {
+  "map": "killhouse",
+  "bots": 1,
+  "ticks": 2400,
+  "mean": 0.095,
+  "p50": 0.025,
+  "p99": 1.502,
+  "max": 11.27,
+  "over50": 0,
+  "first": 37.8,
+  "heapMB": 13.9
+ },
+ {
+  "map": "killhouse",
+  "bots": 4,
+  "ticks": 2400,
+  "mean": 0.277,
+  "p50": 0.075,
+  "p99": 7.068,
+  "max": 14.22,
+  "over50": 0,
+  "first": 4.6,
+  "heapMB": 4.1
+ },
+ {
+  "map": "killhouse",
+  "bots": 8,
+  "ticks": 2400,
+  "mean": 0.44,
+  "p50": 0.2,
+  "p99": 7.074,
+  "max": 11.84,
+  "over50": 0,
+  "first": 1.6,
+  "heapMB": 3.6
+ }
+]

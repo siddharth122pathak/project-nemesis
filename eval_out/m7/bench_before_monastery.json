@@ -1,0 +1,38 @@
+[
+ {
+  "map": "monastery",
+  "bots": 1,
+  "ticks": 2400,
+  "mean": 0.147,
+  "p50": 0.029,
+  "p99": 3.75,
+  "max": 20.05,
+  "over50": 0,
+  "first": 190,
+  "heapMB": 108.7
+ },
+ {
+  "map": "monastery",
+  "bots": 4,
+  "ticks": 2400,
+  "mean": 0.45,
+  "p50": 0.101,
+  "p99": 9.775,
+  "max": 22.48,
+  "over50": 0,
+  "first": 10,
+  "heapMB": 127.4
+ },
+ {
+  "map": "monastery",
+  "bots": 8,
+  "ticks": 2400,
+  "mean": 0.758,
+  "p50": 0.279,
+  "p99": 17.639,
+  "max": 23.06,
+  "over50": 0,
+  "first": 0.7,
+  "heapMB": 18.7
+ }
+]
